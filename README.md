@@ -27,6 +27,25 @@ The DUT accepts unsigned `A[7:0]`, `B[7:0]`, and `opcode[2:0]`, and produces
 The complete behavioral contract is documented in
 [ALU_SPECIFICATION.md](docs/ALU_SPECIFICATION.md).
 
+## Upgrade: parameterized sequential execution unit
+
+The repository also includes a parameterized 8/16/32-bit arithmetic core and a
+single-outstanding ready/valid execution unit. The unit separates fast
+operations from a multi-cycle restoring divider and reports `{remainder,
+quotient}` for division. Its protocol, backpressure, reset, and arithmetic
+checks are documented under [docs/upgrade/](docs/upgrade/UPGRADE_PLAN.md).
+
+Local Icarus Verilog campaigns passed 200/200 transactions at each supported
+width. Verilator, Yosys, Z3, formal proof, and synthesis results are reported
+only where the tools are actually available; they are not inferred or
+fabricated.
+
+Later local formal reports prove selected arithmetic and operation-level
+properties. Divider and multiplier results are scoped to their stated
+transactions; complete multi-transaction protocol closure remains open. See
+the [current handoff](docs/upgrade/HANDOFF.md) for proof boundaries and
+remaining obligations.
+
 ## Key measured results
 
 These results come from separate local experiments and GitHub Actions
@@ -35,9 +54,9 @@ artifacts; they are not one combined test count.
 | Measurement | Result |
 |---|---:|
 | Known-binary input combinations exhaustively simulated | 524,288; 0 failures |
-| Python custom functional coverage | 142/142 bins |
-| Advanced OOP/CRV transactions | 4,096 |
-| Native SystemVerilog covergroup coverage | 80/80 bins (100%) |
+| Python custom functional coverage bins | 142/142 defined bins |
+| Advanced OOP/CRV suite | NOT RUN on a suitable simulator |
+| Native SystemVerilog covergroups | NOT RUN on a suitable simulator |
 | Formal-derived semantic mutants | 7/7 killed |
 | Independently validated formal counterexamples | 7/7 |
 | Phase 3 adversarial infrastructure tests | 42 Python tests, including 26 formal-mutation tests |
@@ -148,11 +167,13 @@ does not provide Yosys, Verilator, or Z3. Generated output is written below
 - [Advanced suite](docs/ADVANCED_SUITE.md) describes the OOP/CRV and native
   coverage checks.
 
-The most complete published validation is GitHub Actions
+The portable and formal workflow status is recorded in GitHub Actions
 [run #10](https://github.com/Vinh-Duy/RTL-Verification-Core-ALU/actions/runs/41591123907)
-for commit `bced75a`. It passed formal, portable, and advanced jobs. Artifact
-retention is controlled by GitHub; use the run page's **Artifacts** section to
-download the evidence rather than relying on permanent artifact URLs.
+for commit `bced75a`. The workflow page reports success and lists an advanced
+job, but suitable-simulator execution has not been established, so no
+advanced-suite pass or native-coverage claim is made. Artifact retention is
+controlled by GitHub; use the run page's **Artifacts** section to download the
+evidence rather than relying on permanent artifact URLs.
 
 ## Limitations
 
@@ -161,8 +182,7 @@ download the evidence rather than relying on permanent artifact URLs.
 - Formal equivalence covers the stated two-state known-binary domain. It does
   not establish four-state X/Z semantics.
 - Seven selected mutants do not constitute exhaustive mutation coverage.
-- Advanced simulator execution was validated in Ubuntu GitHub Actions, not in
-  the local portable environment.
+- Advanced simulator execution is not verified on a suitable simulator.
 - No synthesis, PPA, timing, physical-design, silicon, or industry
   certification results are claimed.
 - A correct result can still reflect an incorrect shared specification; literal

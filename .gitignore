@@ -20,3 +20,24 @@ __pycache__/
 /work/
 transcript
 vsim.wlf
+
+# Local tool environment and generated formal/simulation work products.
+/docs/upgrade/stage3b/evidence/venv/
+/docs/upgrade/**/model/
+/docs/upgrade/**/src/
+/docs/upgrade/**/*.vvp
+/docs/upgrade/**/*.sqlite
+/docs/upgrade/**/*.il
+/docs/upgrade/**/*.smt2
+/docs/upgrade/**/*.yw
+/docs/upgrade/**/*.smtc
+/docs/upgrade/**/*.xml
+/docs/upgrade/**/*.tmp
+/formal/execution_unit/**/model/
+/formal/execution_unit/**/src/
+/formal/execution_unit/**/*.sqlite
+/formal/execution_unit/**/*.il
+/formal/execution_unit/**/*.smt2
+/formal/execution_unit/**/*.yw
+/formal/execution_unit/**/*.smtc
+/formal/execution_unit/**/*.xml

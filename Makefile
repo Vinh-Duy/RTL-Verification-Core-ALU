@@ -6,7 +6,7 @@ FORMAL_TIMEOUT ?= 60
 FORMAL_REPEAT ?= 1
 RUN = $(PYTHON) -m verification.run --seed $(SEED) --count $(COUNT) --timeout $(TIMEOUT)
 
-.PHONY: lint test test-random coverage regression mutation exhaustive waveform formal formal-mutation clean unit examples advanced
+.PHONY: lint test test-random coverage regression mutation exhaustive waveform formal formal-mutation clean unit examples advanced sequential synthesis-core
 lint:
 	$(RUN) --mode lint --output results/lint-run
 unit:
@@ -32,6 +32,15 @@ formal-mutation:
 	$(PYTHON) formal/mutation_audit.py --timeout $(FORMAL_TIMEOUT) --repeat $(FORMAL_REPEAT)
 advanced:
 	$(PYTHON) scripts/run_advanced.py --seed $(SEED) --count $(COUNT)
+sequential:
+	$(PYTHON) scripts/run_sequential.py --width 8 --count $(COUNT) --seed $(SEED)
+	$(PYTHON) scripts/run_sequential.py --width 16 --count $(COUNT) --seed $(SEED)
+	$(PYTHON) scripts/run_sequential.py --width 32 --count $(COUNT) --seed $(SEED)
+synthesis-core:
+	@mkdir -p results/advanced
+	@for w in 8 16 32; do \
+		yosys -Q -T -p "read_verilog -sv rtl/alu_parametric.sv; chparam -set WIDTH $$$$w alu_parametric; hierarchy -top alu_parametric; proc; opt; stat" > results/advanced/synthesis_parametric_w$$w.log 2>&1 || exit $$?; \
+	done
 examples:
 	$(RUN) --mode examples --output results/examples
 clean:
