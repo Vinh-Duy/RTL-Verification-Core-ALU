@@ -1,0 +1,13 @@
+[options]
+mode bmc
+depth 5
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -formal /Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage4a/evidence/qualification/smtbmc_smoke/add1.sv
+prep -top add1
+
+[files]
+/Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage4a/evidence/qualification/smtbmc_smoke/add1.sv

@@ -1,0 +1,177 @@
+
+-- Running command `read_verilog -sv docs/upgrade/stage3b/evidence/arithmetic_pre_repair/alu_parametric_pre_repair.sv; chparam -set WIDTH 8 alu_parametric; hierarchy -top alu_parametric; proc; opt; check -assert; stat' --
+
+1. Executing Verilog-2005 frontend: docs/upgrade/stage3b/evidence/arithmetic_pre_repair/alu_parametric_pre_repair.sv
+Parsing SystemVerilog input from `docs/upgrade/stage3b/evidence/arithmetic_pre_repair/alu_parametric_pre_repair.sv' to AST representation.
+Generating RTLIL representation for module `\alu_parametric'.
+Successfully finished Verilog frontend.
+Parameter \WIDTH = 8
+
+2. Executing AST frontend in derive mode using pre-parsed AST for module `\alu_parametric'.
+Parameter \WIDTH = 8
+Generating RTLIL representation for module `$paramod\alu_parametric\WIDTH=s32'00000000000000000000000000001000'.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \alu_parametric
+
+3.2. Analyzing design hierarchy..
+Top module:  \alu_parametric
+Removed 0 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\alu_parametric.$docs/upgrade/stage3b/evidence/arithmetic_pre_repair/alu_parametric_pre_repair.sv:58$proc$26'.
+Removing empty process `alu_parametric.$docs/upgrade/stage3b/evidence/arithmetic_pre_repair/alu_parametric_pre_repair.sv:58$proc$26'.
+Cleaned up 1 empty switch.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $docs/upgrade/stage3b/evidence/arithmetic_pre_repair/alu_parametric_pre_repair.sv:25$proc$14 in module alu_parametric.
+Marked 2 switch rules as full_case in process $docs/upgrade/stage3b/evidence/arithmetic_pre_repair/alu_parametric_pre_repair.sv:25$proc$14 in module alu_parametric.
+Removed a total of 1 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 4 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\alu_parametric.$docs/upgrade/stage3b/evidence/arithmetic_pre_repair/alu_parametric_pre_repair.sv:25$proc$14'.
+     1/3: $2\result[15:0] [15:8]
+     2/3: $2\result[15:0] [7:0]
+     3/3: $1\result[15:0]
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\alu_parametric.\result' from process `\alu_parametric.$docs/upgrade/stage3b/evidence/arithmetic_pre_repair/alu_parametric_pre_repair.sv:25$proc$14'.
+No latch inferred for signal `\alu_parametric.\a_extended' from process `\alu_parametric.$docs/upgrade/stage3b/evidence/arithmetic_pre_repair/alu_parametric_pre_repair.sv:25$proc$14'.
+No latch inferred for signal `\alu_parametric.\b_extended' from process `\alu_parametric.$docs/upgrade/stage3b/evidence/arithmetic_pre_repair/alu_parametric_pre_repair.sv:25$proc$14'.
+No latch inferred for signal `\alu_parametric.\shift_amount' from process `\alu_parametric.$docs/upgrade/stage3b/evidence/arithmetic_pre_repair/alu_parametric_pre_repair.sv:25$proc$14'.
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\alu_parametric.$docs/upgrade/stage3b/evidence/arithmetic_pre_repair/alu_parametric_pre_repair.sv:25$proc$14'.
+Removing empty process `alu_parametric.$docs/upgrade/stage3b/evidence/arithmetic_pre_repair/alu_parametric_pre_repair.sv:25$proc$14'.
+Cleaned up 2 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_parametric.
+<suppressed ~2 debug messages>
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_parametric.
+<suppressed ~2 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_parametric'.
+Computing hashes of 25 cells of `\alu_parametric'.
+Finding duplicate cells in `\alu_parametric'.
+Computing hashes of 23 cells of `\alu_parametric'.
+Finding duplicate cells in `\alu_parametric'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu_parametric..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$43.
+    dead port 2/2 on $mux $procmux$34.
+Removed 2 multiplexer ports.
+<suppressed ~6 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu_parametric.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_parametric'.
+Computing hashes of 21 cells of `\alu_parametric'.
+Finding duplicate cells in `\alu_parametric'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_parametric..
+Removed 0 unused cells and 15 unused wires.
+<suppressed ~1 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_parametric.
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu_parametric..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu_parametric.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_parametric'.
+Computing hashes of 21 cells of `\alu_parametric'.
+Finding duplicate cells in `\alu_parametric'.
+Removed a total of 0 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_parametric..
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_parametric.
+
+5.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing CHECK pass (checking for obvious problems).
+Checking module alu_parametric...
+Found and reported 0 problems.
+
+7. Printing statistics.
+
+=== alu_parametric ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       26 wires
+      196 wire bits
+        7 public wires
+       75 public wire bits
+        4 ports
+       35 port bits
+       21 cells
+        1   $add
+        1   $and
+        1   $div
+        7   $eq
+        2   $logic_not
+        1   $mod
+        1   $mul
+        2   $mux
+        1   $or
+        1   $pmux
+        1   $shl
+        1   $sub
+        1   $xor
+

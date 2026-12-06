@@ -1,0 +1,13 @@
+[
+  {"id":"P01","family":"P","statement":"Request acceptance matches IDLE and req_valid","widths":[8,16,32],"status":"NOT_RUN","proof":"bmc/unbounded","engine":"smtbmc z3"},
+  {"id":"P02","family":"P","statement":"No acceptance outside IDLE","widths":[8,16,32],"status":"NOT_RUN","proof":"bmc/unbounded","engine":"smtbmc z3"},
+  {"id":"P03","family":"P","statement":"At most one outstanding transaction","widths":[8,16,32],"status":"NOT_RUN","proof":"ghost-model/bmc"},
+  {"id":"P07","family":"P","statement":"Response valid stability under backpressure","widths":[8,16,32],"status":"BOUNDED_PASS","width8_depth":40,"engine":"smtbmc z3"},
+  {"id":"P08","family":"P","statement":"Response payload stability under backpressure","widths":[8,16,32],"status":"BOUNDED_PASS","width8_depth":40,"engine":"smtbmc z3"},
+  {"id":"R01","family":"R","statement":"Reset state is IDLE and stale outputs cleared","widths":[8,16,32],"status":"BOUNDED_PASS","width8_depth":40,"engine":"smtbmc z3"},
+  {"id":"R02","family":"R","statement":"Reset flushes outstanding request","widths":[8,16,32],"status":"NOT_RUN"},
+  {"id":"T01","family":"T","statement":"Fast operations complete at one response cycle","widths":[8,16,32],"status":"NOT_RUN"},
+  {"id":"T03","family":"T","statement":"Nonzero divider completes at WIDTH cycles","widths":[8,16,32],"status":"NOT_RUN"},
+  {"id":"A-SHL","family":"A","statement":"SHL uses 2*WIDTH operand width","widths":[8,16,32],"status":"WIDTH8_PROVEN","engine":"yosys sat"},
+  {"id":"D06","family":"D","statement":"Restoring division invariant Pk=QkD+Rk","widths":[8,16,32],"status":"NOT_RUN","proof":"induction/composition"}
+]

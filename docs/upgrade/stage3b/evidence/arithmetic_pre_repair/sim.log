@@ -1,0 +1,23 @@
+AUDIT_MISMATCH id=4159 a=02 b=07 op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=4223 a=02 b=0f op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=4287 a=02 b=17 op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=4351 a=02 b=1f op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=4415 a=02 b=27 op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=4479 a=02 b=2f op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=4543 a=02 b=37 op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=4607 a=02 b=3f op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=4671 a=02 b=47 op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=4735 a=02 b=4f op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=4799 a=02 b=57 op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=4863 a=02 b=5f op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=4927 a=02 b=67 op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=4991 a=02 b=6f op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=5055 a=02 b=77 op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=5119 a=02 b=7f op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=5183 a=02 b=87 op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=5247 a=02 b=8f op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=5311 a=02 b=97 op=7 expected=0100 actual=0000
+AUDIT_MISMATCH id=5375 a=02 b=9f op=7 expected=0100 actual=0000
+AUDIT failures=49216 checked=524288
+FATAL: tb/tb_alu_parametric_audit.sv:48: independent arithmetic audit failed
+       Time: 524288000  Scope: tb_alu_parametric_audit

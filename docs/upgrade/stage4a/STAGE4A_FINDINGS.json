@@ -1,0 +1,7 @@
+[
+  {"id":"STAGE4A-F001","severity":"BLOCKER","classification":"TOOLCHAIN_RESOLUTION","finding":"Historical SymbiYosys workflow was not operational because conventional yosys-smtbmc was missing and the first yowasp-solver spelling was unsupported for external Z3 launch."},
+  {"id":"STAGE4A-F002","severity":"HIGH","classification":"READINESS","finding":"Sequential formal is now operational for BMC and k-induction, but cover witness qualification and the complete ghost transaction model remain incomplete."},
+  {"id":"STAGE4A-F003","severity":"MEDIUM","classification":"COUNTEREXAMPLE","finding":"The induction-fail control is a valid induction negative control, but no reachable replay against production RTL establishes a production defect."},
+  {"id":"STAGE4A-F004","severity":"MEDIUM","classification":"TOOLCHAIN","finding":"Verilator remains unavailable, so it cannot authorize a Verilator-based verification decision."},
+  {"id":"STAGE4A-F005","severity":"LOW","classification":"PRODUCTION","finding":"No production RTL defect was demonstrated by Stage 4A and no production repair was applied."}
+]

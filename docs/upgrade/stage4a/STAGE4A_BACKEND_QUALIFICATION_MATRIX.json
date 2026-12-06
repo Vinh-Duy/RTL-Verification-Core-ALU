@@ -1,0 +1,8 @@
+[
+  {"backend":"yosys sat","proof_mode":"combinational","status":"QUALIFIED","positive":"post-repair width8 compatible miter","negative":"preserved pre-repair miter","artifact":"evidence/pilots/post_repair_width8_sat.log"},
+  {"backend":"smtbmc z3","proof_mode":"bounded","status":"QUALIFIED","positive":"add1 depth5 and execution-unit depth40","negative":"not-yet-directed reachable sequential production control"},
+  {"backend":"smtbmc z3","proof_mode":"k-induction","status":"QUALIFIED","positive":"inv_pass base and induction","negative":"inv_fail induction trace","artifact":"evidence/qualification/induction_*"},
+  {"backend":"smtbmc z3","proof_mode":"cover","status":"NOT_INDEPENDENTLY_QUALIFIED"},
+  {"backend":"abc pdr","proof_mode":"unbounded","status":"NOT_AVAILABLE"},
+  {"backend":"verilator","proof_mode":"lint/simulation","status":"NOT_AVAILABLE"}
+]

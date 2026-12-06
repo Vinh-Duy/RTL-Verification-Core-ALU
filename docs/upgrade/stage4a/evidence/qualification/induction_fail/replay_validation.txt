@@ -1,0 +1,2 @@
+Replay utility found nonempty VCD and Verilog trace artifacts.
+Simulation replay status: NOT_EXECUTED

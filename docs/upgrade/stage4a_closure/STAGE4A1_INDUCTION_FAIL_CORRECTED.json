@@ -1,0 +1,15 @@
+{
+  "property_id": "QUAL-INDUCT-FAIL",
+  "classification": "UNKNOWN",
+  "diagnostic_classification": "INDUCTION_STEP_FAILURE",
+  "base_case": "PASS",
+  "induction_status": "FAIL",
+  "reachability": "NOT_DEMONSTRATED",
+  "dut_source_hash": "0b2e16fd2d484b068a1cd83b8be40f3a27b1a821154435e29a9fc9731a1e7399",
+  "harness_source_hash": "0b2e16fd2d484b068a1cd83b8be40f3a27b1a821154435e29a9fc9731a1e7399",
+  "configuration_hash": "2bb9b29acd38feb850d1841b3b580c13614c9764eec913e793ad45678b66d2be",
+  "raw_log_path": "docs/upgrade/stage4a/evidence/qualification/induction_fail/run.log",
+  "exit_status": 4,
+  "counterexample_type": "induction_step_only",
+  "result_integrity": "Corrected; not a reachable DUT counterexample"
+}

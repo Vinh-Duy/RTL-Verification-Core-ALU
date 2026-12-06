@@ -1,0 +1,16 @@
+ M Makefile
+ M README.md
+?? docs/upgrade/
+?? formal/alu_compatible_miter_stage3a.sv
+?? formal/alu_parametric_miter_stage3a.sv
+?? rtl/alu_parametric.sv
+?? rtl/execution_unit.sv
+?? scripts/run_sequential.py
+?? scripts/run_stage3a_sequential_shl_audit.py
+?? scripts/stage2_arithmetic_audit.py
+?? scripts/stage2_divider_audit.py
+?? scripts/stage2_negative_controls.py
+?? tb/tb_alu_parametric_audit.sv
+?? tb/tb_execution_unit.sv
+?? tests/test_sequential_upgrade.py
+?? verification/sequential_model.py

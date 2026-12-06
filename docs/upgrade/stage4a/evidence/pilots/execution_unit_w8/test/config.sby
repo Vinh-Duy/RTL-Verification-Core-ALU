@@ -1,0 +1,15 @@
+[options]
+mode bmc
+depth 40
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -formal -sv /Users/vinhduy/Desktop/Verification_Adder/rtl/execution_unit.sv
+read_verilog -formal /Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage4a/evidence/pilots/execution_unit_w8/pilot.sv
+prep -top pilot
+
+[files]
+/Users/vinhduy/Desktop/Verification_Adder/rtl/execution_unit.sv
+/Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage4a/evidence/pilots/execution_unit_w8/pilot.sv

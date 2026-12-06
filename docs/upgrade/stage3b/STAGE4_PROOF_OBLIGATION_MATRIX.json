@@ -1,0 +1,100 @@
+[
+  {
+    "property_id": "P-PROTO-1",
+    "requirement": "Outstanding conservation",
+    "candidate_engine": "SAT/induction",
+    "negative_control_required": true,
+    "acceptance": "PROVEN or bounded pass with documented bound"
+  },
+  {
+    "property_id": "P-PROTO-2",
+    "requirement": "No response without accepted request",
+    "candidate_engine": "SAT/induction",
+    "negative_control_required": true,
+    "acceptance": "PROVEN or bounded pass with documented bound"
+  },
+  {
+    "property_id": "P-PROTO-3",
+    "requirement": "No acceptance while unavailable",
+    "candidate_engine": "SAT/induction",
+    "negative_control_required": true,
+    "acceptance": "PROVEN or bounded pass with documented bound"
+  },
+  {
+    "property_id": "P-PROTO-4",
+    "requirement": "Stable response payload/valid under backpressure",
+    "candidate_engine": "BMC/induction",
+    "negative_control_required": true,
+    "acceptance": "PROVEN or bounded pass with documented bound"
+  },
+  {
+    "property_id": "P-PROTO-5",
+    "requirement": "Reset flush semantics",
+    "candidate_engine": "BMC/induction",
+    "negative_control_required": true,
+    "acceptance": "PROVEN or bounded pass with documented bound"
+  },
+  {
+    "property_id": "P-ALU-1",
+    "requirement": "Correct ADD/SUB/MUL/BITWISE response",
+    "candidate_engine": "Combinational equivalence",
+    "negative_control_required": true,
+    "acceptance": "PROVEN or bounded pass with documented bound"
+  },
+  {
+    "property_id": "P-ALU-2",
+    "requirement": "Correct full-width SHL",
+    "candidate_engine": "Combinational equivalence",
+    "negative_control_required": true,
+    "acceptance": "PROVEN or bounded pass with documented bound"
+  },
+  {
+    "property_id": "P-ALU-3",
+    "requirement": "DIV divide-by-zero and quotient/remainder contract",
+    "candidate_engine": "Compositional SAT",
+    "negative_control_required": true,
+    "acceptance": "PROVEN or bounded pass with documented bound"
+  },
+  {
+    "property_id": "P-DIV-1",
+    "requirement": "Per-iteration remainder invariant",
+    "candidate_engine": "Induction",
+    "negative_control_required": true,
+    "acceptance": "PROVEN or bounded pass with documented bound"
+  },
+  {
+    "property_id": "P-DIV-2",
+    "requirement": "Quotient invariant",
+    "candidate_engine": "Induction",
+    "negative_control_required": true,
+    "acceptance": "PROVEN or bounded pass with documented bound"
+  },
+  {
+    "property_id": "P-DIV-3",
+    "requirement": "Final quotient/remainder relation",
+    "candidate_engine": "Induction",
+    "negative_control_required": true,
+    "acceptance": "PROVEN or bounded pass with documented bound"
+  },
+  {
+    "property_id": "P-TIME-1",
+    "requirement": "Exact fast-operation completion",
+    "candidate_engine": "BMC",
+    "negative_control_required": true,
+    "acceptance": "PROVEN or bounded pass with documented bound"
+  },
+  {
+    "property_id": "P-TIME-2",
+    "requirement": "Exact WIDTH-iteration division latency",
+    "candidate_engine": "BMC",
+    "negative_control_required": true,
+    "acceptance": "PROVEN or bounded pass with documented bound"
+  },
+  {
+    "property_id": "P-TIME-3",
+    "requirement": "Response transfer timing under backpressure",
+    "candidate_engine": "BMC/liveness with assumptions",
+    "negative_control_required": true,
+    "acceptance": "PROVEN or bounded pass with documented bound"
+  }
+]

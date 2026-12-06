@@ -1,0 +1,7 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:23 (23)
+Elapsed process time [H:MM:SS (secs)]: 0:00:16 (16)
+engine_0 (smtbmc z3) returned pass for basecase
+engine_0 (smtbmc z3) returned FAIL for induction
+counterexample trace [induction]: engine_0/trace_induct.vcd
+counterexample trace [induction]: engine_0/trace_induct.yw
+  failed assertion inv_fail._witness_.check__Users_vinhduy_Desktop_Verification_Adder_docs_upgrade_stage4a_evidence_qualification_induction_fail_inv_fail_sv_9_assert_5 at /Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage4a/evidence/qualification/induction_fail/inv_fail.sv:9.16-9.34

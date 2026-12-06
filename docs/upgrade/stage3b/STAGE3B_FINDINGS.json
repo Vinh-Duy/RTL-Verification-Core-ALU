@@ -1,0 +1,23 @@
+[
+  {
+    "id": "STAGE3B-F001",
+    "severity": "MEDIUM",
+    "status": "BLOCKED",
+    "area": "Formal toolchain",
+    "finding": "No operational SBY/sequential formal backend was recovered; Verilator and SymbiYosys remain unavailable."
+  },
+  {
+    "id": "STAGE3B-F002",
+    "severity": "LOW",
+    "area": "Higher-width formal",
+    "status": "BLOCKED",
+    "finding": "WIDTH=16/32 arithmetic equivalence is simulation-validated, not formally proven."
+  },
+  {
+    "id": "STAGE3B-F003",
+    "severity": "LOW",
+    "area": "DIV formal compatibility",
+    "status": "DOCUMENTED_SCOPE",
+    "finding": "Legacy DIV is excluded from parameterized compatibility proof because upgraded output packs remainder and quotient."
+  }
+]

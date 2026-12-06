@@ -1,0 +1,14 @@
+{
+  "run_id": "QUAL-INDUCT-PASS-2026-12-05T15:58:14.234707+00:00",
+  "property_id": "QUAL-INDUCT-PASS",
+  "dut_source_hash": "9ba184508dd968be81db23f719a1b4ffcbc86c58be27bc14d6541403f6a52649",
+  "harness_source_hash": "9ba184508dd968be81db23f719a1b4ffcbc86c58be27bc14d6541403f6a52649",
+  "configuration_hash": "2916843e1e29914412188b2973dfbba8fff94b6f18dd7d0b66fe5321cac1653e",
+  "width": null,
+  "engine": "smtbmc z3",
+  "exit_status": 0,
+  "completion": "2026-12-05T15:58:14.234707+00:00",
+  "result_classification": "PROVEN",
+  "raw_log_path": "docs/upgrade/stage4a/evidence/qualification/induction_pass/run.log",
+  "independent_validation_status": "NOT_VALIDATED"
+}

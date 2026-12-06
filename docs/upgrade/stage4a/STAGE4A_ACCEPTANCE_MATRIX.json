@@ -1,0 +1,20 @@
+[
+  {"gate":"Historical evidence integrity","status":"PASS","evidence":"Stage 3B bundle and source fingerprints"},
+  {"gate":"Production RTL preservation","status":"PASS","evidence":"No production RTL changed by Stage 4A"},
+  {"gate":"Formal toolchain recovery","status":"PASS","evidence":"SBY smtbmc z3 executed successfully"},
+  {"gate":"Bounded sequential backend qualification","status":"PASS","evidence":"BMC positive/negative and execution-unit depth40"},
+  {"gate":"Unbounded safety backend qualification","status":"PASS","evidence":"inv_pass base and induction pass; inv_fail negative"},
+  {"gate":"Cover witness generation","status":"BLOCKED","evidence":"No independent cover witness qualification"},
+  {"gate":"Independent contract reconstruction","status":"PASS","evidence":"execution-unit source/spec reports"},
+  {"gate":"Assumption consistency","status":"PASS","evidence":"assumption audit"},
+  {"gate":"Ghost transaction model","status":"NOT_RUN","evidence":"Stage 4B protocol only"},
+  {"gate":"Property obligation completeness","status":"BLOCKED","evidence":"Catalog created; many mandatory obligations not executed"},
+  {"gate":"Divider derivation","status":"PASS","evidence":"mathematical derivation and RTL mapping"},
+  {"gate":"Formal harness elaboration","status":"PASS","evidence":"WIDTH8 pilot elaborated and executed"},
+  {"gate":"Non-vacuity readiness","status":"BLOCKED","evidence":"cover witness matrix incomplete"},
+  {"gate":"Negative controls","status":"PARTIAL","evidence":"induction controls; production mutants not completed"},
+  {"gate":"Counterexample replay","status":"NOT_RUN","evidence":"no reachable sequential replay completed"},
+  {"gate":"Proof classifier integrity","status":"PASS","evidence":"five classifier unit tests passed; machine-readable result files generated"},
+  {"gate":"Initial production proof pilots","status":"PARTIAL","evidence":"WIDTH8 arithmetic and bounded unit; 16/32 blocked"},
+  {"gate":"Stage 4B protocol","status":"PASS","evidence":"execution protocol document"}
+]

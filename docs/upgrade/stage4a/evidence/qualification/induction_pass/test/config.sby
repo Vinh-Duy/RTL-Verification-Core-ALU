@@ -1,0 +1,13 @@
+[options]
+mode prove
+depth 4
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -formal /Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage4a/evidence/qualification/induction_pass/inv_pass.sv
+prep -top inv_pass
+
+[files]
+/Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage4a/evidence/qualification/induction_pass/inv_pass.sv

@@ -1,0 +1,14 @@
+{
+  "run_id": "P07-P08-R01-W8-2026-12-05T15:58:14.073123+00:00",
+  "property_id": "P07-P08-R01-W8",
+  "dut_source_hash": "794d2b735a26b4048b9577313578f4824ea411c1bce6599ea1a262bc7ba241a0",
+  "harness_source_hash": "41b8b13025689fbd944e1bc4f7be023675169d9ac5d2607a2b0dfd9928e4a8f8",
+  "configuration_hash": "97d46ecf6832df8c99dcb0009c344dc2f14b264823731cec63a19a8088078777",
+  "width": 8,
+  "engine": "smtbmc z3",
+  "exit_status": 0,
+  "completion": "2026-12-05T15:58:14.073123+00:00",
+  "result_classification": "BOUNDED_PASS",
+  "raw_log_path": "docs/upgrade/stage4a/evidence/pilots/execution_unit_w8/run.log",
+  "independent_validation_status": "NOT_VALIDATED"
+}

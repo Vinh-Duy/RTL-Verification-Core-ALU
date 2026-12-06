@@ -1,0 +1,25 @@
+{
+  "stage":"4A",
+  "production_source_fingerprints":"evidence/source_fingerprints.txt",
+  "artifacts":[
+    "STAGE4A_FORMAL_TOOLCHAIN_RECOVERY.md",
+    "STAGE4A_BACKEND_QUALIFICATION.md",
+    "STAGE4A_FORMAL_CONTRACT.md",
+    "STAGE4A_ASSUMPTION_AUDIT.md",
+    "STAGE4A_DIVIDER_MATHEMATICAL_DERIVATION.md",
+    "STAGE4A_HARNESS_ARCHITECTURE.md",
+    "STAGE4A_NON_VACUITY_REPORT.md",
+    "STAGE4A_NEGATIVE_CONTROL_REPORT.md",
+    "STAGE4A_PROOF_PILOT_REPORT.md",
+    "STAGE4A_COUNTEREXAMPLE_REPLAY_REPORT.md",
+    "STAGE4A_PROOF_OBLIGATION_MATRIX.json",
+    "STAGE4A_BACKEND_QUALIFICATION_MATRIX.json",
+    "STAGE4A_ACCEPTANCE_MATRIX.json",
+    "STAGE4A_FINDINGS.json",
+    "STAGE4A_FINAL_VERDICT.md",
+    "STAGE4B_COMPREHENSIVE_FORMAL_EXECUTION_PROTOCOL.md",
+    "../../../../formal/proof_runner.py",
+    "../../../../formal/counterexample_replay.py",
+    "../../../../tests/test_stage4a_proof_runner.py"
+  ]
+}

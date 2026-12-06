@@ -1,0 +1,14 @@
+{
+  "run_id": "QUAL-INDUCT-FAIL-2026-12-05T15:58:14.381357+00:00",
+  "property_id": "QUAL-INDUCT-FAIL",
+  "dut_source_hash": "0b2e16fd2d484b068a1cd83b8be40f3a27b1a821154435e29a9fc9731a1e7399",
+  "harness_source_hash": "0b2e16fd2d484b068a1cd83b8be40f3a27b1a821154435e29a9fc9731a1e7399",
+  "configuration_hash": "2bb9b29acd38feb850d1841b3b580c13614c9764eec913e793ad45678b66d2be",
+  "width": null,
+  "engine": "smtbmc z3",
+  "exit_status": 4,
+  "completion": "2026-12-05T15:58:14.381357+00:00",
+  "result_classification": "COUNTEREXAMPLE",
+  "raw_log_path": "docs/upgrade/stage4a/evidence/qualification/induction_fail/run.log",
+  "independent_validation_status": "NOT_VALIDATED"
+}

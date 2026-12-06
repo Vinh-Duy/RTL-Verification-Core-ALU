@@ -1,0 +1,54 @@
+{
+  "stage": "3B",
+  "initial_head": "dc5c792",
+  "branch": "main",
+  "bundle_sha256": "4c4e48b7fa87f2b15c3f904b6a4053b1608edac20a52900d7199bea48c3eb809",
+  "gates": {
+    "STAGE2_F001_REPAIR_CLOSURE": "PASS",
+    "ARITHMETIC_CORRECTNESS": "PASS",
+    "SEQUENTIAL_PROTOCOL": "PASS",
+    "DIVIDER_REGRESSION": "PASS",
+    "SEQUENTIAL_DISCREPANCY_CLOSURE": "PASS",
+    "VERIFICATION_INFRASTRUCTURE_INTEGRITY": "PASS",
+    "FORMAL_ARITHMETIC_PROOF_SCOPE": "PASS",
+    "SYNTHESIS_REGRESSION_ACCEPTANCE": "PASS",
+    "HISTORICAL_EVIDENCE_PRESERVATION": "PASS",
+    "TOOLCHAIN_READINESS": "CONDITIONAL_GO",
+    "OVERALL_STAGE3B": "PASS",
+    "STAGE4_EXECUTION_READINESS": "CONDITIONAL_GO"
+  },
+  "arithmetic": {
+    "w8": {
+      "cases": 524288,
+      "pre_failures": 49216,
+      "post_failures": 0
+    },
+    "w16": {
+      "cases": 2376,
+      "failures": 0
+    },
+    "w32": {
+      "cases": 2376,
+      "failures": 0
+    }
+  },
+  "sequential": {
+    "seed": 20260314,
+    "w8": 10000,
+    "w16": 10000,
+    "w32": 10000,
+    "w8_exhaustive_shl": 65536
+  },
+  "divider": {
+    "w8": 65536,
+    "w16": 2209,
+    "w32": 9025
+  },
+  "formal": {
+    "pre_repair": "COUNTEREXAMPLE",
+    "post_repair": "PROVEN",
+    "scope": "8-bit non-DIV legacy-compatible combinational domain",
+    "div": "EXCLUDED_DOCUMENTED_CONTRACT_MISMATCH",
+    "sby": "NOT_AVAILABLE"
+  }
+}

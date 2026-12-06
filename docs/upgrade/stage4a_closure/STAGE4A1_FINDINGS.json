@@ -1,0 +1,27 @@
+[
+  {
+    "id": "STAGE4A1-F001",
+    "severity": "HIGH",
+    "finding": "Previous induction negative result was misclassified as COUNTEREXAMPLE; corrected to INDUCTION_STEP_FAILURE with UNKNOWN overall."
+  },
+  {
+    "id": "STAGE4A1-F002",
+    "severity": "HIGH",
+    "finding": "Production ghost/protocol proofs and production cover witnesses remain incomplete."
+  },
+  {
+    "id": "STAGE4A1-F003",
+    "severity": "MEDIUM",
+    "finding": "Verilator is available as a Homebrew formula but is not installed or validated."
+  },
+  {
+    "id": "STAGE4A1-F004",
+    "severity": "MEDIUM",
+    "finding": "Large preserved Stage 3B virtual environment/evidence is the dominant repository storage artifact."
+  },
+  {
+    "id": "STAGE4A1-F005",
+    "severity": "LOW",
+    "finding": "No production RTL defect was demonstrated by Stage 4A.1."
+  }
+]

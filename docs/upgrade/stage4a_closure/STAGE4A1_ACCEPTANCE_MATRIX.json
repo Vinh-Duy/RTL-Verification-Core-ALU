@@ -1,0 +1,82 @@
+[
+  {
+    "gate": "Repository artifact governance",
+    "status": "PASS",
+    "evidence": "Inventory and cleanup proposal complete"
+  },
+  {
+    "gate": "Historical evidence integrity",
+    "status": "PASS",
+    "evidence": "Historical bundle hashes corrected/reported"
+  },
+  {
+    "gate": "Production RTL preservation",
+    "status": "PASS",
+    "evidence": "Production source hashes unchanged"
+  },
+  {
+    "gate": "Proof classification integrity",
+    "status": "PASS",
+    "evidence": "Induction-step result corrected"
+  },
+  {
+    "gate": "BMC qualification",
+    "status": "PASS",
+    "evidence": "Reachable BMC false property replayed"
+  },
+  {
+    "gate": "Unbounded proof qualification",
+    "status": "PASS",
+    "evidence": "Positive k-induction; negative separate UNKNOWN"
+  },
+  {
+    "gate": "Cover qualification",
+    "status": "PASS",
+    "evidence": "Reachable witness; insufficient bound not reachability proof"
+  },
+  {
+    "gate": "Ghost transaction model",
+    "status": "PARTIAL",
+    "evidence": "Implemented and compiled; not fully SBY-closed"
+  },
+  {
+    "gate": "Property obligation completeness",
+    "status": "BLOCKED",
+    "evidence": "Universal matrix not fully executed"
+  },
+  {
+    "gate": "Divider invariant readiness",
+    "status": "PASS",
+    "evidence": "Mathematical mapping documented"
+  },
+  {
+    "gate": "Production pilots all widths",
+    "status": "PASS",
+    "evidence": "W8/W16/W32 bounded pilots executed"
+  },
+  {
+    "gate": "Production cover non-vacuity",
+    "status": "BLOCKED",
+    "evidence": "Production cover campaign incomplete"
+  },
+  {
+    "gate": "Formal negative controls",
+    "status": "PASS",
+    "evidence": "Eleven isolated controls compiled and run"
+  },
+  {
+    "gate": "Reachable replay",
+    "status": "PASS",
+    "evidence": "BMC, protocol, arithmetic replay completed"
+  },
+  {
+    "gate": "Stage4B protocol freeze",
+    "status": "PASS",
+    "evidence": "Protocol written"
+  },
+  {
+    "gate": "Verilator readiness",
+    "status": "BLOCKED",
+    "evidence": "Formula known; executable not installed"
+  }
+]
