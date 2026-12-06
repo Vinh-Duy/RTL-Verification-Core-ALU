@@ -1,0 +1,13 @@
+[options]
+mode bmc
+depth 20
+[engines]
+smtbmc z3
+[script]
+read_verilog -formal -sv divzero_reset_r4.sv
+read_verilog -formal -sv execution_unit_observed.sv
+chparam -set WIDTH 8 divzero_reset_r4
+prep -top divzero_reset_r4
+[files]
+formal/execution_unit/r4/harnesses/divzero_reset_r4.sv
+formal/execution_unit/observed/execution_unit_observed.sv

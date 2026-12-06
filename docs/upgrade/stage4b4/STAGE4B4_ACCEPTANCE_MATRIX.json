@@ -1,0 +1,89 @@
+{
+  "stage": "4B4",
+  "gates": [
+    {
+      "gate": 1,
+      "name": "Production preservation",
+      "status": "PASS",
+      "evidence": "HEAD hashes unchanged; no production RTL edits in this session"
+    },
+    {
+      "gate": 2,
+      "name": "Historical evidence integrity",
+      "status": "PASS",
+      "evidence": "STAGE4B1-3 ZIPs SHA-256 matched reported values"
+    },
+    {
+      "gate": 3,
+      "name": "Observation equivalence",
+      "status": "CONDITIONAL_PROOF",
+      "evidence": "Observed copy differs only by exported outputs; full formal equivalence not yet run"
+    },
+    {
+      "gate": 4,
+      "name": "Unbounded transaction conservation",
+      "status": "FAIL",
+      "evidence": "INDUCTION_STEP_FAILURE inherited and not closed"
+    },
+    {
+      "gate": 5,
+      "name": "Unbounded protocol safety",
+      "status": "FAIL",
+      "evidence": "only depth-40 BMC pass"
+    },
+    {
+      "gate": 6,
+      "name": "Reset and recovery closure",
+      "status": "NOT RUN",
+      "evidence": "no valid unbounded reset lemma"
+    },
+    {
+      "gate": 7,
+      "name": "Internal timing and progress",
+      "status": "BLOCKED",
+      "evidence": "deadline/progress strengthening unresolved"
+    },
+    {
+      "gate": 8,
+      "name": "Sequential multiplication",
+      "status": "TIMEOUT",
+      "evidence": "width-specific timeout not closed"
+    },
+    {
+      "gate": 9,
+      "name": "Divider transition/invariant",
+      "status": "BLOCKED",
+      "evidence": "no production-wide unbounded proof"
+    },
+    {
+      "gate": 10,
+      "name": "Final Euclidean correctness",
+      "status": "NOT RUN",
+      "evidence": "N=Q*D+R and uniqueness unresolved"
+    },
+    {
+      "gate": 11,
+      "name": "Mutation reconciliation",
+      "status": "PARTIAL",
+      "evidence": "historical mutant matrix inherited but replay remains incomplete"
+    },
+    {
+      "gate": 12,
+      "name": "End-to-end composition",
+      "status": "FAIL",
+      "evidence": "mandatory dependencies unresolved"
+    },
+    {
+      "gate": 13,
+      "name": "Evidence integrity",
+      "status": "PASS",
+      "evidence": "hashes, statuses and raw logs preserved"
+    },
+    {
+      "gate": 14,
+      "name": "Artifact governance",
+      "status": "PASS",
+      "evidence": "raw evidence external; compact reports in repository"
+    }
+  ]
+}

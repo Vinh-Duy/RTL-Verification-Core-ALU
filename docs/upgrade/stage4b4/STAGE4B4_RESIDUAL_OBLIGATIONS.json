@@ -1,0 +1,59 @@
+{
+  "stage": "4B4",
+  "initial_head": "dc5c792b602c7b476c98d3b6678ae47405d81c37",
+  "production_hashes": {
+    "rtl/alu_parametric.sv": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "rtl/execution_unit.sv": "794d2b735a26b4048b9577313578f4824ea411c1bce6599ea1a262bc7ba241a0"
+  },
+  "obligations": [
+    {
+      "id": "A-STANDALONE",
+      "scope": "all arithmetic opcodes, widths 8/16/32",
+      "status": "PROVEN",
+      "basis": "actual independent Yosys-SAT recheck, 24/24 pass",
+      "dependency": "none"
+    },
+    {
+      "id": "C-PROTOCOL",
+      "scope": "protocol safety, widths 8/16/32",
+      "status": "BOUNDED_PASS",
+      "basis": "SBY/Z3 BMC depth 40; width32 still in progress",
+      "dependency": "unbounded induction strengthening"
+    },
+    {
+      "id": "T-CONSERVATION",
+      "scope": "transaction conservation, all widths",
+      "status": "UNKNOWN",
+      "basis": "historical width8 induction-step failure not closed",
+      "dependency": "strengthening conjunction"
+    },
+    {
+      "id": "A-SEQMUL",
+      "scope": "sequential multiplication, widths 8/16/32",
+      "status": "TIMEOUT",
+      "basis": "historical timeout; no monolithic rerun",
+      "dependency": "operand capture and result forwarding decomposition"
+    },
+    {
+      "id": "D-DIVIDER",
+      "scope": "restoring divider, all widths",
+      "status": "BLOCKED",
+      "basis": "no unbounded invariant, transition, termination or Euclidean proof completed",
+      "dependency": "production-connected transition and induction"
+    },
+    {
+      "id": "G-RESET",
+      "scope": "reset and recovery, all widths",
+      "status": "UNKNOWN",
+      "basis": "bounded evidence only",
+      "dependency": "unbounded reset lemma"
+    },
+    {
+      "id": "E-ENDTOEND",
+      "scope": "all opcodes and widths",
+      "status": "BLOCKED",
+      "basis": "protocol, multiplier/divider and composition dependencies unresolved",
+      "dependency": "complete dependency graph discharge"
+    }
+  ]
+}

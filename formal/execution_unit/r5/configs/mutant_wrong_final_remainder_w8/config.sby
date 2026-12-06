@@ -1,0 +1,13 @@
+[options]
+mode bmc
+depth 20
+[engines]
+smtbmc z3
+[script]
+read_verilog -formal -sv divider_transition_r4.sv
+read_verilog -formal -sv execution_unit_wrong_final_remainder_mutant.sv
+chparam -set WIDTH 8 divider_transition_r4
+prep -top divider_transition_r4
+[files]
+formal/execution_unit/r4/harnesses/divider_transition_r4.sv
+formal/execution_unit/r3/mutants/execution_unit_wrong_final_remainder_mutant.sv

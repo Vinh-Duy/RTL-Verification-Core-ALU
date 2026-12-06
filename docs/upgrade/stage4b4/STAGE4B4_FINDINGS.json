@@ -1,0 +1,37 @@
+{
+  "stage": "4B4",
+  "findings": [
+    {
+      "severity": "HIGH",
+      "id": "F1",
+      "title": "Unbounded protocol/conservation unresolved",
+      "scope": "all widths",
+      "classification": "UNKNOWN",
+      "disposition": "Preserve residual obligation"
+    },
+    {
+      "severity": "HIGH",
+      "id": "F2",
+      "title": "Sequential multiplication unresolved",
+      "scope": "all widths",
+      "classification": "TIMEOUT",
+      "disposition": "Use local operand/forwarding decomposition"
+    },
+    {
+      "severity": "HIGH",
+      "id": "F3",
+      "title": "Divider final correctness unresolved",
+      "scope": "all widths",
+      "classification": "BLOCKED",
+      "disposition": "Production-connected transition and induction required"
+    },
+    {
+      "severity": "MEDIUM",
+      "id": "F4",
+      "title": "WIDTH32 protocol run stopped",
+      "scope": "WIDTH32",
+      "classification": "RESOURCE_STOP",
+      "disposition": "No PASS or unbounded claim"
+    }
+  ]
+}

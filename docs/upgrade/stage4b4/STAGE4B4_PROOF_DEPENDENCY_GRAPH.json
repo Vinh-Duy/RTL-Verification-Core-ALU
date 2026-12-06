@@ -1,0 +1,35 @@
+{
+  "stage": "4B4",
+  "nodes": {
+    "P-STANDALONE": "PROVEN",
+    "P-PROTOCOL-W8": "BOUNDED_PASS",
+    "P-PROTOCOL-W16": "BOUNDED_PASS",
+    "P-PROTOCOL-W32": "RESOURCE_STOP",
+    "P-CONSERVATION": "UNKNOWN",
+    "P-SEQMUL": "TIMEOUT",
+    "P-DIVIDER": "BLOCKED",
+    "P-RESET": "UNKNOWN",
+    "P-ENDTOEND": "BLOCKED"
+  },
+  "edges": {
+    "P-ENDTOEND": [
+      "P-CONSERVATION",
+      "P-SEQMUL",
+      "P-DIVIDER",
+      "P-RESET",
+      "P-PROTOCOL-W8",
+      "P-PROTOCOL-W16",
+      "P-PROTOCOL-W32"
+    ],
+    "P-CONSERVATION": [
+      "P-PROTOCOL-W8",
+      "P-PROTOCOL-W16",
+      "P-PROTOCOL-W32"
+    ],
+    "P-DIVIDER": [
+      "P-SEQMUL"
+    ]
+  },
+  "circular_dependencies": [],
+  "discharged": false
+}

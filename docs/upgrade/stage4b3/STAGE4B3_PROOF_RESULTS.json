@@ -1,0 +1,72 @@
+[
+  {
+    "property_id": "D01-D12",
+    "width": 8,
+    "classification": "BOUNDED_PASS",
+    "bound": 16,
+    "proof_mode": "bmc",
+    "dut_source_hash": "794d2b735a26b4048b9577313578f4824ea411c1bce6599ea1a262bc7ba241a0",
+    "harness_hash": "103c7f71e3bc33ac52bd0014fc7ac63cb49adef7ef3c458490eeabed8d8f3128",
+    "configuration_hash": "103c7f71e3bc33ac52bd0014fc7ac63cb49adef7ef3c458490eeabed8d8f3128",
+    "assumptions": [
+      "initial reset",
+      "request opcode 0/3",
+      "nonzero divisor when DIVIDE"
+    ],
+    "raw_evidence": "external stage4b3 observed_bmc_w8 run.log",
+    "dependencies": "ghost/invariant mapping documented",
+    "engine": "smtbmc z3",
+    "exit_status": 0
+  },
+  {
+    "property_id": "D01-D12",
+    "width": 16,
+    "classification": "BOUNDED_PASS_PARTIAL",
+    "bound": 15,
+    "proof_mode": "bmc",
+    "dut_source_hash": "794d2b735a26b4048b9577313578f4824ea411c1bce6599ea1a262bc7ba241a0",
+    "harness_hash": "103c7f71e3bc33ac52bd0014fc7ac63cb49adef7ef3c458490eeabed8d8f3128",
+    "configuration_hash": "103c7f71e3bc33ac52bd0014fc7ac63cb49adef7ef3c458490eeabed8d8f3128",
+    "assumptions": [
+      "initial reset",
+      "nonzero divisor"
+    ],
+    "raw_evidence": "external stage4b3 observed_bmc_w16 run.log (stopped after step15)",
+    "dependencies": "width16 completion beyond step15 not established",
+    "engine": "smtbmc z3",
+    "exit_status": null
+  },
+  {
+    "property_id": "D01-D12",
+    "width": 32,
+    "classification": "NOT_RUN",
+    "proof_mode": "bmc",
+    "dut_source_hash": "794d2b735a26b4048b9577313578f4824ea411c1bce6599ea1a262bc7ba241a0",
+    "harness_hash": "103c7f71e3bc33ac52bd0014fc7ac63cb49adef7ef3c458490eeabed8d8f3128",
+    "configuration_hash": "103c7f71e3bc33ac52bd0014fc7ac63cb49adef7ef3c458490eeabed8d8f3128",
+    "assumptions": [],
+    "raw_evidence": null,
+    "dependencies": "monolithic proof not executed",
+    "engine": "smtbmc z3",
+    "exit_status": null
+  },
+  {
+    "property_id": "C-DIVIDER",
+    "width": 8,
+    "classification": "COVER_REACHED",
+    "proof_mode": "cover",
+    "bound": 16,
+    "dut_source_hash": "794d2b735a26b4048b9577313578f4824ea411c1bce6599ea1a262bc7ba241a0",
+    "harness_hash": "103c7f71e3bc33ac52bd0014fc7ac63cb49adef7ef3c458490eeabed8d8f3128",
+    "configuration_hash": "103c7f71e3bc33ac52bd0014fc7ac63cb49adef7ef3c458490eeabed8d8f3128",
+    "assumptions": [
+      "initial reset",
+      "opcode 0/3"
+    ],
+    "raw_evidence": "external stage4b3 observed_cover_w8 run.log",
+    "dependencies": [],
+    "engine": "smtbmc z3",
+    "exit_status": 0,
+    "cover_count": 5
+  }
+]

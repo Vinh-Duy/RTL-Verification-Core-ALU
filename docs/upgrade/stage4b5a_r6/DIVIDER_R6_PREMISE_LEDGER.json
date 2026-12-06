@@ -1,0 +1,26 @@
+{
+  "requested_actual_width_elaboration": {
+    "8":{"requested":8,"actual":8,"req_a":8,"req_b":8,"resp_result":16},
+    "16":{"requested":16,"actual":16,"req_a":16,"req_b":16,"resp_result":32},
+    "32":{"requested":32,"actual":32,"req_a":32,"req_b":32,"resp_result":64}
+  },
+  "premises": {
+    "A_acceptance_initialization":"MACHINE-PROVEN by divider transition harnesses WIDTH 8/16/32",
+    "B_active_state_invariant":"MACHINE-PROVEN by active_state_r6 BMC+k-induction WIDTH 8/16/32",
+    "C_dividend_shift":"MACHINE-PROVEN by combined divider transition recurrence WIDTH 8/16/32",
+    "D_restoring_recurrence":"MACHINE-PROVEN by combined divider transition recurrence WIDTH 8/16/32",
+    "E_divisor_stability":"MACHINE-PROVEN in combined active-state/transition scope",
+    "F_counter_increment":"MACHINE-PROVEN in combined divider transition scope",
+    "G_state_termination":"MACHINE-PROVEN/COMPOSED at WIDTH 8/16/32; WIDTH32 BMC36 + induction evidence",
+    "H_final_forwarding":"MACHINE-PROVEN in combined transition assertions",
+    "I_finite_width_interpretation":"MATHEMATICAL COMPOSITION from W+1 trial and active remainder bound"
+  },
+  "machine_evidence": {
+    "active_w32_bmc":"formal/execution_unit/r6/configs/active_w32_bmc/logfile.txt",
+    "active_w32_prove":"formal/execution_unit/r6/configs/active_w32_prove/logfile.txt",
+    "active_w16":"formal/execution_unit/r6/configs/active_w16_prove/logfile.txt",
+    "active_w8":"formal/execution_unit/r6/configs/active_w8_prove/logfile.txt",
+    "combined_w32_recovery":"formal/execution_unit/r4/configs/divider_w32_bmc and divider_w32_prove"
+  },
+  "operation_theorem":{"width_8":"ESTABLISHED","width_16":"ESTABLISHED","width_32":"ESTABLISHED","scope":"uninterrupted accepted nonzero division"}
+}

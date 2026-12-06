@@ -1,0 +1,6 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:25 (25)
+Elapsed process time [H:MM:SS (secs)]: 0:00:13 (13)
+engine_0 (smtbmc z3) returned FAIL
+counterexample trace: engine_0/trace.vcd
+counterexample trace: engine_0/trace.yw
+  failed assertion divider_transition_r4._witness_.check_divider_transition_r4_sv_52_assert_307 at divider_transition_r4.sv:52.13-52.58 step 11

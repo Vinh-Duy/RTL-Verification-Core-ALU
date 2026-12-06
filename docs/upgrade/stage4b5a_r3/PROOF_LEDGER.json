@@ -1,0 +1,18 @@
+{
+  "mandatory_property_inventory": [
+    "QT-QUPDATE", "DT-CAPTURE-INIT", "DT-SHIFT-TRIAL", "DT-COUNTER-FORWARD",
+    "DZ-RESET-RESULT", "MC-COMPARISON-GT"
+  ],
+  "production_observed_source": "formal/execution_unit/observed/execution_unit_observed.sv",
+  "production_source_hash_sha256": "9d7094fddb4f88c7bfb86a9f7d73f15a9d6d336f76f88ea6309525853da6caf9",
+  "properties": [
+    {"id":"QT-QUPDATE","widths":{"8":"PASS_BMC_PASS_KIND","16":"PASS_BMC_PASS_KIND","32":"PASS_BMC_PASS_KIND"},"dependencies":[]},
+    {"id":"DT-CAPTURE-INIT","widths":{"8":"PASS_BMC_PASS_KIND","16":"PASS_BMC_PASS_KIND","32":"PASS_BMC_PASS_KIND"},"dependencies":["QT-QUPDATE"]},
+    {"id":"DT-SHIFT-TRIAL","widths":{"8":"PASS_BMC_PASS_KIND","16":"PASS_BMC_PASS_KIND","32":"PASS_BMC_PASS_KIND"},"dependencies":["DT-CAPTURE-INIT"]},
+    {"id":"DT-COUNTER-FORWARD","widths":{"8":"PASS_BMC_PASS_KIND","16":"PASS_BMC_PASS_KIND","32":"PASS_BMC_PASS_KIND"},"dependencies":["DT-SHIFT-TRIAL"]},
+    {"id":"DZ-RESET-RESULT","widths":{"8":"PASS_BMC","16":"PASS_BMC","32":"PASS_BMC"},"dependencies":[]},
+    {"id":"EUCLIDEAN-COMPOSITION","widths":{"8":"BLOCKED","16":"BLOCKED","32":"BLOCKED"},"dependencies":["range-preservation","exact-termination","Euclidean uniqueness"]},
+    {"id":"RESET-ALL-STATES","widths":{"8":"PARTIAL_BMC","16":"PARTIAL_BMC","32":"PARTIAL_BMC"},"dependencies":["reset assertions by state"]},
+    {"id":"MC-COMPARISON-GT","widths":{"8":"COUNTEREXAMPLE","16":"COUNTEREXAMPLE","32":"COUNTEREXAMPLE"},"dependencies":["QT-QUPDATE"]}
+  ]
+}

@@ -1,0 +1,13 @@
+[options]
+mode bmc
+depth 20
+[engines]
+smtbmc z3
+[script]
+read_verilog -formal -sv quotient_transition_r4.sv
+read_verilog -formal -sv execution_unit_comparison_gt_mutant.sv
+chparam -set WIDTH 16 quotient_transition_r4
+prep -top quotient_transition_r4
+[files]
+formal/execution_unit/r4/harnesses/quotient_transition_r4.sv
+formal/execution_unit/r3/mutants/execution_unit_comparison_gt_mutant.sv

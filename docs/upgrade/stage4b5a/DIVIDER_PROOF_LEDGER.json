@@ -1,0 +1,86 @@
+{
+  "stage": "4B.5A",
+  "verdict": "PARTIAL",
+  "production_source_sha256": "794d2b735a26b4048b9577313578f4824ea411c1bce6599ea1a262bc7ba241a0",
+  "width_status": {
+    "8": {
+      "production_transition_correspondence": "CONDITIONAL_PROOF",
+      "next_bit": "PROVEN",
+      "trial_remainder": "PROVEN",
+      "unsigned_comparison": "PROVEN",
+      "quotient_decision": "PROVEN",
+      "remainder_update": "PROVEN",
+      "quotient_update": "PROVEN",
+      "width_safety": "PROVEN",
+      "initialization": "CONDITIONAL_PROOF",
+      "range_preservation": "PROVEN",
+      "counter_progression": "PROVEN",
+      "termination": "CONDITIONAL_PROOF",
+      "mathematical_invariant": "PROVEN",
+      "euclidean_relation": "CONDITIONAL_PROOF",
+      "quotient_output": "BOUNDED_PASS",
+      "reset_handling": "BOUNDED_PASS",
+      "mutant_sensitivity": "BLOCKED",
+      "counterexample_replay": "BOUNDED_PASS"
+    },
+    "16": {
+      "production_transition_correspondence": "CONDITIONAL_PROOF",
+      "next_bit": "PROVEN",
+      "trial_remainder": "PROVEN",
+      "unsigned_comparison": "PROVEN",
+      "quotient_decision": "PROVEN",
+      "remainder_update": "PROVEN",
+      "quotient_update": "PROVEN",
+      "width_safety": "PROVEN",
+      "initialization": "CONDITIONAL_PROOF",
+      "range_preservation": "PROVEN",
+      "counter_progression": "PROVEN",
+      "termination": "CONDITIONAL_PROOF",
+      "mathematical_invariant": "PROVEN",
+      "euclidean_relation": "CONDITIONAL_PROOF",
+      "quotient_output": "BOUNDED_PASS",
+      "reset_handling": "BOUNDED_PASS",
+      "mutant_sensitivity": "BLOCKED",
+      "counterexample_replay": "BOUNDED_PASS"
+    },
+    "32": {
+      "production_transition_correspondence": "CONDITIONAL_PROOF",
+      "next_bit": "PROVEN",
+      "trial_remainder": "PROVEN",
+      "unsigned_comparison": "PROVEN",
+      "quotient_decision": "PROVEN",
+      "remainder_update": "PROVEN",
+      "quotient_update": "PROVEN",
+      "width_safety": "PROVEN",
+      "initialization": "CONDITIONAL_PROOF",
+      "range_preservation": "PROVEN",
+      "counter_progression": "PROVEN",
+      "termination": "CONDITIONAL_PROOF",
+      "mathematical_invariant": "PROVEN",
+      "euclidean_relation": "CONDITIONAL_PROOF",
+      "quotient_output": "BOUNDED_PASS",
+      "reset_handling": "BOUNDED_PASS",
+      "mutant_sensitivity": "BLOCKED",
+      "counterexample_replay": "BOUNDED_PASS"
+    }
+  },
+  "evidence_bundle": {
+    "absolute_path": "/Users/vinhduy/Documents/RTL-Verification-Evidence/STAGE4B5A_EVIDENCE_BUNDLE.zip",
+    "sha256": "370b34c16a487a45df05e5b1f8b180e42049d4d87d03cd1dd079eae75050c355"
+  },
+  "machine_evidence": {
+    "z3_results": "results/stage4b5a/stage4b5a_local_results.json",
+    "icarus_replays": [
+      "results/stage4b5a/divider_replay_w8.log",
+      "results/stage4b5a/divider_replay_w16.log",
+      "results/stage4b5a/divider_replay_w32.log"
+    ]
+  },
+  "mutant_reconciliation": {
+    "historical_mutants": 15,
+    "genuine_reachable_kills_in_new_campaign": 0,
+    "status": "BLOCKED",
+    "reason": "The archived Stage 4B.3 negative run logs are SBY errors that report the mutant source missing; these are compilation/path failures, not semantic counterexamples.",
+    "representative_four": ["counter_final", "dividend_capture", "divzero", "remainder_init"]
+  }
+}

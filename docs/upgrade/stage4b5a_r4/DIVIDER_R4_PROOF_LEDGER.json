@@ -1,0 +1,22 @@
+{
+  "mandatory_property_width_inventory": [
+    {"property":"quotient_transition","widths":[8,16,32]},
+    {"property":"combined_divider_transition","widths":[8,16,32]},
+    {"property":"divide_zero_reset","widths":[8,16,32]},
+    {"property":"comparison_gt_mutant","widths":[8,16,32]}
+  ],
+  "elaboration": {
+    "8":{"actual_top_width":8,"actual_dut_width":8,"req_a":8,"resp_result":16,"validated":"ELABORATION_OK"},
+    "16":{"actual_top_width":16,"actual_dut_width":16,"req_a":16,"resp_result":32,"validated":"ELABORATION_OK"},
+    "32":{"actual_top_width":32,"actual_dut_width":32,"req_a":32,"resp_result":64,"validated":"ELABORATION_OK"}
+  },
+  "properties": {
+    "quotient_transition":{"8":"PASS_BMC_PASS_KIND","16":"PASS_BMC_PASS_KIND","32":"PASS_BMC_PASS_KIND"},
+    "combined_divider_transition":{"8":"PASS_BMC_PASS_KIND","16":"PASS_BMC_PASS_KIND","32":"PASS_BMC_UNKNOWN_INDUCTION","details":"BMC PASS depth36; k-induction not completed within run window"},
+    "divide_zero_reset":{"8":"PASS_BMC","16":"PASS_BMC","32":"PASS_BMC"},
+    "comparison_gt_mutant":{"8":"COUNTEREXAMPLE step4","16":"COUNTEREXAMPLE step4","32":"COUNTEREXAMPLE step4"},
+    "range_preservation":{"8":"NOT_ESTABLISHED","16":"NOT_ESTABLISHED","32":"NOT_ESTABLISHED"},
+    "exact_termination":{"8":"NOT_ESTABLISHED","16":"NOT_ESTABLISHED","32":"NOT_ESTABLISHED"},
+    "euclidean_composition":{"8":"NOT_ESTABLISHED","16":"NOT_ESTABLISHED","32":"NOT_ESTABLISHED"}
+  }
+}

@@ -1,0 +1,103 @@
+SBY 16:52:21 [formal/execution_unit/r6/configs/active_w32_prove] Removing directory '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r6/configs/active_w32_prove'.
+SBY 16:52:21 [formal/execution_unit/r6/configs/active_w32_prove] Copy '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r6/harnesses/active_state_r6.sv' to '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r6/configs/active_w32_prove/src/active_state_r6.sv'.
+SBY 16:52:21 [formal/execution_unit/r6/configs/active_w32_prove] Copy '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/observed/execution_unit_observed.sv' to '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r6/configs/active_w32_prove/src/execution_unit_observed.sv'.
+SBY 16:52:21 [formal/execution_unit/r6/configs/active_w32_prove] engine_0: smtbmc z3
+SBY 16:52:21 [formal/execution_unit/r6/configs/active_w32_prove] base: starting process "cd formal/execution_unit/r6/configs/active_w32_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 16:52:25 [formal/execution_unit/r6/configs/active_w32_prove] base: finished (returncode=0)
+SBY 16:52:25 [formal/execution_unit/r6/configs/active_w32_prove] prep: starting process "cd formal/execution_unit/r6/configs/active_w32_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY 16:52:28 [formal/execution_unit/r6/configs/active_w32_prove] prep: finished (returncode=0)
+SBY 16:52:28 [formal/execution_unit/r6/configs/active_w32_prove] smt2: starting process "cd formal/execution_unit/r6/configs/active_w32_prove/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 16:52:32 [formal/execution_unit/r6/configs/active_w32_prove] smt2: finished (returncode=0)
+SBY 16:52:32 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: starting process "cd formal/execution_unit/r6/configs/active_w32_prove; yosys-smtbmc -s z3 --presat --noprogress -t 36  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 16:52:32 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.induction: starting process "cd formal/execution_unit/r6/configs/active_w32_prove; yosys-smtbmc -s z3 --presat -i --noprogress -t 36  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 16:52:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY 16:52:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.induction: ##   0:00:00  Solver: z3
+SBY 16:52:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.induction: ##   0:00:00  Trying induction in step 36..
+SBY 16:52:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 16:52:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 16:52:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 16:52:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.induction: ##   0:00:00  Trying induction in step 35..
+SBY 16:52:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 16:52:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 16:52:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.induction: ##   0:00:00  Trying induction in step 34..
+SBY 16:52:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 16:52:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 16:52:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 16:52:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 16:52:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 16:52:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 16:52:34 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 16:52:34 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 16:52:34 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.induction: ##   0:00:00  Status: passed
+SBY 16:52:34 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.induction: finished (returncode=0)
+SBY 16:52:34 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.induction: Status returned by engine for induction: pass
+SBY 16:52:34 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 6..
+SBY 16:52:34 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 6..
+SBY 16:52:36 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:02  Checking assumptions in step 7..
+SBY 16:52:36 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:02  Checking assertions in step 7..
+SBY 16:52:36 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:03  Checking assumptions in step 8..
+SBY 16:52:37 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:03  Checking assertions in step 8..
+SBY 16:52:37 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:04  Checking assumptions in step 9..
+SBY 16:52:38 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:05  Checking assertions in step 9..
+SBY 16:52:39 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:06  Checking assumptions in step 10..
+SBY 16:52:40 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:07  Checking assertions in step 10..
+SBY 16:52:41 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:08  Checking assumptions in step 11..
+SBY 16:52:45 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:11  Checking assertions in step 11..
+SBY 16:52:45 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:12  Checking assumptions in step 12..
+SBY 16:52:48 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:14  Checking assertions in step 12..
+SBY 16:52:49 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:15  Checking assumptions in step 13..
+SBY 16:52:52 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:18  Checking assertions in step 13..
+SBY 16:52:52 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:19  Checking assumptions in step 14..
+SBY 16:52:53 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:20  Checking assertions in step 14..
+SBY 16:52:54 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:21  Checking assumptions in step 15..
+SBY 16:52:57 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:23  Checking assertions in step 15..
+SBY 16:52:57 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:24  Checking assumptions in step 16..
+SBY 16:52:59 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:26  Checking assertions in step 16..
+SBY 16:53:00 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:26  Checking assumptions in step 17..
+SBY 16:53:03 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:30  Checking assertions in step 17..
+SBY 16:53:04 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:30  Checking assumptions in step 18..
+SBY 16:53:13 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:39  Checking assertions in step 18..
+SBY 16:53:14 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:40  Checking assumptions in step 19..
+SBY 16:53:18 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:45  Checking assertions in step 19..
+SBY 16:53:19 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:46  Checking assumptions in step 20..
+SBY 16:53:22 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:49  Checking assertions in step 20..
+SBY 16:53:24 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:50  Checking assumptions in step 21..
+SBY 16:53:27 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:54  Checking assertions in step 21..
+SBY 16:53:28 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:55  Checking assumptions in step 22..
+SBY 16:53:30 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:56  Checking assertions in step 22..
+SBY 16:53:31 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:58  Checking assumptions in step 23..
+SBY 16:53:32 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:00:59  Checking assertions in step 23..
+SBY 16:53:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:01:00  Checking assumptions in step 24..
+SBY 16:53:43 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:01:10  Checking assertions in step 24..
+SBY 16:53:44 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:01:11  Checking assumptions in step 25..
+SBY 16:53:52 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:01:19  Checking assertions in step 25..
+SBY 16:53:53 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:01:20  Checking assumptions in step 26..
+SBY 16:54:03 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:01:29  Checking assertions in step 26..
+SBY 16:54:03 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:01:30  Checking assumptions in step 27..
+SBY 16:54:10 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:01:37  Checking assertions in step 27..
+SBY 16:54:12 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:01:38  Checking assumptions in step 28..
+SBY 16:54:18 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:01:44  Checking assertions in step 28..
+SBY 16:54:18 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:01:45  Checking assumptions in step 29..
+SBY 16:54:21 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:01:48  Checking assertions in step 29..
+SBY 16:54:22 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:01:49  Checking assumptions in step 30..
+SBY 16:54:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:01:59  Checking assertions in step 30..
+SBY 16:54:33 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:02:00  Checking assumptions in step 31..
+SBY 16:54:39 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:02:06  Checking assertions in step 31..
+SBY 16:54:41 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:02:08  Checking assumptions in step 32..
+SBY 16:54:51 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:02:18  Checking assertions in step 32..
+SBY 16:54:52 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:02:19  Checking assumptions in step 33..
+SBY 16:55:03 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:02:30  Checking assertions in step 33..
+SBY 16:55:04 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:02:31  Checking assumptions in step 34..
+SBY 16:55:13 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:02:39  Checking assertions in step 34..
+SBY 16:55:21 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:02:48  Checking assumptions in step 35..
+SBY 16:55:29 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:02:56  Checking assertions in step 35..
+SBY 16:55:30 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: ##   0:02:57  Status: passed
+SBY 16:55:31 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: finished (returncode=0)
+SBY 16:55:31 [formal/execution_unit/r6/configs/active_w32_prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 16:55:31 [formal/execution_unit/r6/configs/active_w32_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:03:09 (189)
+SBY 16:55:31 [formal/execution_unit/r6/configs/active_w32_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:01:58 (118)
+SBY 16:55:31 [formal/execution_unit/r6/configs/active_w32_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY 16:55:31 [formal/execution_unit/r6/configs/active_w32_prove] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY 16:55:31 [formal/execution_unit/r6/configs/active_w32_prove] summary: engine_0 did not produce any traces
+SBY 16:55:31 [formal/execution_unit/r6/configs/active_w32_prove] summary: successful proof by k-induction.
+SBY 16:55:31 [formal/execution_unit/r6/configs/active_w32_prove] DONE (PASS, rc=0)

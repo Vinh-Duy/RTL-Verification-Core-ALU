@@ -1,0 +1,38 @@
+[
+  {
+    "id": "D-UNBOUNDED-INVARIANT",
+    "status": "BLOCKED",
+    "scope": "all widths",
+    "reason": "monolithic and unbounded induction not established"
+  },
+  {
+    "id": "D-W16-COMPLETE-BMC",
+    "status": "TIMEOUT_OR_STOPPED",
+    "scope": "W16 depth24",
+    "reason": "stopped after step15 for resource preservation"
+  },
+  {
+    "id": "D-W32-BMC",
+    "status": "NOT_RUN",
+    "scope": "W32",
+    "reason": "not executed monolithically"
+  },
+  {
+    "id": "D-FINAL-EUCLIDEAN",
+    "status": "NOT_RUN",
+    "scope": "all widths",
+    "reason": "N=Q*D+R and uniqueness not unboundedly proven"
+  },
+  {
+    "id": "D-RESET",
+    "status": "CONDITIONAL",
+    "scope": "all widths",
+    "reason": "bounded protocol evidence only"
+  },
+  {
+    "id": "D-WIDTH-COMPOSITION",
+    "status": "BLOCKED",
+    "scope": "16/32",
+    "reason": "width-specific decomposition and proof discharge incomplete"
+  }
+]

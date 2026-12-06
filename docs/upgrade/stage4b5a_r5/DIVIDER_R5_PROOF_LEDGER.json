@@ -1,0 +1,28 @@
+{
+  "mandatory_property_width_inventory": [
+    {"property":"active-state-invariant","widths":[8,16,32]},
+    {"property":"divider-transition","widths":[8,16,32]},
+    {"property":"exact-termination","widths":[8,16,32]},
+    {"property":"euclidean-composition","widths":[8,16,32]},
+    {"property":"divide-by-zero-reset","widths":[8,16,32]}
+  ],
+  "width32_combined_recovery": {
+    "bmc":"formal/execution_unit/r4/configs/divider_w32_bmc",
+    "induction_log":"formal/execution_unit/r4/configs/divider_w32_prove/engine_0/logfile_induction.txt",
+    "induction_status":"Temporal induction successful; Status passed",
+    "bmc_status":"PASS depth36 step35",
+    "bmc_smt2_sha256":"ef6a049f8a1aa31cf1b65babe9365f7cc1132793bda29bed79c3c93741a54bfb",
+    "prove_smt2_sha256":"ef6a049f8a1aa31cf1b65babe9365f7cc1132793bda29bed79c3c93741a54bfb",
+    "compatibility":"Both SMT2 and model IL/PREP artifacts byte-identical",
+    "classification":"COMPOSED_KIND_INDUCTIVE_SUCCESS"
+  },
+  "properties": {
+    "active_state_invariant":{"8":"PASS_BMC_PASS_KIND","16":"PASS_BMC_PASS_KIND","32":"BOUNDED/UNFINISHED"},
+    "range_and_trial":{"8":"PASS_LOCAL_BMC","16":"PASS_LOCAL_BMC","32":"NOT_COMPLETED"},
+    "dividend_quotient_representation":{"8":"NOT_COMPLETED","16":"NOT_COMPLETED","32":"NOT_COMPLETED"},
+    "exact_termination":{"8":"PASS_TRANSITION_BMC_KIND","16":"PASS_TRANSITION_BMC_KIND","32":"COMPOSED_BMC_KIND"},
+    "euclidean_composition":{"8":"BLOCKED_BY_UNPROVEN_DIVIDEND_QUOTIENT_AND_TERMINATION_PREMISES","16":"BLOCKED_BY_UNPROVEN_PREMISES","32":"BLOCKED_BY_UNPROVEN_PREMISES"},
+    "divide_zero_reset":{"8":"PASS_BMC","16":"PASS_BMC","32":"PASS_BMC"},
+    "mutants":{"wrong_dividend_capture":"COUNTEREXAMPLE_W8","wrong_remainder_init":"COUNTEREXAMPLE_W8","counter_increment_error":"COUNTEREXAMPLE_W8","wrong_final_quotient":"COUNTEREXAMPLE_W8","wrong_final_remainder":"COUNTEREXAMPLE_W8"}
+  }
+}

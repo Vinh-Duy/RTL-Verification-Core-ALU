@@ -1,0 +1,13 @@
+[options]
+mode prove
+depth 36
+[engines]
+smtbmc z3
+[script]
+read_verilog -formal -sv divider_transition_r4.sv
+read_verilog -formal -sv execution_unit_observed.sv
+chparam -set WIDTH 32 divider_transition_r4
+prep -top divider_transition_r4
+[files]
+formal/execution_unit/r4/harnesses/divider_transition_r4.sv
+formal/execution_unit/observed/execution_unit_observed.sv

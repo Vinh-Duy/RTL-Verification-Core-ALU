@@ -1,0 +1,82 @@
+[
+  {
+    "gate": "Production RTL preservation",
+    "status": "PASS",
+    "evidence": "RTL hash unchanged"
+  },
+  {
+    "gate": "Historical evidence integrity",
+    "status": "PASS",
+    "evidence": "Stage4B2 archive hash verified"
+  },
+  {
+    "gate": "Divider contract",
+    "status": "PASS",
+    "evidence": "register mapping documented"
+  },
+  {
+    "gate": "Mathematical derivation",
+    "status": "PASS",
+    "evidence": "restoring recurrence derived"
+  },
+  {
+    "gate": "RTL correspondence",
+    "status": "PASS",
+    "evidence": "behavior-preserving observed copy"
+  },
+  {
+    "gate": "W8 bounded invariant",
+    "status": "PASS",
+    "evidence": "depth16 BMC pass"
+  },
+  {
+    "gate": "W16 bounded invariant",
+    "status": "PARTIAL",
+    "evidence": "stopped after step15"
+  },
+  {
+    "gate": "W32 bounded invariant",
+    "status": "NOT_RUN",
+    "evidence": "no complete run"
+  },
+  {
+    "gate": "Unbounded induction",
+    "status": "BLOCKED",
+    "evidence": "no complete base+induction proof"
+  },
+  {
+    "gate": "Final Euclidean relation",
+    "status": "NOT_RUN",
+    "evidence": "deferred"
+  },
+  {
+    "gate": "Divide-zero",
+    "status": "PASS",
+    "evidence": "Stage4B2 bounded evidence reused"
+  },
+  {
+    "gate": "Reset/recovery",
+    "status": "PARTIAL",
+    "evidence": "bounded protocol evidence only"
+  },
+  {
+    "gate": "Cover witness",
+    "status": "PASS",
+    "evidence": "W8 5 cover targets reached"
+  },
+  {
+    "gate": "Negative controls",
+    "status": "PARTIAL",
+    "evidence": "11 detected, 3 not detected"
+  },
+  {
+    "gate": "Counterexample replay",
+    "status": "NOT_RUN",
+    "evidence": "representative replay pending"
+  },
+  {
+    "gate": "Artifact governance",
+    "status": "PASS",
+    "evidence": "raw evidence external"
+  }
+]

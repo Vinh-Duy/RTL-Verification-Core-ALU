@@ -1,0 +1,60 @@
+SBY 16:55:49 [formal/execution_unit/r6/configs/active_w8_bmc] Removing directory '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r6/configs/active_w8_bmc'.
+SBY 16:55:49 [formal/execution_unit/r6/configs/active_w8_bmc] Copy '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r6/harnesses/active_state_r6.sv' to '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r6/configs/active_w8_bmc/src/active_state_r6.sv'.
+SBY 16:55:49 [formal/execution_unit/r6/configs/active_w8_bmc] Copy '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/observed/execution_unit_observed.sv' to '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r6/configs/active_w8_bmc/src/execution_unit_observed.sv'.
+SBY 16:55:49 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: smtbmc z3
+SBY 16:55:49 [formal/execution_unit/r6/configs/active_w8_bmc] base: starting process "cd formal/execution_unit/r6/configs/active_w8_bmc/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 16:55:53 [formal/execution_unit/r6/configs/active_w8_bmc] base: finished (returncode=0)
+SBY 16:55:53 [formal/execution_unit/r6/configs/active_w8_bmc] prep: starting process "cd formal/execution_unit/r6/configs/active_w8_bmc/model; yosys -ql design_prep.log design_prep.ys"
+SBY 16:55:58 [formal/execution_unit/r6/configs/active_w8_bmc] prep: finished (returncode=0)
+SBY 16:55:58 [formal/execution_unit/r6/configs/active_w8_bmc] smt2: starting process "cd formal/execution_unit/r6/configs/active_w8_bmc/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 16:56:04 [formal/execution_unit/r6/configs/active_w8_bmc] smt2: finished (returncode=0)
+SBY 16:56:04 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: starting process "cd formal/execution_unit/r6/configs/active_w8_bmc; yosys-smtbmc -s z3 --presat --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 16:56:05 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:00  Solver: z3
+SBY 16:56:05 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 16:56:05 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 16:56:05 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 16:56:05 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 16:56:05 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 16:56:05 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 16:56:05 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 16:56:05 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 16:56:05 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 16:56:05 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 16:56:05 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 16:56:05 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 16:56:05 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 16:56:06 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 16:56:06 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:01  Checking assumptions in step 7..
+SBY 16:56:06 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:01  Checking assertions in step 7..
+SBY 16:56:06 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:01  Checking assumptions in step 8..
+SBY 16:56:06 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:01  Checking assertions in step 8..
+SBY 16:56:06 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:01  Checking assumptions in step 9..
+SBY 16:56:06 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:01  Checking assertions in step 9..
+SBY 16:56:06 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:01  Checking assumptions in step 10..
+SBY 16:56:06 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:01  Checking assertions in step 10..
+SBY 16:56:07 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:01  Checking assumptions in step 11..
+SBY 16:56:07 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:02  Checking assertions in step 11..
+SBY 16:56:07 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:02  Checking assumptions in step 12..
+SBY 16:56:07 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:02  Checking assertions in step 12..
+SBY 16:56:08 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:02  Checking assumptions in step 13..
+SBY 16:56:08 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:03  Checking assertions in step 13..
+SBY 16:56:08 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:03  Checking assumptions in step 14..
+SBY 16:56:08 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:03  Checking assertions in step 14..
+SBY 16:56:08 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:03  Checking assumptions in step 15..
+SBY 16:56:09 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:04  Checking assertions in step 15..
+SBY 16:56:09 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:04  Checking assumptions in step 16..
+SBY 16:56:09 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:04  Checking assertions in step 16..
+SBY 16:56:10 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:04  Checking assumptions in step 17..
+SBY 16:56:10 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:05  Checking assertions in step 17..
+SBY 16:56:10 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:05  Checking assumptions in step 18..
+SBY 16:56:11 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:06  Checking assertions in step 18..
+SBY 16:56:11 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:06  Checking assumptions in step 19..
+SBY 16:56:12 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:06  Checking assertions in step 19..
+SBY 16:56:12 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: ##   0:00:07  Status: passed
+SBY 16:56:12 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: finished (returncode=0)
+SBY 16:56:12 [formal/execution_unit/r6/configs/active_w8_bmc] engine_0: Status returned by engine: pass
+SBY 16:56:12 [formal/execution_unit/r6/configs/active_w8_bmc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:22 (22)
+SBY 16:56:12 [formal/execution_unit/r6/configs/active_w8_bmc] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:13 (13)
+SBY 16:56:12 [formal/execution_unit/r6/configs/active_w8_bmc] summary: engine_0 (smtbmc z3) returned pass
+SBY 16:56:12 [formal/execution_unit/r6/configs/active_w8_bmc] summary: engine_0 did not produce any traces
+SBY 16:56:12 [formal/execution_unit/r6/configs/active_w8_bmc] DONE (PASS, rc=0)

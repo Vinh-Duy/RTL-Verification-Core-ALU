@@ -1,0 +1,103 @@
+SBY 13:55:37 [formal/execution_unit/r4/configs/quotient_w32_prove] Removing directory '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r4/configs/quotient_w32_prove'.
+SBY 13:55:37 [formal/execution_unit/r4/configs/quotient_w32_prove] Copy '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r4/harnesses/quotient_transition_r4.sv' to '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r4/configs/quotient_w32_prove/src/quotient_transition_r4.sv'.
+SBY 13:55:37 [formal/execution_unit/r4/configs/quotient_w32_prove] Copy '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/observed/execution_unit_observed.sv' to '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r4/configs/quotient_w32_prove/src/execution_unit_observed.sv'.
+SBY 13:55:37 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0: smtbmc z3
+SBY 13:55:37 [formal/execution_unit/r4/configs/quotient_w32_prove] base: starting process "cd formal/execution_unit/r4/configs/quotient_w32_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:55:45 [formal/execution_unit/r4/configs/quotient_w32_prove] base: finished (returncode=0)
+SBY 13:55:45 [formal/execution_unit/r4/configs/quotient_w32_prove] prep: starting process "cd formal/execution_unit/r4/configs/quotient_w32_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:55:50 [formal/execution_unit/r4/configs/quotient_w32_prove] prep: finished (returncode=0)
+SBY 13:55:50 [formal/execution_unit/r4/configs/quotient_w32_prove] smt2: starting process "cd formal/execution_unit/r4/configs/quotient_w32_prove/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 13:55:55 [formal/execution_unit/r4/configs/quotient_w32_prove] smt2: finished (returncode=0)
+SBY 13:55:55 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: starting process "cd formal/execution_unit/r4/configs/quotient_w32_prove; yosys-smtbmc -s z3 --presat --noprogress -t 36  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 13:55:55 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.induction: starting process "cd formal/execution_unit/r4/configs/quotient_w32_prove; yosys-smtbmc -s z3 --presat -i --noprogress -t 36  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.induction: ##   0:00:00  Solver: z3
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.induction: ##   0:00:00  Trying induction in step 36..
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.induction: ##   0:00:00  Trying induction in step 35..
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.induction: ##   0:00:00  Trying induction in step 34..
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.induction: ##   0:00:00  Status: passed
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.induction: finished (returncode=0)
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.induction: Status returned by engine for induction: pass
+SBY 13:55:56 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 13:55:57 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 13:55:57 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 7..
+SBY 13:55:57 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 7..
+SBY 13:55:59 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:03  Checking assumptions in step 8..
+SBY 13:55:59 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:03  Checking assertions in step 8..
+SBY 13:56:00 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:04  Checking assumptions in step 9..
+SBY 13:56:00 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:04  Checking assertions in step 9..
+SBY 13:56:00 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:04  Checking assumptions in step 10..
+SBY 13:56:00 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:04  Checking assertions in step 10..
+SBY 13:56:01 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:05  Checking assumptions in step 11..
+SBY 13:56:01 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:05  Checking assertions in step 11..
+SBY 13:56:02 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:06  Checking assumptions in step 12..
+SBY 13:56:02 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:06  Checking assertions in step 12..
+SBY 13:56:02 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:06  Checking assumptions in step 13..
+SBY 13:56:03 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:07  Checking assertions in step 13..
+SBY 13:56:04 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:07  Checking assumptions in step 14..
+SBY 13:56:04 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:08  Checking assertions in step 14..
+SBY 13:56:04 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:08  Checking assumptions in step 15..
+SBY 13:56:05 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:09  Checking assertions in step 15..
+SBY 13:56:05 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:09  Checking assumptions in step 16..
+SBY 13:56:06 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:10  Checking assertions in step 16..
+SBY 13:56:06 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:10  Checking assumptions in step 17..
+SBY 13:56:06 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:10  Checking assertions in step 17..
+SBY 13:56:07 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:11  Checking assumptions in step 18..
+SBY 13:56:08 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:12  Checking assertions in step 18..
+SBY 13:56:08 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:12  Checking assumptions in step 19..
+SBY 13:56:09 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:13  Checking assertions in step 19..
+SBY 13:56:09 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:13  Checking assumptions in step 20..
+SBY 13:56:10 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:14  Checking assertions in step 20..
+SBY 13:56:10 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:14  Checking assumptions in step 21..
+SBY 13:56:11 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:15  Checking assertions in step 21..
+SBY 13:56:12 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:16  Checking assumptions in step 22..
+SBY 13:56:12 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:16  Checking assertions in step 22..
+SBY 13:56:13 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:17  Checking assumptions in step 23..
+SBY 13:56:13 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:17  Checking assertions in step 23..
+SBY 13:56:14 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:18  Checking assumptions in step 24..
+SBY 13:56:15 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:19  Checking assertions in step 24..
+SBY 13:56:15 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:19  Checking assumptions in step 25..
+SBY 13:56:16 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:20  Checking assertions in step 25..
+SBY 13:56:17 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:21  Checking assumptions in step 26..
+SBY 13:56:18 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:22  Checking assertions in step 26..
+SBY 13:56:18 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:22  Checking assumptions in step 27..
+SBY 13:56:20 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:24  Checking assertions in step 27..
+SBY 13:56:20 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:24  Checking assumptions in step 28..
+SBY 13:56:22 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:26  Checking assertions in step 28..
+SBY 13:56:23 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:27  Checking assumptions in step 29..
+SBY 13:56:24 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:28  Checking assertions in step 29..
+SBY 13:56:25 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:29  Checking assumptions in step 30..
+SBY 13:56:27 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:31  Checking assertions in step 30..
+SBY 13:56:27 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:31  Checking assumptions in step 31..
+SBY 13:56:32 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:35  Checking assertions in step 31..
+SBY 13:56:32 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:36  Checking assumptions in step 32..
+SBY 13:56:33 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:37  Checking assertions in step 32..
+SBY 13:56:34 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:38  Checking assumptions in step 33..
+SBY 13:56:36 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:40  Checking assertions in step 33..
+SBY 13:56:36 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:40  Checking assumptions in step 34..
+SBY 13:56:38 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:42  Checking assertions in step 34..
+SBY 13:56:39 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:43  Checking assumptions in step 35..
+SBY 13:56:40 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:44  Checking assertions in step 35..
+SBY 13:56:41 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: ##   0:00:45  Status: passed
+SBY 13:56:41 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: finished (returncode=0)
+SBY 13:56:41 [formal/execution_unit/r4/configs/quotient_w32_prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 13:56:41 [formal/execution_unit/r4/configs/quotient_w32_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:01:03 (63)
+SBY 13:56:41 [formal/execution_unit/r4/configs/quotient_w32_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:47 (47)
+SBY 13:56:41 [formal/execution_unit/r4/configs/quotient_w32_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY 13:56:41 [formal/execution_unit/r4/configs/quotient_w32_prove] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY 13:56:41 [formal/execution_unit/r4/configs/quotient_w32_prove] summary: engine_0 did not produce any traces
+SBY 13:56:41 [formal/execution_unit/r4/configs/quotient_w32_prove] summary: successful proof by k-induction.
+SBY 13:56:41 [formal/execution_unit/r4/configs/quotient_w32_prove] DONE (PASS, rc=0)

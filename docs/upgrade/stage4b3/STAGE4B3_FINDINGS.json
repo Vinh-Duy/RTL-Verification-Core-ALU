@@ -1,0 +1,27 @@
+[
+  {
+    "id": "STAGE4B3-F001",
+    "severity": "HIGH",
+    "finding": "No unbounded divider invariant proof was established."
+  },
+  {
+    "id": "STAGE4B3-F002",
+    "severity": "MEDIUM",
+    "finding": "WIDTH8 production-observed invariant BMC passed depth16."
+  },
+  {
+    "id": "STAGE4B3-F003",
+    "severity": "MEDIUM",
+    "finding": "WIDTH16 monolithic BMC reached step15 and was stopped; WIDTH32 was not run."
+  },
+  {
+    "id": "STAGE4B3-F004",
+    "severity": "MEDIUM",
+    "finding": "11/15 isolated divider mutants generated reachable BMC violations within scope."
+  },
+  {
+    "id": "STAGE4B3-F005",
+    "severity": "LOW",
+    "finding": "No production RTL defect or production RTL modification was demonstrated."
+  }
+]

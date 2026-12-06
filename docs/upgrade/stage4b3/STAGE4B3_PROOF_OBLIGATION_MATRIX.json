@@ -1,0 +1,72 @@
+[
+  {
+    "id": "D01",
+    "statement": "remainder initialized 0",
+    "widths": [
+      8,
+      16,
+      32
+    ],
+    "status": "BOUNDED_PASS_OR_PARTIAL"
+  },
+  {
+    "id": "D02",
+    "statement": "division_count bounds",
+    "widths": [
+      8,
+      16,
+      32
+    ],
+    "status": "PARTIAL"
+  },
+  {
+    "id": "D03",
+    "statement": "remainder<D",
+    "widths": [
+      8,
+      16,
+      32
+    ],
+    "status": "W8_BMC_PASS;W16_PARTIAL"
+  },
+  {
+    "id": "D06",
+    "statement": "P_k=Q_k*D+R_k",
+    "widths": [
+      8,
+      16,
+      32
+    ],
+    "status": "W8_BMC_PASS;W16_PARTIAL"
+  },
+  {
+    "id": "D09",
+    "statement": "final quotient Euclidean relation",
+    "widths": [
+      8,
+      16,
+      32
+    ],
+    "status": "NOT_RUN_UNBOUNDED"
+  },
+  {
+    "id": "D10",
+    "statement": "final remainder relation",
+    "widths": [
+      8,
+      16,
+      32
+    ],
+    "status": "NOT_RUN_UNBOUNDED"
+  },
+  {
+    "id": "D11",
+    "statement": "divide by zero",
+    "widths": [
+      8,
+      16,
+      32
+    ],
+    "status": "HISTORICAL_BOUNDED_PASS"
+  }
+]

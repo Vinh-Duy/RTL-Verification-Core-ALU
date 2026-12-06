@@ -1,0 +1,72 @@
+SBY 13:51:49 [formal/execution_unit/r4/configs/divider_w16_prove] Removing directory '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r4/configs/divider_w16_prove'.
+SBY 13:51:49 [formal/execution_unit/r4/configs/divider_w16_prove] Copy '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r4/harnesses/divider_transition_r4.sv' to '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r4/configs/divider_w16_prove/src/divider_transition_r4.sv'.
+SBY 13:51:49 [formal/execution_unit/r4/configs/divider_w16_prove] Copy '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/observed/execution_unit_observed.sv' to '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r4/configs/divider_w16_prove/src/execution_unit_observed.sv'.
+SBY 13:51:49 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0: smtbmc z3
+SBY 13:51:49 [formal/execution_unit/r4/configs/divider_w16_prove] base: starting process "cd formal/execution_unit/r4/configs/divider_w16_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:51:58 [formal/execution_unit/r4/configs/divider_w16_prove] base: finished (returncode=0)
+SBY 13:51:58 [formal/execution_unit/r4/configs/divider_w16_prove] prep: starting process "cd formal/execution_unit/r4/configs/divider_w16_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:52:08 [formal/execution_unit/r4/configs/divider_w16_prove] prep: finished (returncode=0)
+SBY 13:52:08 [formal/execution_unit/r4/configs/divider_w16_prove] smt2: starting process "cd formal/execution_unit/r4/configs/divider_w16_prove/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 13:52:18 [formal/execution_unit/r4/configs/divider_w16_prove] smt2: finished (returncode=0)
+SBY 13:52:18 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: starting process "cd formal/execution_unit/r4/configs/divider_w16_prove; yosys-smtbmc -s z3 --presat --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 13:52:18 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.induction: starting process "cd formal/execution_unit/r4/configs/divider_w16_prove; yosys-smtbmc -s z3 --presat -i --noprogress -t 20  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 13:52:18 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY 13:52:18 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.induction: ##   0:00:00  Solver: z3
+SBY 13:52:19 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 13:52:19 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.induction: ##   0:00:00  Trying induction in step 20..
+SBY 13:52:19 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 13:52:19 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 13:52:19 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 13:52:19 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.induction: ##   0:00:00  Trying induction in step 19..
+SBY 13:52:19 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 13:52:19 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 13:52:19 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.induction: ##   0:00:00  Trying induction in step 18..
+SBY 13:52:19 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 13:52:19 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 13:52:19 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 13:52:19 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 13:52:20 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 5..
+SBY 13:52:20 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 5..
+SBY 13:52:20 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.induction: ##   0:00:01  Trying induction in step 17..
+SBY 13:52:21 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:02  Checking assumptions in step 6..
+SBY 13:52:21 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:02  Checking assertions in step 6..
+SBY 13:52:23 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:04  Checking assumptions in step 7..
+SBY 13:52:23 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:04  Checking assertions in step 7..
+SBY 13:52:23 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.induction: ##   0:00:05  Temporal induction successful.
+SBY 13:52:23 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.induction: ##   0:00:05  Status: passed
+SBY 13:52:23 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.induction: finished (returncode=0)
+SBY 13:52:23 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.induction: Status returned by engine for induction: pass
+SBY 13:52:29 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:11  Checking assumptions in step 8..
+SBY 13:52:30 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:11  Checking assertions in step 8..
+SBY 13:52:35 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:16  Checking assumptions in step 9..
+SBY 13:52:35 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:16  Checking assertions in step 9..
+SBY 13:52:40 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:21  Checking assumptions in step 10..
+SBY 13:52:41 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:22  Checking assertions in step 10..
+SBY 13:52:44 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:26  Checking assumptions in step 11..
+SBY 13:52:45 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:26  Checking assertions in step 11..
+SBY 13:52:48 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:30  Checking assumptions in step 12..
+SBY 13:52:51 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:32  Checking assertions in step 12..
+SBY 13:52:58 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:39  Checking assumptions in step 13..
+SBY 13:52:59 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:40  Checking assertions in step 13..
+SBY 13:53:04 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:45  Checking assumptions in step 14..
+SBY 13:53:04 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:45  Checking assertions in step 14..
+SBY 13:53:07 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:48  Checking assumptions in step 15..
+SBY 13:53:08 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:49  Checking assertions in step 15..
+SBY 13:53:11 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:53  Checking assumptions in step 16..
+SBY 13:53:13 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:54  Checking assertions in step 16..
+SBY 13:53:17 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:58  Checking assumptions in step 17..
+SBY 13:53:18 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:00:59  Checking assertions in step 17..
+SBY 13:53:22 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:01:03  Checking assumptions in step 18..
+SBY 13:53:23 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:01:04  Checking assertions in step 18..
+SBY 13:53:29 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:01:10  Checking assumptions in step 19..
+SBY 13:53:30 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:01:11  Checking assertions in step 19..
+SBY 13:53:35 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: ##   0:01:16  Status: passed
+SBY 13:53:35 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: finished (returncode=0)
+SBY 13:53:35 [formal/execution_unit/r4/configs/divider_w16_prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 13:53:35 [formal/execution_unit/r4/configs/divider_w16_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:01:45 (105)
+SBY 13:53:35 [formal/execution_unit/r4/configs/divider_w16_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:01:10 (70)
+SBY 13:53:35 [formal/execution_unit/r4/configs/divider_w16_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY 13:53:35 [formal/execution_unit/r4/configs/divider_w16_prove] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY 13:53:35 [formal/execution_unit/r4/configs/divider_w16_prove] summary: engine_0 did not produce any traces
+SBY 13:53:35 [formal/execution_unit/r4/configs/divider_w16_prove] summary: successful proof by k-induction.
+SBY 13:53:35 [formal/execution_unit/r4/configs/divider_w16_prove] DONE (PASS, rc=0)

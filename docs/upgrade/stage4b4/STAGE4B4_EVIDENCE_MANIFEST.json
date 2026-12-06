@@ -1,0 +1,111 @@
+{
+  "stage": "4B4",
+  "production": {
+    "rtl/alu_parametric.sv": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "rtl/execution_unit.sv": "794d2b735a26b4048b9577313578f4824ea411c1bce6599ea1a262bc7ba241a0"
+  },
+  "historical_archives": {
+    "STAGE4B1_EVIDENCE_BUNDLE.zip": "69822663710b4b0dbcb4856e5798159e4ee1e4d35d912759a11d7c198b345e12",
+    "STAGE4B2_EVIDENCE_BUNDLE.zip": "86cea2e013158721788964d95dc43bab46c375cd81caa419db24dcfe075f23b7",
+    "STAGE4B3_EVIDENCE_BUNDLE.zip": "39c4142445c10e10214f97ef216630d848e9f2b3cd8d82ceb1ca30826caef2b2"
+  },
+  "evidence_directory": "/Users/vinhduy/.copilot/session-state/9c0ea4fe-2575-4608-a1d2-9c6869e211e4/files/stage4b4/evidence",
+  "reports": [
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4B4_ACCEPTANCE_MATRIX.json",
+      "sha256": "8bcaa7e16f97f2dbc85cb213f3a309520aa816a8df9f03c9a9769cc33c2b46ea",
+      "bytes": 2347
+    },
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4B4_COUNTEREXAMPLE_REPLAY.md",
+      "sha256": "5babc4db811077e391c00dc6f19bf861089296045aa630a94fa348b86eebe82a",
+      "bytes": 192
+    },
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4B4_DIVIDER_TERMINATION_AND_FINAL_CORRECTNESS.md",
+      "sha256": "0450ba5401157433a479d4f2f7b896046851612a3a019463715023d5875a627c",
+      "bytes": 201
+    },
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4B4_DIVIDER_TRANSITION_AND_INVARIANT_PROOFS.md",
+      "sha256": "dfa7fb57c63e8dff4a5239dbef3d1485cd6597ca7a1e5b582e009e4001cd67bc",
+      "bytes": 231
+    },
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4B4_END_TO_END_COMPOSITION.md",
+      "sha256": "f8548282fa42b9d072e371d942ab8cf80ded1a7fafff2bb2229816c8039a2037",
+      "bytes": 225
+    },
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4B4_EVIDENCE_MANIFEST.json",
+      "sha256": "eeac4eb8fb6f6bea06a26529de8a32b4a83326fef7200af3bafbca123865cd45",
+      "bytes": 4256
+    },
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4B4_FINAL_COMPOSITIONAL_PROOF_REPORT.md",
+      "sha256": "a67be3dcf65fdcd9602c9a18a24e3d675f9f5e3f7df30a786bab8d655dfde6e9",
+      "bytes": 1276
+    },
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4B4_FINDINGS.json",
+      "sha256": "22bff0c286d8d4540fcff220e1bd0dcf3535f1398906f4cd8c812634e105f454",
+      "bytes": 994
+    },
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4B4_MUTATION_RECONCILIATION.md",
+      "sha256": "468d2c505bbd94bc43e1021c864bf56869ba49e6143d8fd9d99a2495370ce717",
+      "bytes": 232
+    },
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4B4_OBSERVATION_EQUIVALENCE.md",
+      "sha256": "50e92ef65ca0707821a512ab37b45492c84fc4ea777c9bb622767ba3abd26f27",
+      "bytes": 373
+    },
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4B4_PROOF_DEPENDENCY_GRAPH.json",
+      "sha256": "b0c47ea39bf1c78947f64c1fef65d2f0cee32c0401ec8b250eaf1ee9b093de93",
+      "bytes": 715
+    },
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4B4_PROOF_RESULTS.json",
+      "sha256": "a52d993676cda4513b68ead6782333689bb747115804389536359c7a03805be2",
+      "bytes": 16260
+    },
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4B4_PROTOCOL_INDUCTION.md",
+      "sha256": "7d05f143f89b3403f16da2a85722cba26f64f10f95e3dfef81d4ba0052836f2d",
+      "bytes": 242
+    },
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4B4_RESET_AND_RECOVERY.md",
+      "sha256": "4e6fe5b3926dcbaf3fc54b38209152a15c2bd03b04ff155369eee04cf34c28ff",
+      "bytes": 124
+    },
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4B4_RESIDUAL_OBLIGATIONS.json",
+      "sha256": "5e25ff4baa1eb0960bc67aaaab7449fcda8e66d8be81598a110e9dc997dce0c2",
+      "bytes": 2012
+    },
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4B4_SEQUENTIAL_MULTIPLICATION.md",
+      "sha256": "57da81bb2793d9c02b059aefe8cf19e57d7cab9eab7b94d44f246a3f536fe276",
+      "bytes": 282
+    },
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4B4_STANDALONE_ARITHMETIC_RESULTS.json",
+      "sha256": "520f158d76e59811c02344f41b98e489b7dd3012f43e991a31d3074df1e8b767",
+      "bytes": 14384
+    },
+    {
+      "path": "docs/upgrade/stage4b4/STAGE4C_INDEPENDENT_ACCEPTANCE_REQUIREMENTS.md",
+      "sha256": "3e08aff46f7e30513a8629d494b2d0ffb67aa514dda98750e7bad0aaf6c19fc6",
+      "bytes": 288
+    }
+  ],
+  "stage4b4_bundle": {
+    "absolute_path": "/Users/vinhduy/Documents/RTL-Verification-Evidence/STAGE4B4_EVIDENCE_BUNDLE.zip",
+    "sha256": "9a90d60a652da9dd0913c41ba1d52eddd8a362ac678e2184f7e8de4b6389b6ab",
+    "bytes": 169130,
+    "files": 85
+  }
+}
