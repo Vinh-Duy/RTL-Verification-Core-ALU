@@ -1,0 +1,2 @@
+AUDIT failures=0 checked=2376
+/Users/vinhduy/Desktop/Verification_Adder/tb/tb_alu_parametric_audit.sv:49: $finish called at 2376000 (1ps)

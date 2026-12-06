@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "controls": [
+    {
+      "control": "wrong_arithmetic_add",
+      "classification": "REJECTED"
+    },
+    {
+      "control": "malformed_vector",
+      "classification": "REJECTED"
+    },
+    {
+      "control": "missing_expected_output",
+      "classification": "REJECTED"
+    },
+    {
+      "control": "stale_result_file",
+      "classification": "REJECTED"
+    }
+  ]
+}

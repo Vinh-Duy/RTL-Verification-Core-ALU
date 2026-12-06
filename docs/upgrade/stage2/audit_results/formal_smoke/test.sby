@@ -1,0 +1,10 @@
+[tasks]
+prove
+[options]
+prove: mode bmc
+prove: depth 5
+[engines]
+prove: smtbmc yowasp-yosys-smtbmc
+[script]
+read_verilog -formal ../../add1.sv
+prep -top add1

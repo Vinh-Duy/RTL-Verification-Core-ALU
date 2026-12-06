@@ -1,0 +1,20 @@
+[
+  {
+    "id":"STAGE2-F001",
+    "severity":"HIGH",
+    "status":"DEMONSTRATED",
+    "file":"rtl/alu_parametric.sv",
+    "lines":"32",
+    "requirement":"Width-safe SHL must retain the full 2*WIDTH output and apply modulo WIDTH shift semantics.",
+    "root_cause":"The operand is shifted in WIDTH-bit width before zero-extension, so overflowed result bits are discarded.",
+    "reproduction":"python3 scripts/stage2_arithmetic_audit.py --width 8",
+    "counterexamples":[
+      {"width":8,"a":"0x02","b":"0x07","expected":"0x0100","actual":"0x0000"},
+      {"width":16,"a":"0x0002","b":"0x000f","expected":"0x00010000","actual":"0x00000000"},
+      {"width":32,"a":"0x00000002","b":"0x0000001f","expected":"0x0000000100000000","actual":"0x0000000000000000"}
+    ],
+    "proposed_repair":"Zero-extend a to 2*WIDTH first, then apply b % WIDTH: result = {{(WIDTH){1'b0}}, a} << (b % WIDTH);",
+    "required_regression":"Literal vectors and independent exhaustive/structured replay for 8/16/32; verify no WIDTH-width shift-truncation.",
+    "acceptance":"PASS when every independent arithmetic vector agrees and 8-bit exhaustive test has 524,288/524,288 matches."
+  }
+]

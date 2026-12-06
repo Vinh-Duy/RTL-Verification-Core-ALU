@@ -1,0 +1,15 @@
+##   0:00:00  Solver: yowasp-yosys-smtbmc
+Traceback (most recent call last):
+File "/tmp/stage4-bin/yosys-smtbmc", line 8, in <module>
+sys.exit(_run_yosys_smtbmc_argv())
+File "/Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage3b/evidence/venv/lib/python3.10/site-packages/yowasp_yosys/__init__.py", line 21, in _run_yosys_smtbmc_argv
+exec(compile(f.read(), smtbmc_py, "exec"), globals, globals)
+File "/Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage3b/evidence/venv/lib/python3.10/site-packages/yowasp_yosys/smtbmc.py", line 480, in <module>
+smt.write(line)
+File "/Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage3b/evidence/venv/lib/python3.10/site-packages/yowasp_yosys/share/python3/smtio.py", line 465, in write
+self.setup()
+File "/Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage3b/evidence/venv/lib/python3.10/site-packages/yowasp_yosys/share/python3/smtio.py", line 281, in setup
+self.p_open()
+File "/Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage3b/evidence/venv/lib/python3.10/site-packages/yowasp_yosys/share/python3/smtio.py", line 410, in p_open
+self.p = subprocess.Popen(self.popen_vargs, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+AttributeError: 'SmtIo' object has no attribute 'popen_vargs'

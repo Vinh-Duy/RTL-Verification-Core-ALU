@@ -1,0 +1,32 @@
+SBY 21:15:55 [docs/upgrade/stage2/audit_results/formal_smoke/test] Removing directory '/Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage2/audit_results/formal_smoke/test'.
+SBY 21:15:55 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: smtbmc yowasp-yosys-smtbmc
+SBY 21:15:55 [docs/upgrade/stage2/audit_results/formal_smoke/test] base: starting process "cd docs/upgrade/stage2/audit_results/formal_smoke/test/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 21:16:01 [docs/upgrade/stage2/audit_results/formal_smoke/test] base: finished (returncode=0)
+SBY 21:16:01 [docs/upgrade/stage2/audit_results/formal_smoke/test] prep: starting process "cd docs/upgrade/stage2/audit_results/formal_smoke/test/model; yosys -ql design_prep.log design_prep.ys"
+SBY 21:16:05 [docs/upgrade/stage2/audit_results/formal_smoke/test] prep: finished (returncode=0)
+SBY 21:16:05 [docs/upgrade/stage2/audit_results/formal_smoke/test] smt2: starting process "cd docs/upgrade/stage2/audit_results/formal_smoke/test/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] smt2: finished (returncode=0)
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: starting process "cd docs/upgrade/stage2/audit_results/formal_smoke/test; yosys-smtbmc -s yowasp-yosys-smtbmc --presat --unroll --noprogress -t 5  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: ##   0:00:00  Solver: yowasp-yosys-smtbmc
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: Traceback (most recent call last):
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: File "/tmp/stage2-bin/yosys-smtbmc", line 8, in <module>
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: sys.exit(_run_yosys_smtbmc_argv())
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: File "/Users/vinhduy/Library/Python/3.10/lib/python/site-packages/yowasp_yosys/__init__.py", line 21, in _run_yosys_smtbmc_argv
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: exec(compile(f.read(), smtbmc_py, "exec"), globals, globals)
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: File "/Users/vinhduy/Library/Python/3.10/lib/python/site-packages/yowasp_yosys/smtbmc.py", line 480, in <module>
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: smt.write(line)
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: File "/Users/vinhduy/Library/Python/3.10/lib/python/site-packages/yowasp_yosys/share/python3/smtio.py", line 465, in write
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: self.setup()
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: File "/Users/vinhduy/Library/Python/3.10/lib/python/site-packages/yowasp_yosys/share/python3/smtio.py", line 281, in setup
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: self.p_open()
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: File "/Users/vinhduy/Library/Python/3.10/lib/python/site-packages/yowasp_yosys/share/python3/smtio.py", line 410, in p_open
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: self.p = subprocess.Popen(self.popen_vargs, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: AttributeError: 'SmtIo' object has no attribute 'popen_vargs'
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] engine_0: finished (returncode=1)
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] ERROR: engine_0: Engine terminated without status.
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:19 (19)
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:09 (9)
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] summary: engine_0 (smtbmc yowasp-yosys-smtbmc) did not return a status
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] summary: engine_0 did not produce any traces
+SBY 21:16:14 [docs/upgrade/stage2/audit_results/formal_smoke/test] DONE (ERROR, rc=16)
+SBY 21:16:14 The following tasks failed: ['prove']

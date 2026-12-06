@@ -1,0 +1,26 @@
+{
+  "stage": "stage2",
+  "preserved_historical_results": true,
+  "production_rtl_modified": false,
+  "initial_git_status": "main, HEAD dc5c792; Stage 1 tracked/untracked changes present",
+  "audit_artifacts": "docs/upgrade/stage2",
+  "key_reports": [
+    "STAGE2_INDEPENDENT_ENGINEERING_AUDIT.md",
+    "STAGE2_ARITHMETIC_AND_DIVIDER_AUDIT.md",
+    "STAGE2_PROTOCOL_VERIFICATION_REPORT.md",
+    "STAGE2_FINDINGS.json",
+    "STAGE2_ACCEPTANCE_MATRIX.json"
+  ],
+  "tool_versions": {
+    "yosys": "0.71",
+    "z3_python": "5.4.2",
+    "iverilog": "13.0",
+    "verilator": "NOT RECOVERED"
+  },
+  "key_evidence_paths": [
+    "docs/upgrade/stage2/audit_results",
+    "docs/upgrade/stage2/sources",
+    "docs/upgrade/stage2/STAGE2_FINDINGS.json",
+    "docs/upgrade/stage2/STAGE2_ACCEPTANCE_MATRIX.json"
+  ]
+}
