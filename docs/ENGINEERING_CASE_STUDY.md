@@ -57,12 +57,12 @@ and a watchdog prevent the old independent-delay pattern from silently losing
 or reordering work.
 
 The native coverage wrapper defines a separate covergroup plan for opcode and
-operand categories. The runner first probes native constraint and covergroup
-support, then executes 4,096 transactions twice with the same seed, checks the
-weighted distribution, requires all scoreboard checks to pass, and runs a
-deliberately faulty ADD control. GitHub Actions validated Verilator 5.052,
-native coverage at 80/80 bins, same-seed reproducibility, and rejection of the
-faulty control.
+operand categories. The runner is configured to probe native constraint and
+covergroup support, execute 4,096 transactions twice with the same seed, check
+the weighted distribution, require all scoreboard checks to pass, and run a
+deliberately faulty ADD control. Suitable-simulator execution and the detailed
+CI artifact have not been validated, so those outcomes are not claimed as
+passed results.
 
 ## 5. Formal verification
 
@@ -129,15 +129,16 @@ are not local results.
 
 ### GitHub Actions evidence
 
-The cited Ubuntu 24.04 runs passed all three jobs:
+The cited Ubuntu 24.04 workflow pages report successful workflow status:
 
 - Run [41421667512](https://github.com/Vinh-Duy/RTL-Verification-Core-ALU/actions/runs/41421667512)
   at `f3b9e4a` validated the recovered advanced CI path.
 - Run [41426335398](https://github.com/Vinh-Duy/RTL-Verification-Core-ALU/actions/runs/41426335398)
   at `d8e5be7` exercised the seven-mutant audit and artifact preservation.
 - Run [41591123907](https://github.com/Vinh-Duy/RTL-Verification-Core-ALU/actions/runs/41591123907)
-  at `bced75a` is the final pre-portfolio validation, with formal, portable,
-  and advanced jobs passing.
+  at `bced75a` is the final pre-portfolio validation. Its workflow page lists
+  formal, portable, and advanced jobs, but the advanced evidence has not been
+  verified against a suitable simulator and is not claimed as a suite pass.
 
 The [evidence index](EVIDENCE_INDEX.md) lists the artifacts for each run and
 explains how to download them. Artifact availability is subject to GitHub

@@ -49,10 +49,11 @@ watchdog and configurable subprocess timeout bound execution.
 
 The flat SV example remains directly runnable. The shared advanced environment
 separates generator, driver, monitor, scoreboard and coverage sampling using
-bounded mailboxes and acknowledgments. The pinned Verilator 5.052 CI job passed
-in [run 41591123907](https://github.com/Vinh-Duy/RTL-Verification-Core-ALU/actions/runs/41591123907);
-see [ADVANCED_SUITE.md](ADVANCED_SUITE.md). No results from Python are attributed
-to native covergroups.
+bounded mailboxes and acknowledgments. GitHub [run 41591123907](https://github.com/Vinh-Duy/RTL-Verification-Core-ALU/actions/runs/41591123907)
+reports workflow success and an advanced evidence artifact, but suitable
+simulator execution has not been established; the advanced suite is not counted
+as passed. See [ADVANCED_SUITE.md](ADVANCED_SUITE.md). No results from Python
+are attributed to native covergroups.
 
 ## 7. Reference Model
 
@@ -152,7 +153,7 @@ its results do not overwrite these historical measurements.
 | Exhaustive ALU | 524,288 checked, all passed; 24.183 s |
 | Adder example | 65,558 passed, including all 65,536 input pairs |
 | Verifier tests | 16 unit/integration tests passed; ADD and X-output mutants rejected |
-| Advanced OOP / native covergroups | PASS in CI; NOT RUN locally |
+| Advanced OOP / native covergroups | NOT VERIFIED on a suitable simulator; NOT RUN locally |
 <!-- measured-results:end -->
 
 [RESULTS.md](RESULTS.md) lists every retained local configuration with simulator,
@@ -182,15 +183,14 @@ changes clarify widths and signedness; no functional arithmetic bug was establis
 
 ## 17. Limitations
 
-Advanced OOP and native covergroups remain **NOT RUN locally** on this machine.
-The pinned Verilator 5.052 job passed in
-[run 41591123907](https://github.com/Vinh-Duy/RTL-Verification-Core-ALU/actions/runs/41591123907)
-with 4,096 transactions, same-seed reproduction, and complete native coverage.
-Verilator lint remains unexecuted in the original local experiment, although the
-portable CI run passed with Verilator installed. Manual GTKWave viewing remains
-unexecuted, and detailed CI logs and artifact contents were not independently
-inspected in this review. The workflow now selects Node.js 24 action majors, but
-that edited workflow has **NOT RUN** on GitHub; both verified runs predate the upgrade.
+Advanced OOP and native covergroups remain **NOT RUN on a suitable simulator**
+and NOT RUN locally. Run 41591123907 reports overall workflow success, but its
+available record does not establish suitable simulator execution; no transaction
+or native-coverage pass claim is made. Verilator lint remains unexecuted in the
+original local experiment, and detailed advanced logs/artifacts were not
+independently validated. Manual GTKWave viewing remains unexecuted. The workflow
+now selects Node.js 24 action majors, but that edited workflow has **NOT RUN** on
+GitHub; both verified runs predate the upgrade.
 No synthesis, gate-level, physical timing or code coverage has been performed.
 A Yosys combinational SAT miter was added after this report's recorded experiments;
 its proof is **NOT RUN** locally because Yosys is unavailable. The formal job

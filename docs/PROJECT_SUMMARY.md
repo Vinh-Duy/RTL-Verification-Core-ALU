@@ -54,11 +54,12 @@ local numerical measurements; detailed CI artifacts were not independently inspe
 
 ## E. Limitations
 
-OOP/native covergroups remain **NOT RUN locally — Requires a compatible
-SystemVerilog simulator**. The pinned Verilator 5.052 suite passed remotely in
-[run 41591123907](https://github.com/Vinh-Duy/RTL-Verification-Core-ALU/actions/runs/41591123907).
-A Yosys combinational SAT flow also passed in that run; local execution remains
-**NOT RUN** because Yosys is unavailable. Local Verilator and interactive GTKWave
+OOP/native covergroups remain **NOT RUN on a suitable simulator** and NOT RUN
+locally. GitHub [run 41591123907](https://github.com/Vinh-Duy/RTL-Verification-Core-ALU/actions/runs/41591123907)
+reports overall workflow success and an advanced artifact, but suitable
+simulator execution has not been established, so no advanced-suite pass or
+coverage claim is made. The formal job has separate reported evidence; local
+Yosys execution remains **NOT RUN**. Local Verilator and interactive GTKWave
 viewing remain unexecuted. There is no synthesis, gate-level timing, physical
 implementation, code/native assertion coverage or exhaustive X/Z result.
 No faculty supervision, publication or industry employment is implied.

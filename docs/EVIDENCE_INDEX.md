@@ -9,13 +9,15 @@ configured retention period and should be downloaded from the run's
 
 | Run | Commit | Purpose | Jobs | Artifacts | Establishes |
 |---|---|---|---|---|---|
-| [41421667512](https://github.com/Vinh-Duy/RTL-Verification-Core-ALU/actions/runs/41421667512) | `f3b9e4a61872c79d89a59b74ab08670e9370a13e` | Advanced CI recovery validation | `formal`, `portable`, `advanced` passed | `advanced-verification-evidence`, `formal-evidence`, `verification-evidence` | The recovered workflow completed all jobs and preserved evidence. |
-| [41426335398](https://github.com/Vinh-Duy/RTL-Verification-Core-ALU/actions/runs/41426335398) | `d8e5be72cf996a2c7b0430dd92405076775b95cd` | Seven-mutant formal audit | `formal`, `portable`, `advanced` passed | `formal-evidence`, `formal-mutation-evidence`, `advanced-verification-evidence`, `verification-evidence` | Formal mutation evidence and the existing regression completed together. |
-| [41591123907](https://github.com/Vinh-Duy/RTL-Verification-Core-ALU/actions/runs/41591123907) | `bced75a49048a547a625b06639c7408a246e7321` | Final adversarial infrastructure audit | `formal`, `portable`, `advanced` passed | `formal-evidence`, `formal-mutation-evidence`, `advanced-verification-evidence`, `verification-evidence` | The corrected SAT marker parser, seven-mutant audit, portable suite, and advanced suite passed in one workflow. |
+| [38939887081](https://github.com/Vinh-Duy/RTL-Verification-Core-ALU/actions/runs/38939887081) | `cdc8e24494e5237448a241f4361e26cc58b4f33d` | Initial portable workflow | `portable` reported success | `verification-evidence` | The workflow run completed successfully; this status does not establish advanced OOP/native-covergroup execution. |
+| [41421667512](https://github.com/Vinh-Duy/RTL-Verification-Core-ALU/actions/runs/41421667512) | `f3b9e4a61872c79d89a59b74ab08670e9370a13e` | Advanced CI recovery validation | Workflow reported success | `advanced-verification-evidence`, `formal-evidence`, `verification-evidence` | Workflow status and artifacts are recorded; advanced suite execution on a suitable simulator is not established. |
+| [41426335398](https://github.com/Vinh-Duy/RTL-Verification-Core-ALU/actions/runs/41426335398) | `d8e5be72cf996a2c7b0430dd92405076775b95cd` | Seven-mutant formal audit | Workflow reported success | `formal-evidence`, `formal-mutation-evidence`, `advanced-verification-evidence`, `verification-evidence` | Formal mutation and portable regression are recorded; advanced suite execution is not verified. |
+| [41591123907](https://github.com/Vinh-Duy/RTL-Verification-Core-ALU/actions/runs/41591123907) | `bced75a49048a547a625b06639c7408a246e7321` | Final adversarial infrastructure audit | Workflow reported success | `formal-evidence`, `formal-mutation-evidence`, `advanced-verification-evidence`, `verification-evidence` | Formal mutation and portable evidence are recorded; no advanced-suite pass is claimed. |
 
-The first two runs are phase milestones. Run 41591123907 is the strongest
-single pre-portfolio validation because it includes the SAT marker compatibility
-fix and both formal mutation campaigns.
+The runs are workflow-level records. Run 41591123907 includes the SAT marker
+compatibility fix and both formal mutation campaigns. A successful workflow or
+the presence of an advanced artifact does not establish that the simulator was
+suitable for the OOP/native-covergroup suite.
 
 ## What to inspect
 
@@ -31,9 +33,10 @@ Inspect `advanced-verification-evidence/` for:
 - native coverage data and `native-coverage-summary.txt`
 - negative-control output
 
-The expected evidence is Verilator 5.052, 4,096 completed transactions,
-same-seed reproducibility, 100% native covergroup coverage, and an intentionally
-failing faulty-DUT scoreboard run.
+These filenames describe expected artifact contents, not verified results.
+Until suitable simulator execution and the detailed logs are confirmed, do not
+report transaction counts, same-seed results, native coverage percentages, or
+negative-control outcomes as passed.
 
 ### Formal mutation artifact
 
@@ -65,9 +68,9 @@ portable numbers.
 - [Formal CI metadata](evidence/github-actions-formal.json)
 
 The local record reports 524,288 exhaustive known-binary checks, 142/142 custom
-bins, and passing portable negative tests. Formal and advanced tool execution
-was not available on that machine; their PASS claims come from the cited CI
-artifacts.
+bins, and passing portable negative tests. Formal CI results have separate
+evidence. Advanced tool execution was not available locally, and the advanced
+suite is not claimed as passed remotely.
 
 ## Reproduction
 

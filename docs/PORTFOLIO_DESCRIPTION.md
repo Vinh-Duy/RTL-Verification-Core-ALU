@@ -12,8 +12,9 @@ This independent RTL project implements an eight-operation combinational 8-bit
 ALU with a 16-bit result. A Python oracle, SystemVerilog vector bridge, seeded
 random and exhaustive simulation, custom functional coverage, and negative tests
 form the portable layer. Yosys SAT proves the known-binary contract and a
-seven-mutant audit validates failure detection. A Verilator 5.052 OOP/CRV suite
-adds native coverage, reproducibility, and a faulty-DUT control in CI.
+seven-mutant audit validates failure detection. An OOP/CRV and native-coverage
+suite is present, but suitable-simulator execution has not been verified, so no
+advanced-suite pass or native-coverage result is claimed.
 
 ## Detailed project description (178 words)
 
@@ -31,10 +32,10 @@ seven validated semantic mutants covering arithmetic truncation, division
 semantics, sign extension, and shift behavior. Yosys SAT found counterexamples;
 Python and Icarus independently validated all seven. A separate adversarial
 audit exercised ambiguous transformations, malformed solver/VCD evidence,
-timeouts, missing artifacts, and status propagation. The advanced Verilator
-5.052 CI job completed 4,096 OOP/CRV transactions, reproduced same-seed
-stimulus, reached 100% of its native covergroup bins, and rejected a faulty
-ALU. Results are reported with explicit local/CI provenance and limitations.
+timeouts, missing artifacts, and status propagation. The OOP/CRV and native
+covergroup suite is present, but its CI artifact has not been validated against
+a suitable simulator. Results are reported with explicit local/CI provenance
+and limitations.
 
 ## Five grounded highlights
 
@@ -45,7 +46,8 @@ ALU. Results are reported with explicit local/CI provenance and limitations.
 3. Killed seven selected formal-derived semantic mutants and independently
    validated every counterexample through Python and Icarus replay.
 4. Built a non-UVM OOP/CRV environment with mailbox synchronization, snapshots,
-   acknowledgments, watchdog behavior, and native covergroups.
+   acknowledgments, watchdog behavior, and native covergroups; suitable
+   simulator execution remains unverified.
 5. Found and fixed a real Yosys SAT-result marker compatibility issue while
    preserving fail-closed classification.
 

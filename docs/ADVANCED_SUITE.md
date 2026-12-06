@@ -8,13 +8,14 @@ executes the real OOP bench twice with the same seed, runs the native coverage
 wrapper, and requires a controlled faulty-ALU run to fail its scoreboard.
 
 The local machine used for portable evidence has Icarus Verilog but no Verilator
-or Z3, so `make advanced` is **NOT RUN locally**. The pinned Ubuntu CI job has
-since executed successfully. The final pre-portfolio validation is
+or Z3, so `make advanced` is **NOT RUN locally**. GitHub
 [run 41591123907](https://github.com/Vinh-Duy/RTL-Verification-Core-ALU/actions/runs/41591123907)
-for commit `bced75a`; it passed the advanced job with Verilator 5.052, 4,096
-transactions, same-seed reproduction, 100% native covergroup coverage, and a
-passing negative control. `make advanced` exits nonzero and prints `ADVANCED NOT
-RUN` when a required executable is absent.
+for commit `bced75a` reports overall workflow success and an advanced evidence
+artifact. The available evidence does not establish execution on a suitable
+simulator, so the advanced suite, transaction count, native coverage, and
+negative-control result are **NOT VERIFIED** and are not claimed as passes.
+`make advanced` exits nonzero and prints `ADVANCED NOT RUN` when a required
+executable is absent.
 The workflow creates an initial `summary.json` before setup, captures dependency
 and build exit codes, and finalizes that report before the always-run artifact
 upload. The runner's report includes its exit code, preflight versions, stopping
@@ -27,8 +28,8 @@ failed in `src/obj_dbg` and `src/obj_opt` while compiling `V3ParseLex.cpp`:
 `fatal error: FlexLexer.h: No such file or directory`. The build exited 2, so the
 advanced test step was skipped. This was a missing Flex development-header
 dependency, not a simulator feature-probe or testbench failure. The workflow now
-installs `libfl-dev` and preserves installation/build logs; the later runs cited
-above validate the correction.
+installs `libfl-dev` and preserves installation/build logs; later workflow
+success statuses do not by themselves establish suitable simulator execution.
 
 ## Source audit
 
