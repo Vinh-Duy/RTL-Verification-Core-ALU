@@ -1,0 +1,12 @@
+[options]
+mode prove
+depth 8
+[engines]
+smtbmc z3
+[script]
+read_verilog -formal -sv rtl/execution_unit.sv
+read_verilog -formal -sv formal/execution_unit/harnesses/conservation_w8.sv
+prep -top conservation_w8
+[files]
+rtl/execution_unit.sv
+formal/execution_unit/harnesses/conservation_w8.sv

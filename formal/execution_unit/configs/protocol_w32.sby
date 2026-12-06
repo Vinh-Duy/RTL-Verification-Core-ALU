@@ -1,0 +1,13 @@
+[options]
+mode bmc
+depth 40
+[engines]
+smtbmc z3
+[script]
+read_verilog -formal -sv rtl/execution_unit.sv
+read_verilog -formal -sv formal/execution_unit/harnesses/execution_unit_protocol.sv
+chparam -set WIDTH 32 execution_unit_protocol
+prep -top execution_unit_protocol
+[files]
+rtl/execution_unit.sv
+formal/execution_unit/harnesses/execution_unit_protocol.sv
