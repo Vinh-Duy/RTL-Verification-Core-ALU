@@ -1,0 +1,80 @@
+{
+  "stage": "Stage 3A",
+  "gates": [
+    {
+      "gate": "STAGE2-F001 pre-repair reproduction",
+      "status": "PASS",
+      "result": "49,216/524,288 mismatches reproduced"
+    },
+    {
+      "gate": "WIDTH=8 exhaustive post-repair",
+      "status": "PASS",
+      "result": "524,288/524,288"
+    },
+    {
+      "gate": "WIDTH=16 structured arithmetic",
+      "status": "PASS",
+      "result": "2376/2376"
+    },
+    {
+      "gate": "WIDTH=32 structured arithmetic",
+      "status": "PASS",
+      "result": "2376/2376"
+    },
+    {
+      "gate": "WIDTH=8 sequential 10k",
+      "status": "PASS",
+      "result": "10,000/10,000"
+    },
+    {
+      "gate": "WIDTH=16 sequential 10k",
+      "status": "PASS",
+      "result": "10,000/10,000"
+    },
+    {
+      "gate": "WIDTH=32 sequential 10k",
+      "status": "PASS",
+      "result": "10,000/10,000"
+    },
+    {
+      "gate": "WIDTH=8 exhaustive sequential SHL",
+      "status": "PASS",
+      "result": "65,536/65,536"
+    },
+    {
+      "gate": "Legacy exhaustive",
+      "status": "PASS",
+      "result": "524,288/524,288"
+    },
+    {
+      "gate": "Divider W8/W16/W32",
+      "status": "PASS",
+      "result": "65,536/2209/9025"
+    },
+    {
+      "gate": "Non-DIV Yosys compatible miter",
+      "status": "PROVEN",
+      "result": "no model found: SUCCESS"
+    },
+    {
+      "gate": "Pre-repair formal compatible counterexample",
+      "status": "COUNTEREXAMPLE",
+      "result": "Yosys SAT model found"
+    },
+    {
+      "gate": "Synthesis W8/W16/W32",
+      "status": "PASS",
+      "result": "no latch; execution unit no div/mod cells"
+    },
+    {
+      "gate": "Verilator repository validation",
+      "status": "BLOCKED",
+      "result": "tool unavailable"
+    },
+    {
+      "gate": "Independent final acceptance",
+      "status": "PENDING",
+      "result": "Stage 3B required"
+    }
+  ]
+}

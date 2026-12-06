@@ -1,0 +1,8 @@
+{
+  "width": 32,
+  "vector_count": 2376,
+  "vectors_sha256": "e9f9cab2b8c4fa31dd9d33820cdf8309e33c9fb5a203f4d2846ea0141c5aee3e",
+  "toolchain": {},
+  "status": "FAIL",
+  "simulator_exit_code": 1
+}

@@ -1,0 +1,14 @@
+simulation: FAIL; checked=1 failed=1 coverage=0/142 seed=2026
+  MISMATCH {'id': 0, 'name': 'ADD_DROP_CARRY', 'opcode': 'ADD', 'a': 128, 'b': 139, 'expected': 267, 'actual': '000b', 'seed': 2026}
+simulation: FAIL; checked=1 failed=1 coverage=0/142 seed=2026
+  MISMATCH {'id': 0, 'name': 'SUB_TRUNCATE_TO_8', 'opcode': 'SUB', 'a': 96, 'b': 198, 'expected': 65434, 'actual': '009a', 'seed': 2026}
+simulation: FAIL; checked=1 failed=1 coverage=0/142 seed=2026
+  MISMATCH {'id': 0, 'name': 'MUL_TRUNCATE_TO_8', 'opcode': 'MUL', 'a': 215, 'b': 93, 'expected': 19995, 'actual': '001b', 'seed': 2026}
+simulation: FAIL; checked=1 failed=1 coverage=0/142 seed=2026
+  MISMATCH {'id': 0, 'name': 'DIV_ZERO_GUARD_ERROR', 'opcode': 'DIV', 'a': 3, 'b': 0, 'expected': 0, 'actual': 'ffff', 'seed': 2026}
+simulation: FAIL; checked=1 failed=1 coverage=0/142 seed=2026
+  MISMATCH {'id': 0, 'name': 'DIV_ROUND_UP', 'opcode': 'DIV', 'a': 8, 'b': 16, 'expected': 0, 'actual': '0001', 'seed': 2026}
+simulation: FAIL; checked=1 failed=1 coverage=0/142 seed=2026
+  MISMATCH {'id': 0, 'name': 'AND_SIGN_EXTENSION', 'opcode': 'AND', 'a': 240, 'b': 134, 'expected': 128, 'actual': 'ff80', 'seed': 2026}
+simulation: FAIL; checked=1 failed=1 coverage=0/142 seed=2026
+  MISMATCH {'id': 0, 'name': 'SHL_USE_FULL_B', 'opcode': 'SHL', 'a': 8, 'b': 17, 'expected': 16, 'actual': '0000', 'seed': 2026}

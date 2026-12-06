@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "yosys_version": "Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+  "started_at_utc": "2026-12-05T14:53:46.239559+00:00",
+  "completed_at_utc": "2026-12-05T14:54:22.616336+00:00",
+  "proof_mode": "combinational SAT, no time bound or input assumptions",
+  "property": "all 16 result bits equal for every 8-bit a, 8-bit b, and 3-bit opcode",
+  "domain": "all 2^19 known binary inputs; X/Z behavior is outside this two-state model",
+  "results": [
+    {
+      "case": "reference",
+      "outcome": "PROVED",
+      "yosys_exit_code": 0,
+      "proof_mode": "combinational SAT; exhaustive over all binary inputs",
+      "assumptions": [],
+      "log": "results/formal/reference.log",
+      "counterexample_vcd": null
+    },
+    {
+      "case": "negative-control",
+      "outcome": "EXPECTED_COUNTEREXAMPLE",
+      "yosys_exit_code": 0,
+      "proof_mode": "combinational SAT; exhaustive over all binary inputs",
+      "assumptions": [],
+      "log": "results/formal/negative-control.log",
+      "counterexample_vcd": "results/formal/negative-control-counterexample.vcd"
+    }
+  ]
+}

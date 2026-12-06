@@ -1,0 +1,171 @@
+{
+  "width": 8,
+  "count": 65536,
+  "vectors_sha256": "10d8e7b3c039cc31ad82e088205ea1d9e139d0415c828197a7028f1bb7810757",
+  "status": "FAIL",
+  "checked": 591,
+  "failed": 64945,
+  "simulator_exit_code": -6,
+  "first_failures": [
+    {
+      "id": 591,
+      "a": 2,
+      "b": 79,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 592,
+      "a": 2,
+      "b": 80,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 593,
+      "a": 2,
+      "b": 81,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 594,
+      "a": 2,
+      "b": 82,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 595,
+      "a": 2,
+      "b": 83,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 596,
+      "a": 2,
+      "b": 84,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 597,
+      "a": 2,
+      "b": 85,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 598,
+      "a": 2,
+      "b": 86,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 599,
+      "a": 2,
+      "b": 87,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 600,
+      "a": 2,
+      "b": 88,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 601,
+      "a": 2,
+      "b": 89,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 602,
+      "a": 2,
+      "b": 90,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 603,
+      "a": 2,
+      "b": 91,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 604,
+      "a": 2,
+      "b": 92,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 605,
+      "a": 2,
+      "b": 93,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 606,
+      "a": 2,
+      "b": 94,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 607,
+      "a": 2,
+      "b": 95,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 608,
+      "a": 2,
+      "b": 96,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 609,
+      "a": 2,
+      "b": 97,
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "id": 610,
+      "a": 2,
+      "b": 98,
+      "expected": 512,
+      "actual": null
+    }
+  ]
+}
+{
+  "width": 16,
+  "count": 2209,
+  "vectors_sha256": "d4f82a6143c80221556d4ee756c367980fc2805713b50b3d028188dc0d8f919a",
+  "status": "PASS",
+  "checked": 2209,
+  "failed": 0,
+  "simulator_exit_code": 0,
+  "first_failures": []
+}
+{
+  "width": 32,
+  "count": 9025,
+  "vectors_sha256": "506912d58e04ee3ef34d80fde01f32d232f76dde756fe2c7e77d604970f51c5b",
+  "status": "PASS",
+  "checked": 9025,
+  "failed": 0,
+  "simulator_exit_code": 0,
+  "first_failures": []
+}

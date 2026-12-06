@@ -1,0 +1,310 @@
+
+-- Running command `read_verilog -sv rtl/execution_unit.sv; chparam -set WIDTH 8 execution_unit; hierarchy -top execution_unit; proc; opt; check; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/execution_unit.sv
+Parsing SystemVerilog input from `rtl/execution_unit.sv' to AST representation.
+Generating RTLIL representation for module `\execution_unit'.
+Successfully finished Verilog frontend.
+Parameter \WIDTH = 8
+
+2. Executing AST frontend in derive mode using pre-parsed AST for module `\execution_unit'.
+Parameter \WIDTH = 8
+Generating RTLIL representation for module `$paramod\execution_unit\WIDTH=s32'00000000000000000000000000001000'.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \execution_unit
+
+3.2. Analyzing design hierarchy..
+Top module:  \execution_unit
+Removed 0 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\execution_unit.$rtl/execution_unit.sv:148$proc$70'.
+Removing empty process `execution_unit.$rtl/execution_unit.sv:148$proc$70'.
+Cleaned up 1 empty switch.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 6 switch rules as full_case in process $rtl/execution_unit.sv:68$proc$50 in module execution_unit.
+Removed 1 dead cases from process $rtl/execution_unit.sv:38$proc$36 in module execution_unit.
+Marked 2 switch rules as full_case in process $rtl/execution_unit.sv:38$proc$36 in module execution_unit.
+Removed a total of 1 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 8 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\execution_unit.$rtl/execution_unit.sv:68$proc$50'.
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~11 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\execution_unit.$rtl/execution_unit.sv:68$proc$50'.
+     1/10: $0\resp_result[15:0] [15:8]
+     2/10: $0\resp_result[15:0] [7:0]
+     3/10: $0\quotient[7:0]
+     4/10: $0\dividend[7:0]
+     5/10: $0\remainder[8:0]
+     6/10: $0\op_code[2:0]
+     7/10: $0\op_b[7:0]
+     8/10: $0\op_a[7:0]
+     9/10: $0\state[1:0]
+    10/10: $0\division_count[5:0]
+Creating decoders for process `\execution_unit.$rtl/execution_unit.sv:38$proc$36'.
+     1/4: $1\fast_result[15:0]
+     2/4: $1\fast_opcode[2:0]
+     3/4: $1\fast_b[7:0]
+     4/4: $1\fast_a[7:0]
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\execution_unit.\req_ready' from process `\execution_unit.$rtl/execution_unit.sv:38$proc$36'.
+No latch inferred for signal `\execution_unit.\resp_valid' from process `\execution_unit.$rtl/execution_unit.sv:38$proc$36'.
+No latch inferred for signal `\execution_unit.\trial' from process `\execution_unit.$rtl/execution_unit.sv:38$proc$36'.
+No latch inferred for signal `\execution_unit.\fast_a' from process `\execution_unit.$rtl/execution_unit.sv:38$proc$36'.
+No latch inferred for signal `\execution_unit.\fast_b' from process `\execution_unit.$rtl/execution_unit.sv:38$proc$36'.
+No latch inferred for signal `\execution_unit.\fast_opcode' from process `\execution_unit.$rtl/execution_unit.sv:38$proc$36'.
+No latch inferred for signal `\execution_unit.\fast_result' from process `\execution_unit.$rtl/execution_unit.sv:38$proc$36'.
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\execution_unit.\resp_result' using process `\execution_unit.$rtl/execution_unit.sv:68$proc$50'.
+  created $adff cell `$procdff$249' with positive edge clock and positive level reset.
+Creating register for signal `\execution_unit.\state' using process `\execution_unit.$rtl/execution_unit.sv:68$proc$50'.
+  created $adff cell `$procdff$254' with positive edge clock and positive level reset.
+Creating register for signal `\execution_unit.\op_a' using process `\execution_unit.$rtl/execution_unit.sv:68$proc$50'.
+  created $adff cell `$procdff$259' with positive edge clock and positive level reset.
+Creating register for signal `\execution_unit.\op_b' using process `\execution_unit.$rtl/execution_unit.sv:68$proc$50'.
+  created $adff cell `$procdff$264' with positive edge clock and positive level reset.
+Creating register for signal `\execution_unit.\op_code' using process `\execution_unit.$rtl/execution_unit.sv:68$proc$50'.
+  created $adff cell `$procdff$269' with positive edge clock and positive level reset.
+Creating register for signal `\execution_unit.\remainder' using process `\execution_unit.$rtl/execution_unit.sv:68$proc$50'.
+  created $adff cell `$procdff$274' with positive edge clock and positive level reset.
+Creating register for signal `\execution_unit.\dividend' using process `\execution_unit.$rtl/execution_unit.sv:68$proc$50'.
+  created $adff cell `$procdff$279' with positive edge clock and positive level reset.
+Creating register for signal `\execution_unit.\quotient' using process `\execution_unit.$rtl/execution_unit.sv:68$proc$50'.
+  created $adff cell `$procdff$284' with positive edge clock and positive level reset.
+Creating register for signal `\execution_unit.\division_count' using process `\execution_unit.$rtl/execution_unit.sv:68$proc$50'.
+  created $adff cell `$procdff$289' with positive edge clock and positive level reset.
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 9 empty switches in `\execution_unit.$rtl/execution_unit.sv:68$proc$50'.
+Removing empty process `execution_unit.$rtl/execution_unit.sv:68$proc$50'.
+Found and cleaned up 2 empty switches in `\execution_unit.$rtl/execution_unit.sv:38$proc$36'.
+Removing empty process `execution_unit.$rtl/execution_unit.sv:38$proc$36'.
+Cleaned up 11 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module execution_unit.
+<suppressed ~36 debug messages>
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module execution_unit.
+<suppressed ~4 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\execution_unit'.
+Computing hashes of 137 cells of `\execution_unit'.
+Finding duplicate cells in `\execution_unit'.
+Computing hashes of 103 cells of `\execution_unit'.
+Finding duplicate cells in `\execution_unit'.
+<suppressed ~102 debug messages>
+Removed a total of 34 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \execution_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/9 on $pmux $procmux$227.
+    dead port 2/9 on $pmux $procmux$227.
+    dead port 3/9 on $pmux $procmux$227.
+    dead port 4/9 on $pmux $procmux$227.
+    dead port 5/9 on $pmux $procmux$227.
+    dead port 6/9 on $pmux $procmux$227.
+    dead port 7/9 on $pmux $procmux$227.
+    dead port 8/9 on $pmux $procmux$227.
+    dead port 9/9 on $pmux $procmux$227.
+Removed 9 multiplexer ports.
+<suppressed ~64 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \execution_unit.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\execution_unit'.
+Computing hashes of 102 cells of `\execution_unit'.
+Finding duplicate cells in `\execution_unit'.
+Computing hashes of 101 cells of `\execution_unit'.
+Finding duplicate cells in `\execution_unit'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$274 ($adff) from module execution_unit (D = $procmux$160_Y, Q = \remainder).
+Adding EN signal on $procdff$289 ($adff) from module execution_unit (D = $procmux$216_Y, Q = \division_count).
+Adding EN signal on $procdff$269 ($adff) from module execution_unit (D = \req_opcode, Q = \op_code).
+Adding EN signal on $procdff$259 ($adff) from module execution_unit (D = \req_a, Q = \op_a).
+Adding EN signal on $procdff$249 ($adff) from module execution_unit (D = { $procmux$72_Y $procmux$98_Y }, Q = \resp_result).
+Adding EN signal on $procdff$279 ($adff) from module execution_unit (D = $procmux$144_Y, Q = \dividend).
+Adding EN signal on $procdff$284 ($adff) from module execution_unit (D = $procmux$131_Y, Q = \quotient).
+Adding EN signal on $procdff$254 ($adff) from module execution_unit (D = $procmux$195_Y, Q = \state).
+Adding EN signal on $procdff$264 ($adff) from module execution_unit (D = \req_b, Q = \op_b).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \execution_unit..
+Removed 30 unused cells and 145 unused wires.
+<suppressed ~37 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module execution_unit.
+<suppressed ~6 debug messages>
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \execution_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~47 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \execution_unit.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\execution_unit'.
+Computing hashes of 101 cells of `\execution_unit'.
+Finding duplicate cells in `\execution_unit'.
+Computing hashes of 86 cells of `\execution_unit'.
+Finding duplicate cells in `\execution_unit'.
+Computing hashes of 83 cells of `\execution_unit'.
+Finding duplicate cells in `\execution_unit'.
+<suppressed ~54 debug messages>
+Removed a total of 18 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:337:slice$351 ($adffe) from module execution_unit (D = $0\state[1:0], Q = \state).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \execution_unit..
+Removed 0 unused cells and 19 unused wires.
+<suppressed ~1 debug messages>
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module execution_unit.
+
+5.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \execution_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~49 debug messages>
+
+5.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \execution_unit.
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$365: { $auto$simple.cc:213:make_patterns_logic$362 $auto$simple.cc:213:make_patterns_logic$352 $auto$simple.cc:213:make_patterns_logic$291 }
+  Optimizing cells in module \execution_unit.
+Performed a total of 1 changes.
+
+5.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\execution_unit'.
+Computing hashes of 85 cells of `\execution_unit'.
+Finding duplicate cells in `\execution_unit'.
+Computing hashes of 84 cells of `\execution_unit'.
+Finding duplicate cells in `\execution_unit'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+5.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \execution_unit..
+Removed 1 unused cells and 2 unused wires.
+<suppressed ~2 debug messages>
+
+5.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module execution_unit.
+
+5.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \execution_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~49 debug messages>
+
+5.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \execution_unit.
+Performed a total of 0 changes.
+
+5.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\execution_unit'.
+Computing hashes of 83 cells of `\execution_unit'.
+Finding duplicate cells in `\execution_unit'.
+Removed a total of 0 cells.
+
+5.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \execution_unit..
+
+5.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module execution_unit.
+
+5.30. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing CHECK pass (checking for obvious problems).
+Checking module execution_unit...
+Found and reported 0 problems.
+
+7. Printing statistics.
+
+=== execution_unit ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       90 wires
+      493 wire bits
+       17 public wires
+       91 public wire bits
+       10 ports
+       41 port bits
+       83 cells
+        2   $add
+        7   $adffe
+        1   $and
+       10   $eq
+        1   $ge
+        2   $logic_and
+        3   $logic_not
+        1   $mul
+       30   $mux
+        6   $ne
+        1   $not
+        1   $or
+        9   $pmux
+        4   $reduce_and
+        1   $reduce_bool
+        1   $shl
+        2   $sub
+        1   $xor
+

@@ -1,0 +1,41 @@
+{
+  "stage": "Stage 3A",
+  "repository": "Vinh-Duy/RTL-Verification-Core-ALU",
+  "initial_head": "dc5c792b602c7b476c98d3b6678ae47405d81c37",
+  "findings": [
+    {
+      "id": "STAGE2-F001",
+      "severity": "HIGH",
+      "status": "REPAIRED_LOCAL",
+      "file": "rtl/alu_parametric.sv",
+      "line": 40,
+      "root_cause": "WIDTH-bit operand shift truncated overflowed bits before concatenation/zero extension.",
+      "pre_repair_mismatches": 49216,
+      "pre_repair_cases": 524288,
+      "post_repair_mismatches": 0,
+      "post_repair_cases": 524288,
+      "counterexample": {
+        "width": 8,
+        "a": "0x02",
+        "b": "0x07",
+        "opcode": 7,
+        "expected": "0x0100",
+        "actual": "0x0000"
+      },
+      "independent_acceptance_required": true
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "TOOLCHAIN-VERILATOR",
+      "severity": "MEDIUM",
+      "status": "UNAVAILABLE",
+      "description": "Verilator was not available and no repository-required validation completed."
+    }
+  ],
+  "div_contract": {
+    "status": "DOCUMENTED_NOT_MODIFIED",
+    "layout": "{remainder,quotient}",
+    "legacy_div": "quotient only"
+  }
+}

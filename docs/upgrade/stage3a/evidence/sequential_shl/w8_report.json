@@ -1,0 +1,12 @@
+{
+  "width": 8,
+  "count": 65536,
+  "checked": 65536,
+  "failed": 0,
+  "status": "PASS",
+  "simulator_exit_code": 0,
+  "vectors_sha256": "94e8378038a93639561fe547208fb1d02d42e0967ca947420da4eeea158dbba6",
+  "rtl_sha256": "794d2b735a26b4048b9577313578f4824ea411c1bce6599ea1a262bc7ba241a0",
+  "first_failures": [],
+  "recorded_at_utc": "2026-12-05T15:22:31.252416+00:00"
+}

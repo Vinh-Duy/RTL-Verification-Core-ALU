@@ -1,0 +1,48 @@
+{
+  "stage": "Stage 3A",
+  "historical_stage2_zip_sha256": "47f98499e4284e8f9743738213423c9b2abd662697b06e4bd1114f242a880873",
+  "sources": [
+    {
+      "name": "stage2_zip",
+      "path": "/Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage2/STAGE2_EVIDENCE_BUNDLE.zip",
+      "sha256": "47f98499e4284e8f9743738213423c9b2abd662697b06e4bd1114f242a880873",
+      "size": 45296
+    },
+    {
+      "name": "pre_repair_parametric",
+      "path": "/Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage3a/pre_repair/alu_parametric.sv",
+      "sha256": "f99e53c6a6a5418bb89fe864b147e300666ae9d765a5cdf2ff59f6d9f83630ea",
+      "size": 1846
+    },
+    {
+      "name": "pre_repair_execution_unit",
+      "path": "/Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage3a/pre_repair/execution_unit.sv",
+      "sha256": "794d2b735a26b4048b9577313578f4824ea411c1bce6599ea1a262bc7ba241a0",
+      "size": 5516
+    },
+    {
+      "name": "post_repair_parametric",
+      "path": "/Users/vinhduy/Desktop/Verification_Adder/rtl/alu_parametric.sv",
+      "sha256": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+      "size": 1834
+    },
+    {
+      "name": "legacy_alu",
+      "path": "/Users/vinhduy/Desktop/Verification_Adder/rtl/alu_8bit.sv",
+      "sha256": "1d9aef598f1ff52c5f10bca44d207e30e2dbe79b5e9ffe169735114ff9a1ce03",
+      "size": 1072
+    }
+  ],
+  "evidence_root": "/Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage3a/evidence",
+  "final_repository_state": {
+    "head": "dc5c792b602c7b476c98d3b6678ae47405d81c37",
+    "branch": "main",
+    "working_tree": "uncommitted Stage 1/2 preservation plus Stage 3A repair and evidence; no automatic commit",
+    "post_repair_parametric_sha256": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26"
+  },
+  "evidence_bundle": {
+    "path": "/Users/vinhduy/Desktop/Verification_Adder/docs/upgrade/stage3a/STAGE3A_EVIDENCE_BUNDLE.zip",
+    "sha256": "9b74fde033c0da29b5eb5094ac614f1c58a0894e1f3c3052989c8ea666756ad5",
+    "size": 1039432
+  }
+}

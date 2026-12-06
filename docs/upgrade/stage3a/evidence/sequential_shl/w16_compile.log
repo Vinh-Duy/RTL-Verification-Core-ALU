@@ -1,0 +1,1 @@
+/Users/vinhduy/Desktop/Verification_Adder/rtl/execution_unit.sv:65: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'dividend[15:0]').
