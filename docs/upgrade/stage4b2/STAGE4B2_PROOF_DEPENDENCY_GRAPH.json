@@ -1,0 +1,39 @@
+{
+  "nodes": [
+    "SA_STANDALONE",
+    "SEQ_FAST",
+    "SEQ_DIV0",
+    "SEQ_MUL",
+    "G2_CAPTURE",
+    "G3_FORWARD",
+    "G4_TRANSACTION",
+    "D_NONZERO_STAGE4B3"
+  ],
+  "edges": [
+    {
+      "from": "SA_STANDALONE",
+      "to": "SEQ_FAST",
+      "status": "PARTIAL_DEPENDENCY"
+    },
+    {
+      "from": "G2_CAPTURE",
+      "to": "G4_TRANSACTION",
+      "status": "UNDISCHARGED"
+    },
+    {
+      "from": "G3_FORWARD",
+      "to": "G4_TRANSACTION",
+      "status": "BOUNDED_ONLY"
+    },
+    {
+      "from": "SEQ_MUL",
+      "to": "G4_TRANSACTION",
+      "status": "TIMEOUT"
+    },
+    {
+      "from": "D_NONZERO_STAGE4B3",
+      "to": "G4_TRANSACTION",
+      "status": "DEFERRED"
+    }
+  ]
+}

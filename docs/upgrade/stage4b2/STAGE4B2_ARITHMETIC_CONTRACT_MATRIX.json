@@ -1,0 +1,194 @@
+[
+  {
+    "property_id": "A-ADD",
+    "width": 8,
+    "opcode": 0,
+    "operands": "unsigned binary",
+    "result_width": 16,
+    "contract": "(A+B) modulo 2^(2*W)"
+  },
+  {
+    "property_id": "A-SUB",
+    "width": 8,
+    "opcode": 1,
+    "operands": "unsigned binary",
+    "result_width": 16,
+    "contract": "(A-B) modulo 2^(2*W)"
+  },
+  {
+    "property_id": "A-MUL",
+    "width": 8,
+    "opcode": 2,
+    "operands": "unsigned binary",
+    "result_width": 16,
+    "contract": "A*B full unsigned product"
+  },
+  {
+    "property_id": "A-DIV",
+    "width": 8,
+    "opcode": 3,
+    "operands": "unsigned binary",
+    "result_width": 16,
+    "contract": "0 for B=0; otherwise floor(A/B), remainder upper-width only in standalone core"
+  },
+  {
+    "property_id": "A-AND",
+    "width": 8,
+    "opcode": 4,
+    "operands": "unsigned binary",
+    "result_width": 16,
+    "contract": "zero-extended unsigned bitwise AND"
+  },
+  {
+    "property_id": "A-OR",
+    "width": 8,
+    "opcode": 5,
+    "operands": "unsigned binary",
+    "result_width": 16,
+    "contract": "zero-extended unsigned bitwise OR"
+  },
+  {
+    "property_id": "A-XOR",
+    "width": 8,
+    "opcode": 6,
+    "operands": "unsigned binary",
+    "result_width": 16,
+    "contract": "zero-extended unsigned bitwise XOR"
+  },
+  {
+    "property_id": "A-SHL",
+    "width": 8,
+    "opcode": 7,
+    "operands": "unsigned binary",
+    "result_width": 16,
+    "contract": "A << (B % W), zero-extended to 2*W"
+  },
+  {
+    "property_id": "A-ADD",
+    "width": 16,
+    "opcode": 0,
+    "operands": "unsigned binary",
+    "result_width": 32,
+    "contract": "(A+B) modulo 2^(2*W)"
+  },
+  {
+    "property_id": "A-SUB",
+    "width": 16,
+    "opcode": 1,
+    "operands": "unsigned binary",
+    "result_width": 32,
+    "contract": "(A-B) modulo 2^(2*W)"
+  },
+  {
+    "property_id": "A-MUL",
+    "width": 16,
+    "opcode": 2,
+    "operands": "unsigned binary",
+    "result_width": 32,
+    "contract": "A*B full unsigned product"
+  },
+  {
+    "property_id": "A-DIV",
+    "width": 16,
+    "opcode": 3,
+    "operands": "unsigned binary",
+    "result_width": 32,
+    "contract": "0 for B=0; otherwise floor(A/B), remainder upper-width only in standalone core"
+  },
+  {
+    "property_id": "A-AND",
+    "width": 16,
+    "opcode": 4,
+    "operands": "unsigned binary",
+    "result_width": 32,
+    "contract": "zero-extended unsigned bitwise AND"
+  },
+  {
+    "property_id": "A-OR",
+    "width": 16,
+    "opcode": 5,
+    "operands": "unsigned binary",
+    "result_width": 32,
+    "contract": "zero-extended unsigned bitwise OR"
+  },
+  {
+    "property_id": "A-XOR",
+    "width": 16,
+    "opcode": 6,
+    "operands": "unsigned binary",
+    "result_width": 32,
+    "contract": "zero-extended unsigned bitwise XOR"
+  },
+  {
+    "property_id": "A-SHL",
+    "width": 16,
+    "opcode": 7,
+    "operands": "unsigned binary",
+    "result_width": 32,
+    "contract": "A << (B % W), zero-extended to 2*W"
+  },
+  {
+    "property_id": "A-ADD",
+    "width": 32,
+    "opcode": 0,
+    "operands": "unsigned binary",
+    "result_width": 64,
+    "contract": "(A+B) modulo 2^(2*W)"
+  },
+  {
+    "property_id": "A-SUB",
+    "width": 32,
+    "opcode": 1,
+    "operands": "unsigned binary",
+    "result_width": 64,
+    "contract": "(A-B) modulo 2^(2*W)"
+  },
+  {
+    "property_id": "A-MUL",
+    "width": 32,
+    "opcode": 2,
+    "operands": "unsigned binary",
+    "result_width": 64,
+    "contract": "A*B full unsigned product"
+  },
+  {
+    "property_id": "A-DIV",
+    "width": 32,
+    "opcode": 3,
+    "operands": "unsigned binary",
+    "result_width": 64,
+    "contract": "0 for B=0; otherwise floor(A/B), remainder upper-width only in standalone core"
+  },
+  {
+    "property_id": "A-AND",
+    "width": 32,
+    "opcode": 4,
+    "operands": "unsigned binary",
+    "result_width": 64,
+    "contract": "zero-extended unsigned bitwise AND"
+  },
+  {
+    "property_id": "A-OR",
+    "width": 32,
+    "opcode": 5,
+    "operands": "unsigned binary",
+    "result_width": 64,
+    "contract": "zero-extended unsigned bitwise OR"
+  },
+  {
+    "property_id": "A-XOR",
+    "width": 32,
+    "opcode": 6,
+    "operands": "unsigned binary",
+    "result_width": 64,
+    "contract": "zero-extended unsigned bitwise XOR"
+  },
+  {
+    "property_id": "A-SHL",
+    "width": 32,
+    "opcode": 7,
+    "operands": "unsigned binary",
+    "result_width": 64,
+    "contract": "A << (B % W), zero-extended to 2*W"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "T-SEQ-CONSERVATION",
+    "status": "UNKNOWN",
+    "source": "Stage4B1",
+    "scope": "All widths; width8 induction failed",
+    "required": "strengthening lemmas and joint induction"
+  },
+  {
+    "id": "A-SEQ-MUL",
+    "status": "TIMEOUT",
+    "source": "Stage4B2",
+    "scope": "8/16/32 execution-unit response",
+    "required": "decomposed multiplier or stronger engine"
+  },
+  {
+    "id": "A-SEQ-END-TO-END",
+    "status": "BLOCKED",
+    "source": "Stage4B2",
+    "scope": "All arithmetic widths",
+    "required": "discharged capture/forward/ownership dependencies"
+  },
+  {
+    "id": "D-ITERATIVE-NONZERO",
+    "status": "NOT_RUN",
+    "source": "Stage4B2",
+    "scope": "8/16/32 restoring divider",
+    "required": "Stage4B3 invariant proofs"
+  },
+  {
+    "id": "R-RESET-UNBOUNDED",
+    "status": "UNKNOWN",
+    "source": "Stage4B1",
+    "scope": "All widths",
+    "required": "valid unbounded reset lemmas"
+  },
+  {
+    "id": "T-TEMPORAL-UNBOUNDED",
+    "status": "UNKNOWN",
+    "source": "Stage4B1",
+    "scope": "All widths",
+    "required": "deadline/progress strengthening"
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "gate": "Production RTL preservation",
+    "status": "PASS",
+    "evidence": "Fingerprint unchanged"
+  },
+  {
+    "gate": "Historical evidence integrity",
+    "status": "PASS",
+    "evidence": "Stage4B1 archive hash and RTL fingerprints verified"
+  },
+  {
+    "gate": "Arithmetic contract",
+    "status": "PASS",
+    "evidence": "24-entry width/opcode matrix"
+  },
+  {
+    "gate": "Independent reference",
+    "status": "PASS",
+    "evidence": "Independent reference module executed"
+  },
+  {
+    "gate": "Standalone arithmetic proof coverage",
+    "status": "PASS",
+    "evidence": "24/24 Yosys SAT proofs"
+  },
+  {
+    "gate": "Sequential datapath proof coverage",
+    "status": "PARTIAL",
+    "evidence": "Fast ops/div-zero bounded pass; sequential MUL timeout"
+  },
+  {
+    "gate": "Operand capture",
+    "status": "PARTIAL",
+    "evidence": "Captured-operand harness executed"
+  },
+  {
+    "gate": "Result forwarding",
+    "status": "PARTIAL",
+    "evidence": "Response payload bounded checks"
+  },
+  {
+    "gate": "Sequential transaction arithmetic",
+    "status": "BLOCKED",
+    "evidence": "Protocol conservation debt unresolved"
+  },
+  {
+    "gate": "SHL closure",
+    "status": "PASS",
+    "evidence": "Pre-repair counterexample and repaired proof"
+  },
+  {
+    "gate": "Multiplication coverage",
+    "status": "CONDITIONAL",
+    "evidence": "Standalone proof pass; sequential timeout"
+  },
+  {
+    "gate": "Divide-zero coverage",
+    "status": "PASS",
+    "evidence": "Standalone and sequential bounded pass"
+  },
+  {
+    "gate": "Nonzero division",
+    "status": "BLOCKED",
+    "evidence": "Deferred to Stage4B3"
+  },
+  {
+    "gate": "Arithmetic non-vacuity",
+    "status": "PASS",
+    "evidence": "Universal operands and sequential covers"
+  },
+  {
+    "gate": "Negative controls",
+    "status": "PASS",
+    "evidence": "MUL, DIV0 and SHL counterexamples"
+  },
+  {
+    "gate": "Counterexample validation",
+    "status": "PASS",
+    "evidence": "Witness artifacts retained"
+  },
+  {
+    "gate": "Proof dependency integrity",
+    "status": "PASS",
+    "evidence": "Deferred obligations explicit"
+  },
+  {
+    "gate": "Artifact governance",
+    "status": "PASS",
+    "evidence": "Raw evidence external"
+  },
+  {
+    "gate": "Stage4B3 readiness",
+    "status": "CONDITIONAL",
+    "evidence": "Standalone/divzero complete; divider invariant not proven"
+  },
+  {
+    "gate": "Residual Stage4B4",
+    "status": "BLOCKED",
+    "evidence": "End-to-end protocol dependencies unresolved"
+  }
+]

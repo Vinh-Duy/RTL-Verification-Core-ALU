@@ -1,0 +1,22 @@
+[
+  {
+    "id": "STAGE4B2-F001",
+    "severity": "HIGH",
+    "finding": "Sequential width8/16/32 arithmetic checks did not prove end-to-end transaction correctness."
+  },
+  {
+    "id": "STAGE4B2-F002",
+    "severity": "MEDIUM",
+    "finding": "Sequential multiplier response formal checks timed out; standalone multiplier proof passed."
+  },
+  {
+    "id": "STAGE4B2-F003",
+    "severity": "MEDIUM",
+    "finding": "Nonzero iterative-divider invariants are not proven and remain Stage4B3 work."
+  },
+  {
+    "id": "STAGE4B2-F004",
+    "severity": "LOW",
+    "finding": "Production RTL remained unchanged."
+  }
+]

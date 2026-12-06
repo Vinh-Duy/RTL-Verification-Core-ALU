@@ -1,0 +1,388 @@
+[
+  {
+    "property_id": "A-ADD",
+    "design": "alu_parametric",
+    "width": 16,
+    "opcode": 0,
+    "classification": "PROVEN",
+    "exit_status": 0,
+    "runtime_seconds": 5.936,
+    "rtl_source_hash": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "harness_hash": "f1aea08af142c5ea2b33e2a65efa5f35bb1261bad04eab83757511c29228e801",
+    "reference_hash": "dd88316a55a6446d47ef31e96dabfa1a55f4c5fabc5e5251afb5157db02f005c",
+    "raw_log": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/w16_ADD/run.log",
+    "witness": null
+  },
+  {
+    "property_id": "A-SUB",
+    "design": "alu_parametric",
+    "width": 16,
+    "opcode": 1,
+    "classification": "PROVEN",
+    "exit_status": 0,
+    "runtime_seconds": 7.928,
+    "rtl_source_hash": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "harness_hash": "f1aea08af142c5ea2b33e2a65efa5f35bb1261bad04eab83757511c29228e801",
+    "reference_hash": "dd88316a55a6446d47ef31e96dabfa1a55f4c5fabc5e5251afb5157db02f005c",
+    "raw_log": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/w16_SUB/run.log",
+    "witness": null
+  },
+  {
+    "property_id": "A-MUL",
+    "design": "alu_parametric",
+    "width": 16,
+    "opcode": 2,
+    "classification": "PROVEN",
+    "exit_status": 0,
+    "runtime_seconds": 6.0,
+    "rtl_source_hash": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "harness_hash": "f1aea08af142c5ea2b33e2a65efa5f35bb1261bad04eab83757511c29228e801",
+    "reference_hash": "dd88316a55a6446d47ef31e96dabfa1a55f4c5fabc5e5251afb5157db02f005c",
+    "raw_log": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/w16_MUL/run.log",
+    "witness": null
+  },
+  {
+    "property_id": "A-DIV",
+    "design": "alu_parametric",
+    "width": 16,
+    "opcode": 3,
+    "classification": "PROVEN",
+    "exit_status": 0,
+    "runtime_seconds": 12.248,
+    "rtl_source_hash": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "harness_hash": "f1aea08af142c5ea2b33e2a65efa5f35bb1261bad04eab83757511c29228e801",
+    "reference_hash": "dd88316a55a6446d47ef31e96dabfa1a55f4c5fabc5e5251afb5157db02f005c",
+    "raw_log": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/w16_DIV/run.log",
+    "witness": null
+  },
+  {
+    "property_id": "A-AND",
+    "design": "alu_parametric",
+    "width": 16,
+    "opcode": 4,
+    "classification": "PROVEN",
+    "exit_status": 0,
+    "runtime_seconds": 4.116,
+    "rtl_source_hash": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "harness_hash": "f1aea08af142c5ea2b33e2a65efa5f35bb1261bad04eab83757511c29228e801",
+    "reference_hash": "dd88316a55a6446d47ef31e96dabfa1a55f4c5fabc5e5251afb5157db02f005c",
+    "raw_log": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/w16_AND/run.log",
+    "witness": null
+  },
+  {
+    "property_id": "A-OR",
+    "design": "alu_parametric",
+    "width": 16,
+    "opcode": 5,
+    "classification": "PROVEN",
+    "exit_status": 0,
+    "runtime_seconds": 4.72,
+    "rtl_source_hash": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "harness_hash": "f1aea08af142c5ea2b33e2a65efa5f35bb1261bad04eab83757511c29228e801",
+    "reference_hash": "dd88316a55a6446d47ef31e96dabfa1a55f4c5fabc5e5251afb5157db02f005c",
+    "raw_log": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/w16_OR/run.log",
+    "witness": null
+  },
+  {
+    "property_id": "A-XOR",
+    "design": "alu_parametric",
+    "width": 16,
+    "opcode": 6,
+    "classification": "PROVEN",
+    "exit_status": 0,
+    "runtime_seconds": 5.08,
+    "rtl_source_hash": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "harness_hash": "f1aea08af142c5ea2b33e2a65efa5f35bb1261bad04eab83757511c29228e801",
+    "reference_hash": "dd88316a55a6446d47ef31e96dabfa1a55f4c5fabc5e5251afb5157db02f005c",
+    "raw_log": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/w16_XOR/run.log",
+    "witness": null
+  },
+  {
+    "property_id": "A-SHL",
+    "design": "alu_parametric",
+    "width": 16,
+    "opcode": 7,
+    "classification": "PROVEN",
+    "exit_status": 0,
+    "runtime_seconds": 12.96,
+    "rtl_source_hash": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "harness_hash": "f1aea08af142c5ea2b33e2a65efa5f35bb1261bad04eab83757511c29228e801",
+    "reference_hash": "dd88316a55a6446d47ef31e96dabfa1a55f4c5fabc5e5251afb5157db02f005c",
+    "raw_log": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/w16_SHL/run.log",
+    "witness": null
+  },
+  {
+    "property_id": "A-ADD",
+    "design": "alu_parametric",
+    "width": 32,
+    "opcode": 0,
+    "classification": "PROVEN",
+    "exit_status": 0,
+    "runtime_seconds": 4.494,
+    "rtl_source_hash": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "harness_hash": "f1aea08af142c5ea2b33e2a65efa5f35bb1261bad04eab83757511c29228e801",
+    "reference_hash": "dd88316a55a6446d47ef31e96dabfa1a55f4c5fabc5e5251afb5157db02f005c",
+    "raw_log": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/w32_ADD/run.log",
+    "witness": null
+  },
+  {
+    "property_id": "A-SUB",
+    "design": "alu_parametric",
+    "width": 32,
+    "opcode": 1,
+    "classification": "PROVEN",
+    "exit_status": 0,
+    "runtime_seconds": 6.557,
+    "rtl_source_hash": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "harness_hash": "f1aea08af142c5ea2b33e2a65efa5f35bb1261bad04eab83757511c29228e801",
+    "reference_hash": "dd88316a55a6446d47ef31e96dabfa1a55f4c5fabc5e5251afb5157db02f005c",
+    "raw_log": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/w32_SUB/run.log",
+    "witness": null
+  },
+  {
+    "property_id": "A-MUL",
+    "design": "alu_parametric",
+    "width": 32,
+    "opcode": 2,
+    "classification": "PROVEN",
+    "exit_status": 0,
+    "runtime_seconds": 9.055,
+    "rtl_source_hash": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "harness_hash": "f1aea08af142c5ea2b33e2a65efa5f35bb1261bad04eab83757511c29228e801",
+    "reference_hash": "dd88316a55a6446d47ef31e96dabfa1a55f4c5fabc5e5251afb5157db02f005c",
+    "raw_log": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/w32_MUL/run.log",
+    "witness": null
+  },
+  {
+    "property_id": "A-DIV",
+    "design": "alu_parametric",
+    "width": 32,
+    "opcode": 3,
+    "classification": "PROVEN",
+    "exit_status": 0,
+    "runtime_seconds": 43.136,
+    "rtl_source_hash": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "harness_hash": "f1aea08af142c5ea2b33e2a65efa5f35bb1261bad04eab83757511c29228e801",
+    "reference_hash": "dd88316a55a6446d47ef31e96dabfa1a55f4c5fabc5e5251afb5157db02f005c",
+    "raw_log": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/w32_DIV/run.log",
+    "witness": null
+  },
+  {
+    "property_id": "A-AND",
+    "design": "alu_parametric",
+    "width": 32,
+    "opcode": 4,
+    "classification": "PROVEN",
+    "exit_status": 0,
+    "runtime_seconds": 5.467,
+    "rtl_source_hash": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "harness_hash": "f1aea08af142c5ea2b33e2a65efa5f35bb1261bad04eab83757511c29228e801",
+    "reference_hash": "dd88316a55a6446d47ef31e96dabfa1a55f4c5fabc5e5251afb5157db02f005c",
+    "raw_log": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/w32_AND/run.log",
+    "witness": null
+  },
+  {
+    "property_id": "A-OR",
+    "design": "alu_parametric",
+    "width": 32,
+    "opcode": 5,
+    "classification": "PROVEN",
+    "exit_status": 0,
+    "runtime_seconds": 5.051,
+    "rtl_source_hash": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "harness_hash": "f1aea08af142c5ea2b33e2a65efa5f35bb1261bad04eab83757511c29228e801",
+    "reference_hash": "dd88316a55a6446d47ef31e96dabfa1a55f4c5fabc5e5251afb5157db02f005c",
+    "raw_log": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/w32_OR/run.log",
+    "witness": null
+  },
+  {
+    "property_id": "A-XOR",
+    "design": "alu_parametric",
+    "width": 32,
+    "opcode": 6,
+    "classification": "PROVEN",
+    "exit_status": 0,
+    "runtime_seconds": 3.929,
+    "rtl_source_hash": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "harness_hash": "f1aea08af142c5ea2b33e2a65efa5f35bb1261bad04eab83757511c29228e801",
+    "reference_hash": "dd88316a55a6446d47ef31e96dabfa1a55f4c5fabc5e5251afb5157db02f005c",
+    "raw_log": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/w32_XOR/run.log",
+    "witness": null
+  },
+  {
+    "property_id": "A-SHL",
+    "design": "alu_parametric",
+    "width": 32,
+    "opcode": 7,
+    "classification": "PROVEN",
+    "exit_status": 0,
+    "runtime_seconds": 13.967,
+    "rtl_source_hash": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "harness_hash": "f1aea08af142c5ea2b33e2a65efa5f35bb1261bad04eab83757511c29228e801",
+    "reference_hash": "dd88316a55a6446d47ef31e96dabfa1a55f4c5fabc5e5251afb5157db02f005c",
+    "raw_log": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/w32_SHL/run.log",
+    "witness": null
+  },
+  {
+    "width": 8,
+    "opcode": "MUL",
+    "classification": "TIMEOUT",
+    "exit_status": 124,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w8_MUL/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 8,
+    "opcode": "DIV0",
+    "classification": "REACHABLE_COUNTEREXAMPLE",
+    "exit_status": 2,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w8_DIV0/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 8,
+    "opcode": "AND",
+    "classification": "BOUNDED_PASS",
+    "exit_status": 0,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w8_AND/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 8,
+    "opcode": "OR",
+    "classification": "BOUNDED_PASS",
+    "exit_status": 0,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w8_OR/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 8,
+    "opcode": "XOR",
+    "classification": "BOUNDED_PASS",
+    "exit_status": 0,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w8_XOR/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 8,
+    "opcode": "SHL",
+    "classification": "BOUNDED_PASS",
+    "exit_status": 0,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w8_SHL/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 16,
+    "opcode": "MUL",
+    "classification": "TIMEOUT",
+    "exit_status": 124,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w16_MUL/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 16,
+    "opcode": "DIV0",
+    "classification": "REACHABLE_COUNTEREXAMPLE",
+    "exit_status": 2,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w16_DIV0/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 16,
+    "opcode": "AND",
+    "classification": "BOUNDED_PASS",
+    "exit_status": 0,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w16_AND/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 16,
+    "opcode": "OR",
+    "classification": "BOUNDED_PASS",
+    "exit_status": 0,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w16_OR/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 16,
+    "opcode": "XOR",
+    "classification": "BOUNDED_PASS",
+    "exit_status": 0,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w16_XOR/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 16,
+    "opcode": "SHL",
+    "classification": "BOUNDED_PASS",
+    "exit_status": 0,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w16_SHL/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 32,
+    "opcode": "MUL",
+    "classification": "TIMEOUT",
+    "exit_status": 124,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w32_MUL/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 32,
+    "opcode": "DIV0",
+    "classification": "REACHABLE_COUNTEREXAMPLE",
+    "exit_status": 2,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w32_DIV0/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 32,
+    "opcode": "AND",
+    "classification": "BOUNDED_PASS",
+    "exit_status": 0,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w32_AND/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 32,
+    "opcode": "OR",
+    "classification": "BOUNDED_PASS",
+    "exit_status": 0,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w32_OR/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 32,
+    "opcode": "XOR",
+    "classification": "BOUNDED_PASS",
+    "exit_status": 0,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w32_XOR/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 32,
+    "opcode": "SHL",
+    "classification": "BOUNDED_PASS",
+    "exit_status": 0,
+    "raw": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4b2/sequential_fixed/w32_SHL/run.log",
+    "proof_scope": "sequential BMC depth6"
+  },
+  {
+    "width": 8,
+    "opcode": "DIV0",
+    "classification": "BOUNDED_PASS",
+    "proof_scope": "sequential divide-zero BMC depth6"
+  },
+  {
+    "width": 16,
+    "opcode": "DIV0",
+    "classification": "BOUNDED_PASS",
+    "proof_scope": "sequential divide-zero BMC depth6"
+  },
+  {
+    "width": 32,
+    "opcode": "DIV0",
+    "classification": "BOUNDED_PASS",
+    "proof_scope": "sequential divide-zero BMC depth6"
+  }
+]
