@@ -1,0 +1,13 @@
+[options]
+mode bmc
+depth 2
+[engines]
+smtbmc z3
+[script]
+read_verilog -formal -sv mul_transition.sv
+read_verilog -formal -sv execution_unit_observed.sv
+chparam -set WIDTH 16 mul_transition
+prep -top mul_transition
+[files]
+formal/execution_unit/4b5b/harnesses/mul_transition.sv
+formal/execution_unit/observed/execution_unit_observed.sv

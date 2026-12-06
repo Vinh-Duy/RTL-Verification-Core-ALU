@@ -1,0 +1,13 @@
+[options]
+mode cover
+depth 3
+[engines]
+smtbmc z3
+[script]
+read_verilog -formal -sv mul_transition_local.sv
+read_verilog -formal -sv execution_unit_observed.sv
+chparam -set WIDTH 32 mul_transition_local
+prep -top mul_transition_local
+[files]
+formal/execution_unit/4b5b/harnesses/mul_transition_local.sv
+formal/execution_unit/observed/execution_unit_observed.sv

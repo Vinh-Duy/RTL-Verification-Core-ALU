@@ -1,0 +1,37 @@
+SBY 22:00:56 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] Removing directory '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1'.
+SBY 22:00:56 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] Copy '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/4b5b/harnesses/mul_transition_local.sv' to '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1/src/mul_transition_local.sv'.
+SBY 22:00:56 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] Copy '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/observed/execution_unit_observed.sv' to '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1/src/execution_unit_observed.sv'.
+SBY 22:00:56 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: smtbmc z3
+SBY 22:00:56 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] base: starting process "cd formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 22:01:05 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] base: finished (returncode=0)
+SBY 22:01:05 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] prep: starting process "cd formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1/model; yosys -ql design_prep.log design_prep.ys"
+SBY 22:01:13 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] prep: finished (returncode=0)
+SBY 22:01:13 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] smt2: starting process "cd formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 22:01:26 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] smt2: finished (returncode=0)
+SBY 22:01:26 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: starting process "cd formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1; yosys-smtbmc -s z3 --presat -c --noprogress -t 3  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: ##   0:00:00  Solver: z3
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: ##   0:00:00  Reached cover statement in step 1 at mul_transition_local: mul_transition_local.sv:54.9-54.69 (_witness_.check_mul_transition_local_sv_54_cover_88)
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: ##   0:00:00  Reached cover statement in step 2 at mul_transition_local: mul_transition_local.sv:48.13-48.51 (_witness_.check_mul_transition_local_sv_48_cover_82)
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: ##   0:00:00  Status: passed
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: finished (returncode=0)
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] engine_0: Status returned by engine: pass
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:31 (31)
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:15 (15)
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] summary: engine_0 (smtbmc z3) returned pass
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] summary: cover trace: formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1/engine_0/trace0.vcd
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] summary:   reached cover statement mul_transition_local._witness_.check_mul_transition_local_sv_54_cover_88 at mul_transition_local.sv:54.9-54.69 step 1
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] summary: cover trace: formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1/engine_0/trace1.vcd
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] summary:   reached cover statement mul_transition_local._witness_.check_mul_transition_local_sv_48_cover_82 at mul_transition_local.sv:48.13-48.51 step 2
+SBY 22:01:27 [formal/execution_unit/4b5b/configs/mul_local_w8_cover_r1] DONE (PASS, rc=0)

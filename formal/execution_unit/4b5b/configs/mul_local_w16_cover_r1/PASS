@@ -1,0 +1,9 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:31 (31)
+Elapsed process time [H:MM:SS (secs)]: 0:00:16 (16)
+engine_0 (smtbmc z3) returned pass
+cover trace: engine_0/trace0.vcd
+cover trace: engine_0/trace0.yw
+  reached cover statement mul_transition_local._witness_.check_mul_transition_local_sv_54_cover_88 at mul_transition_local.sv:54.9-54.69 step 1
+cover trace: engine_0/trace1.vcd
+cover trace: engine_0/trace1.yw
+  reached cover statement mul_transition_local._witness_.check_mul_transition_local_sv_48_cover_82 at mul_transition_local.sv:48.13-48.51 step 2

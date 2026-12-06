@@ -1,0 +1,26 @@
+SBY 21:45:35 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] Removing directory '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/4b5b/configs/mul_local_w16_r1'.
+SBY 21:45:35 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] Copy '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/4b5b/harnesses/mul_transition_local.sv' to '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/4b5b/configs/mul_local_w16_r1/src/mul_transition_local.sv'.
+SBY 21:45:35 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] Copy '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/observed/execution_unit_observed.sv' to '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/4b5b/configs/mul_local_w16_r1/src/execution_unit_observed.sv'.
+SBY 21:45:35 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] engine_0: smtbmc z3
+SBY 21:45:35 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] base: starting process "cd formal/execution_unit/4b5b/configs/mul_local_w16_r1/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 21:45:49 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] base: finished (returncode=0)
+SBY 21:45:49 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] prep: starting process "cd formal/execution_unit/4b5b/configs/mul_local_w16_r1/model; yosys -ql design_prep.log design_prep.ys"
+SBY 21:46:05 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] prep: finished (returncode=0)
+SBY 21:46:05 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] smt2: starting process "cd formal/execution_unit/4b5b/configs/mul_local_w16_r1/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 21:46:19 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] smt2: finished (returncode=0)
+SBY 21:46:19 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] engine_0.basecase: starting process "cd formal/execution_unit/4b5b/configs/mul_local_w16_r1; yosys-smtbmc -s z3 --presat --noprogress -t 2  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 21:46:19 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] engine_0.induction: starting process "cd formal/execution_unit/4b5b/configs/mul_local_w16_r1; yosys-smtbmc -s z3 --presat -i --noprogress -t 2  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 21:46:21 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY 21:46:21 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] engine_0.induction: ##   0:00:00  Solver: z3
+SBY 21:46:21 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 21:46:21 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY 21:46:21 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 21:46:21 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 21:46:21 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] engine_0.induction: ##   0:00:00  Trying induction in step 1..
+SBY 21:46:21 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 21:46:21 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 21:46:21 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] engine_0.induction: ##   0:00:00  Trying induction in step 0..
+SBY 21:46:21 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] engine_0.basecase: finished (returncode=0)
+SBY 21:46:21 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 21:47:21 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] engine_0.induction: ##   0:01:00  waiting for solver (1 minute)
+SBY 21:47:55 [formal/execution_unit/4b5b/configs/mul_local_w16_r1] engine_0.induction: terminating process

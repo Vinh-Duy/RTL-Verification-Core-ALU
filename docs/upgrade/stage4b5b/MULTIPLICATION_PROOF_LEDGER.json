@@ -1,0 +1,19 @@
+{
+  "production_source_sha256": "794d2b735a26b4048b9577313578f4824ea411c1bce6599ea1a262bc7ba241a0",
+  "mandatory_width_inventory": [8,16,32],
+  "properties": {
+    "8_actual_accepted_mul_response": {"bmc":"PASS depth12","kinduction":"PASS depth20","elaboration":{"req_a":8,"req_b":8,"resp_result":16}},
+    "16_actual_accepted_mul_response": {"bmc2":"PASS depth2","kinduction":"NOT_COMPLETED","elaboration":{"req_a":16,"req_b":16,"resp_result":32}},
+    "32_actual_accepted_mul_response": {"bmc2":"PASS depth2","kinduction":"NOT_COMPLETED","elaboration":{"req_a":32,"req_b":32,"resp_result":64}},
+    "standalone_multiplier_component": {"8":"PROVEN","16":"PROVEN","32":"PROVEN","source":"historical Stage 4B.2 Yosys-SAT miter evidence"},
+    "upper_truncation_mutant":{"8":"COUNTEREXAMPLE step3","16":"COUNTEREXAMPLE step3","32":"COUNTEREXAMPLE step3"}
+  },
+  "mutation_hashes": {
+    "mutant_observed": "dd3cb6367aa537950f5895a44df8f41daaa29c29d2532849eb864f736b0a63c6"
+  },
+  "witness_replay": {
+    "8":"production 15984, mutant 112",
+    "16":"formal witness operands 0xc540 x 0x437d, independent expected 0x34001040",
+    "32":"formal witness operands 0x71db682c x 0x01200005, independent full product 0x8016d76ac908dc"
+  }
+}

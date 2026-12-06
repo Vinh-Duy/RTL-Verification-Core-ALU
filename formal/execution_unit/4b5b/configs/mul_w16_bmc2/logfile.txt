@@ -1,0 +1,24 @@
+SBY 21:20:35 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] Removing directory '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/4b5b/configs/mul_w16_bmc2'.
+SBY 21:20:35 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] Copy '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/4b5b/harnesses/mul_transition.sv' to '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/4b5b/configs/mul_w16_bmc2/src/mul_transition.sv'.
+SBY 21:20:35 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] Copy '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/observed/execution_unit_observed.sv' to '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/4b5b/configs/mul_w16_bmc2/src/execution_unit_observed.sv'.
+SBY 21:20:35 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] engine_0: smtbmc z3
+SBY 21:20:35 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] base: starting process "cd formal/execution_unit/4b5b/configs/mul_w16_bmc2/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 21:20:42 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] base: finished (returncode=0)
+SBY 21:20:42 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] prep: starting process "cd formal/execution_unit/4b5b/configs/mul_w16_bmc2/model; yosys -ql design_prep.log design_prep.ys"
+SBY 21:20:48 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] prep: finished (returncode=0)
+SBY 21:20:48 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] smt2: starting process "cd formal/execution_unit/4b5b/configs/mul_w16_bmc2/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 21:20:54 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] smt2: finished (returncode=0)
+SBY 21:20:54 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] engine_0: starting process "cd formal/execution_unit/4b5b/configs/mul_w16_bmc2; yosys-smtbmc -s z3 --presat --noprogress -t 2  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 21:20:54 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] engine_0: ##   0:00:00  Solver: z3
+SBY 21:20:54 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 21:20:54 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 21:20:54 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 21:20:54 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 21:20:54 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] engine_0: ##   0:00:00  Status: passed
+SBY 21:20:55 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] engine_0: finished (returncode=0)
+SBY 21:20:55 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] engine_0: Status returned by engine: pass
+SBY 21:20:55 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:19 (19)
+SBY 21:20:55 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:13 (13)
+SBY 21:20:55 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] summary: engine_0 (smtbmc z3) returned pass
+SBY 21:20:55 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] summary: engine_0 did not produce any traces
+SBY 21:20:55 [formal/execution_unit/4b5b/configs/mul_w16_bmc2] DONE (PASS, rc=0)

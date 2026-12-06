@@ -1,0 +1,13 @@
+[options]
+mode cover
+depth 12
+[engines]
+smtbmc z3
+[script]
+read_verilog -formal -sv mul_cover.sv
+read_verilog -formal -sv execution_unit_observed.sv
+chparam -set WIDTH 16 mul_cover
+prep -top mul_cover
+[files]
+formal/execution_unit/4b5b/harnesses/mul_cover.sv
+formal/execution_unit/observed/execution_unit_observed.sv

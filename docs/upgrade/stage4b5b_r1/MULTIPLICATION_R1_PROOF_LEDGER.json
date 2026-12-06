@@ -1,0 +1,164 @@
+{
+  "stage": "4B.5B-R1",
+  "verdict": "PASS — PRODUCTION MULTIPLICATION OPERATION-LEVEL CORRECTNESS ESTABLISHED.",
+  "production_rtl_modified": false,
+  "dut": {
+    "production_file": "rtl/execution_unit.sv",
+    "formal_observed_mirror": "formal/execution_unit/observed/execution_unit_observed.sv",
+    "mirror_delta": "Only debug output ports and continuous debug assignments; functional logic is unchanged.",
+    "mul_assignment": "3'd2: resp_result <= req_a * req_b;",
+    "sha256": {
+      "production_rtl": "794d2b735a26b4048b9577313578f4824ea411c1bce6599ea1a262bc7ba241a0",
+      "observed_mirror": "9d7094fddb4f88c7bfb86a9f7d73f15a9d6d336f76f88ea6309525853da6caf9"
+    }
+  },
+  "prior_depth2_discrepancy": {
+    "widths": [16, 32],
+    "historic_configs": [
+      "formal/execution_unit/4b5b/configs/mul_w16_bmc2.sby",
+      "formal/execution_unit/4b5b/configs/mul_w32_bmc2.sby"
+    ],
+    "checked_steps": [0, 1],
+    "acceptance_step": 2,
+    "associated_response_assertion_step": 3,
+    "meaningful_for_mul_correctness": false,
+    "disposition": "Historic PASS retained but explicitly withdrawn as multiplication-correctness evidence."
+  },
+  "universal_local_transition": {
+    "method": "Yosys-generated production-observed RTL transition relation, SBY mode bmc, Z3",
+    "configuration_pattern": "formal/execution_unit/4b5b/configs/mul_local_w{8,16,32}_bmc_r1.sby",
+    "harness": "formal/execution_unit/4b5b/harnesses/mul_transition_local.sv",
+    "depth": 3,
+    "initial_dut_state": "Unconstrained",
+    "assumptions": [
+      "rst_n is high throughout the checked uninterrupted transition.",
+      "req_opcode is MUL (3'd2)."
+    ],
+    "not_assumed": [
+      "Request acceptance",
+      "req_valid",
+      "Operand values or ranges",
+      "Reset-only DUT state",
+      "Global transaction conservation"
+    ],
+    "asserted_postconditions": [
+      "After accepted MUL, next state is RESPONSE.",
+      "resp_valid is available.",
+      "Response opcode is MUL.",
+      "Response payload equals the full unsigned 2*WIDTH-bit product of accepted operands.",
+      "A stalled response remains valid and its payload remains unchanged."
+    ],
+    "accepted_request_cover": "Reached independently; acceptance guard is satisfiable."
+  },
+  "widths": [
+    {
+      "width": 8,
+      "model_operator": {
+        "a_width": 8,
+        "b_width": 8,
+        "y_width": 16,
+        "a_signed": false,
+        "b_signed": false
+      },
+      "local_bmc": "PASS",
+      "local_cover": "PASS; accepted request step 1, associated response step 2",
+      "reset_bmc": {
+        "config": "formal/execution_unit/4b5b/configs/mul_w8_bmc_r1.sby",
+        "depth": 4,
+        "production": "PASS",
+        "truncation_mutant": "FAIL at product assertion, step 3"
+      },
+      "reset_cover": "PASS; all five goals reached (acceptance/max operands step 2; response/high-half/stall step 3)",
+      "witness_replay": "PASS; 0x44 * 0xcc = 0x3630"
+    },
+    {
+      "width": 16,
+      "model_operator": {
+        "a_width": 16,
+        "b_width": 16,
+        "y_width": 32,
+        "a_signed": false,
+        "b_signed": false
+      },
+      "local_bmc": "PASS",
+      "local_cover": "PASS; accepted request step 1, associated response step 2",
+      "reset_bmc": {
+        "config": "formal/execution_unit/4b5b/configs/mul_w16_bmc_r1.sby",
+        "depth": 4,
+        "production": "PASS",
+        "truncation_mutant": "FAIL at product assertion, step 3"
+      },
+      "reset_cover": "PASS; all five goals reached (acceptance/max operands step 2; response/high-half/stall step 3)",
+      "witness_replay": "PASS; 0xc540 * 0x437d = 0x34001040"
+    },
+    {
+      "width": 32,
+      "model_operator": {
+        "a_width": 32,
+        "b_width": 32,
+        "y_width": 64,
+        "a_signed": false,
+        "b_signed": false
+      },
+      "local_bmc": "PASS",
+      "local_cover": "PASS; accepted request step 1, associated response step 2",
+      "reset_bmc": {
+        "config": "formal/execution_unit/4b5b/configs/mul_w32_bmc_r1.sby",
+        "depth": 4,
+        "production": "PASS",
+        "truncation_mutant": "FAIL at product assertion, step 3"
+      },
+      "reset_cover": "PASS; all five goals reached (acceptance/max operands step 2; response/high-half/stall step 3)",
+      "witness_replay": "PASS; 0x71db682c * 0x01200005 = 0x008016d76ac908dc"
+    }
+  ],
+  "additional_semantic_mutants": [
+    {
+      "mutation": "Wrong multiplication operand selection",
+      "width": 16,
+      "result": "FAIL at product assertion, step 2"
+    },
+    {
+      "mutation": "Wrong operation selection",
+      "width": 16,
+      "result": "FAIL at product assertion, step 2"
+    },
+    {
+      "mutation": "Incorrect response-valid forwarding",
+      "width": 16,
+      "result": "FAIL at response availability/stability assertion"
+    }
+  ],
+  "mutation_fingerprints_and_locations": [
+    {
+      "mutation": "Upper product truncation",
+      "file": "formal/execution_unit/4b5b/mutants/execution_unit_mul_upper_trunc_mutant.sv",
+      "line": 109,
+      "change": "3'd2: resp_result <= {{(WIDTH){1'b0}}, req_a * req_b};",
+      "sha256": "dd3cb6367aa537950f5895a44df8f41daaa29c29d2532849eb864f736b0a63c6"
+    },
+    {
+      "mutation": "Wrong multiplication operand",
+      "file": "formal/execution_unit/4b5b/mutants/execution_unit_mul_wrong_operand_mutant.sv",
+      "line": 109,
+      "change": "3'd2: resp_result <= req_a * req_a;",
+      "sha256": "a90f8a2275b537256b4583590aee34c1f4a58955bf33ca77e408ef7e5bcfce32"
+    },
+    {
+      "mutation": "Wrong operation selection",
+      "file": "formal/execution_unit/4b5b/mutants/execution_unit_mul_wrong_opcode_mutant.sv",
+      "line": 106,
+      "change": "case (req_opcode ^ 3'd1)",
+      "sha256": "f9869edacc948d0745cc17845a9d75f439ea1d0ace5b1c57540ca24389452951"
+    },
+    {
+      "mutation": "Incorrect response-valid forwarding",
+      "file": "formal/execution_unit/4b5b/mutants/execution_unit_mul_bad_resp_valid_mutant.sv",
+      "line": 48,
+      "change": "resp_valid = (rst_n && (state == IDLE));",
+      "sha256": "a83516458efb495f5f63899c31e3f44265683d05b2072eac9b352cb8e64dc5d5"
+    }
+  ],
+  "unbounded_transaction_sequence_proof": false,
+  "residual_obligations_file": "docs/upgrade/stage4b5b_r1/MULTIPLICATION_R1_RESIDUAL_OBLIGATIONS.md"
+}

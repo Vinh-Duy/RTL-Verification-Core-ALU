@@ -1,0 +1,14 @@
+[options]
+mode bmc
+depth 3
+[engines]
+smtbmc z3
+[script]
+read_verilog -formal -sv mul_transition_local.sv
+read_verilog -formal -sv execution_unit_mul_wrong_opcode_mutant.sv
+chparam -set WIDTH 16 mul_transition_local
+chparam -set WIDTH 16 execution_unit
+prep -top mul_transition_local
+[files]
+formal/execution_unit/4b5b/harnesses/mul_transition_local.sv
+formal/execution_unit/4b5b/mutants/execution_unit_mul_wrong_opcode_mutant.sv

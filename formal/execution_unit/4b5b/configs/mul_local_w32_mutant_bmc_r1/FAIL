@@ -1,0 +1,6 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:32 (32)
+Elapsed process time [H:MM:SS (secs)]: 0:00:15 (15)
+engine_0 (smtbmc z3) returned FAIL
+counterexample trace: engine_0/trace.vcd
+counterexample trace: engine_0/trace.yw
+  failed assertion mul_transition_local._witness_.check_mul_transition_local_sv_46_assert_77 at mul_transition_local.sv:46.13-46.53 step 2

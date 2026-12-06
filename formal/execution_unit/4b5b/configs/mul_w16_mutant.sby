@@ -1,0 +1,14 @@
+[options]
+mode bmc
+depth 20
+[engines]
+smtbmc z3
+[script]
+read_verilog -formal -sv mul_transition.sv
+read_verilog -formal -sv execution_unit_mul_upper_trunc_mutant.sv
+chparam -set WIDTH 16 mul_transition
+chparam -set WIDTH 16 execution_unit
+prep -top mul_transition
+[files]
+formal/execution_unit/4b5b/harnesses/mul_transition.sv
+formal/execution_unit/4b5b/mutants/execution_unit_mul_upper_trunc_mutant.sv

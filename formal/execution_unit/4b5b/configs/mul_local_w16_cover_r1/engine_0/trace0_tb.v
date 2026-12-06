@@ -1,0 +1,81 @@
+`ifndef VERILATOR
+module testbench;
+  reg [4095:0] vcdfile;
+  reg clock;
+`else
+module testbench(input clock, output reg genclock);
+  initial genclock = 1;
+`endif
+  reg genclock = 1;
+  reg [31:0] cycle = 0;
+  reg [15:0] PI_req_b;
+  wire [0:0] PI_clk = clock;
+  reg [2:0] PI_req_opcode;
+  reg [15:0] PI_req_a;
+  reg [0:0] PI_rst_n;
+  reg [0:0] PI_req_valid;
+  reg [0:0] PI_resp_ready;
+  mul_transition_local UUT (
+    .req_b(PI_req_b),
+    .clk(PI_clk),
+    .req_opcode(PI_req_opcode),
+    .req_a(PI_req_a),
+    .rst_n(PI_rst_n),
+    .req_valid(PI_req_valid),
+    .resp_ready(PI_resp_ready)
+  );
+`ifndef VERILATOR
+  initial begin
+    if ($value$plusargs("vcd=%s", vcdfile)) begin
+      $dumpfile(vcdfile);
+      $dumpvars(0, testbench);
+    end
+    #5 clock = 0;
+    while (genclock) begin
+      #5 clock = 0;
+      #5 clock = 1;
+    end
+  end
+`endif
+  initial begin
+`ifndef VERILATOR
+    #1;
+`endif
+    // UUT.$auto$async2sync.\cc:107:execute$418  = 1'b0;
+    // UUT.$auto$async2sync.\cc:107:execute$436  = 1'b0;
+    // UUT.$auto$async2sync.\cc:116:execute$422  = 1'b1;
+    // UUT.$auto$async2sync.\cc:116:execute$440  = 1'b1;
+    UUT.accepted_q = 1'b0;
+    UUT.dut._witness_.anyinit_procdff_329 = 32'b00000000001000000000000000000010;
+    UUT.dut._witness_.anyinit_procdff_334 = 2'b00;
+    UUT.dut._witness_.anyinit_procdff_339 = 16'b0000010000000000;
+    UUT.dut._witness_.anyinit_procdff_344 = 16'b0111101110000000;
+    UUT.dut._witness_.anyinit_procdff_349 = 3'b001;
+    UUT.dut._witness_.anyinit_procdff_354 = 17'b01000000000000000;
+    UUT.dut._witness_.anyinit_procdff_359 = 16'b0000000000100000;
+    UUT.dut._witness_.anyinit_procdff_364 = 16'b0000000000000010;
+    UUT.dut._witness_.anyinit_procdff_369 = 6'b001111;
+
+    // state 0
+    PI_req_b = 16'b1100111110001111;
+    PI_req_opcode = 3'b010;
+    PI_req_a = 16'b1000100001111001;
+    PI_rst_n = 1'b1;
+    PI_req_valid = 1'b1;
+    PI_resp_ready = 1'b0;
+  end
+  always @(posedge clock) begin
+    // state 1
+    if (cycle == 0) begin
+      PI_req_b <= 16'b0000000000000000;
+      PI_req_opcode <= 3'b010;
+      PI_req_a <= 16'b0000000000000000;
+      PI_rst_n <= 1'b1;
+      PI_req_valid <= 1'b0;
+      PI_resp_ready <= 1'b0;
+    end
+
+    genclock <= cycle < 1;
+    cycle <= cycle + 1;
+  end
+endmodule

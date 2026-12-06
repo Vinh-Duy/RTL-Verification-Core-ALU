@@ -1,0 +1,12 @@
+[options]
+mode bmc
+depth 12
+[engines]
+smtbmc z3
+[script]
+read_verilog -formal -sv mul_transition_w8.sv
+read_verilog -formal -sv execution_unit_mul_upper_trunc_mutant.sv
+prep -top mul_transition_w8
+[files]
+formal/execution_unit/4b5b/harnesses/mul_transition_w8.sv
+formal/execution_unit/4b5b/mutants/execution_unit_mul_upper_trunc_mutant.sv
