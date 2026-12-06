@@ -1,0 +1,72 @@
+SBY 13:34:50 [formal/execution_unit/r3/configs/divider_transition_w32_prove] Removing directory '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r3/configs/divider_transition_w32_prove'.
+SBY 13:34:50 [formal/execution_unit/r3/configs/divider_transition_w32_prove] Copy '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r3/harnesses/divider_transition.sv' to '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r3/configs/divider_transition_w32_prove/src/divider_transition.sv'.
+SBY 13:34:50 [formal/execution_unit/r3/configs/divider_transition_w32_prove] Copy '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/observed/execution_unit_observed.sv' to '/Users/vinhduy/Desktop/Verification_Adder/formal/execution_unit/r3/configs/divider_transition_w32_prove/src/execution_unit_observed.sv'.
+SBY 13:34:50 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0: smtbmc z3
+SBY 13:34:50 [formal/execution_unit/r3/configs/divider_transition_w32_prove] base: starting process "cd formal/execution_unit/r3/configs/divider_transition_w32_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:34:56 [formal/execution_unit/r3/configs/divider_transition_w32_prove] base: finished (returncode=0)
+SBY 13:34:56 [formal/execution_unit/r3/configs/divider_transition_w32_prove] prep: starting process "cd formal/execution_unit/r3/configs/divider_transition_w32_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:35:05 [formal/execution_unit/r3/configs/divider_transition_w32_prove] prep: finished (returncode=0)
+SBY 13:35:05 [formal/execution_unit/r3/configs/divider_transition_w32_prove] smt2: starting process "cd formal/execution_unit/r3/configs/divider_transition_w32_prove/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] smt2: finished (returncode=0)
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: starting process "cd formal/execution_unit/r3/configs/divider_transition_w32_prove; yosys-smtbmc -s z3 --presat --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.induction: starting process "cd formal/execution_unit/r3/configs/divider_transition_w32_prove; yosys-smtbmc -s z3 --presat -i --noprogress -t 20  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.induction: ##   0:00:00  Solver: z3
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.induction: ##   0:00:00  Trying induction in step 20..
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.induction: ##   0:00:00  Trying induction in step 19..
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.induction: ##   0:00:00  Trying induction in step 18..
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 13:35:11 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 13:35:12 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 13:35:12 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 13:35:12 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.induction: ##   0:00:00  Trying induction in step 17..
+SBY 13:35:12 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 13:35:12 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 13:35:13 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.induction: ##   0:00:01  Temporal induction successful.
+SBY 13:35:13 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.induction: ##   0:00:01  Status: passed
+SBY 13:35:13 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.induction: finished (returncode=0)
+SBY 13:35:13 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.induction: Status returned by engine for induction: pass
+SBY 13:35:13 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:02  Checking assumptions in step 7..
+SBY 13:35:13 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:02  Checking assertions in step 7..
+SBY 13:35:14 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:03  Checking assumptions in step 8..
+SBY 13:35:14 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:03  Checking assertions in step 8..
+SBY 13:35:16 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:05  Checking assumptions in step 9..
+SBY 13:35:16 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:05  Checking assertions in step 9..
+SBY 13:35:18 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:07  Checking assumptions in step 10..
+SBY 13:35:18 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:07  Checking assertions in step 10..
+SBY 13:35:20 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:09  Checking assumptions in step 11..
+SBY 13:35:21 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:10  Checking assertions in step 11..
+SBY 13:35:24 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:12  Checking assumptions in step 12..
+SBY 13:35:24 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:13  Checking assertions in step 12..
+SBY 13:35:40 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:28  Checking assumptions in step 13..
+SBY 13:35:40 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:29  Checking assertions in step 13..
+SBY 13:35:43 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:31  Checking assumptions in step 14..
+SBY 13:35:43 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:32  Checking assertions in step 14..
+SBY 13:35:46 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:35  Checking assumptions in step 15..
+SBY 13:35:47 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:35  Checking assertions in step 15..
+SBY 13:35:49 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:38  Checking assumptions in step 16..
+SBY 13:35:50 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:38  Checking assertions in step 16..
+SBY 13:35:56 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:45  Checking assumptions in step 17..
+SBY 13:35:57 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:46  Checking assertions in step 17..
+SBY 13:36:02 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:51  Checking assumptions in step 18..
+SBY 13:36:03 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:51  Checking assertions in step 18..
+SBY 13:36:05 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:53  Checking assumptions in step 19..
+SBY 13:36:06 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:55  Checking assertions in step 19..
+SBY 13:36:09 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: ##   0:00:57  Status: passed
+SBY 13:36:09 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: finished (returncode=0)
+SBY 13:36:09 [formal/execution_unit/r3/configs/divider_transition_w32_prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 13:36:09 [formal/execution_unit/r3/configs/divider_transition_w32_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:01:18 (78)
+SBY 13:36:09 [formal/execution_unit/r3/configs/divider_transition_w32_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:52 (52)
+SBY 13:36:09 [formal/execution_unit/r3/configs/divider_transition_w32_prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY 13:36:09 [formal/execution_unit/r3/configs/divider_transition_w32_prove] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY 13:36:09 [formal/execution_unit/r3/configs/divider_transition_w32_prove] summary: engine_0 did not produce any traces
+SBY 13:36:09 [formal/execution_unit/r3/configs/divider_transition_w32_prove] summary: successful proof by k-induction.
+SBY 13:36:09 [formal/execution_unit/r3/configs/divider_transition_w32_prove] DONE (PASS, rc=0)

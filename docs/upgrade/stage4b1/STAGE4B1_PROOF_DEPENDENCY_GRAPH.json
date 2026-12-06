@@ -1,0 +1,50 @@
+{
+  "nodes": [
+    "E1_ENVIRONMENT",
+    "G1_GHOST_ELABORATION",
+    "P_PROTOCOL",
+    "R_RESET",
+    "T_TEMPORAL",
+    "C_COVERS",
+    "I_INDUCTION",
+    "A_ARITHMETIC_STAGE4B2",
+    "D_DIVIDER_STAGE4B2"
+  ],
+  "edges": [
+    {
+      "from": "E1_ENVIRONMENT",
+      "to": "G1_GHOST_ELABORATION",
+      "status": "DISCHARGED"
+    },
+    {
+      "from": "G1_GHOST_ELABORATION",
+      "to": "P_PROTOCOL",
+      "status": "PARTIAL"
+    },
+    {
+      "from": "G1_GHOST_ELABORATION",
+      "to": "R_RESET",
+      "status": "PARTIAL"
+    },
+    {
+      "from": "G1_GHOST_ELABORATION",
+      "to": "T_TEMPORAL",
+      "status": "PARTIAL"
+    },
+    {
+      "from": "P_PROTOCOL",
+      "to": "I_INDUCTION",
+      "status": "BLOCKED_STRENGTHENING_LEMMA"
+    },
+    {
+      "from": "P_PROTOCOL",
+      "to": "A_ARITHMETIC_STAGE4B2",
+      "status": "SEPARATE"
+    },
+    {
+      "from": "P_PROTOCOL",
+      "to": "D_DIVIDER_STAGE4B2",
+      "status": "SEPARATE"
+    }
+  ]
+}

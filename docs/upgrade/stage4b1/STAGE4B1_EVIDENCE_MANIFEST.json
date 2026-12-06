@@ -1,0 +1,13 @@
+{
+  "stage": "4B.1",
+  "rtl": {
+    "alu_parametric": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+    "execution_unit": "794d2b735a26b4048b9577313578f4824ea411c1bce6599ea1a262bc7ba241a0"
+  },
+  "harness": "5e8bd7c9e2ee5fbdf9be025c09fd1fce0c741e5181aed28c66527716f15b519b",
+  "historical_archive": {
+    "path": "/Users/vinhduy/.copilot/session-state/02a402e4-1b58-4b2b-ba2f-c844eea004dc/files/stage4a1/STAGE4A1_EVIDENCE_BUNDLE.zip",
+    "sha256": "67df2033cf6cc9a54ed4eebfb9150face244abb1006c0021831c8f810dfa4be2"
+  },
+  "stage4b1_archive_location": "/Users/vinhduy/Documents/RTL-Verification-Evidence/STAGE4B1_EVIDENCE_BUNDLE.zip"
+}

@@ -1,0 +1,12 @@
+[options]
+mode bmc
+depth 12
+[engines]
+smtbmc z3
+[script]
+read_verilog -formal -sv -DWIDTH=16 divider_transition.sv
+read_verilog -formal -sv -DWIDTH=16 execution_unit_observed.sv
+prep -top divider_transition
+[files]
+formal/execution_unit/r3/harnesses/divider_transition.sv
+formal/execution_unit/observed/execution_unit_observed.sv

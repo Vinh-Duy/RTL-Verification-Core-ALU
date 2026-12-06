@@ -1,0 +1,19 @@
+{
+  "mandatory_property_inventory": [
+    "QT-W8-QUPDATE"
+  ],
+  "properties": [
+    {
+      "property_id": "QT-W8-QUPDATE",
+      "required_width": 8,
+      "property": "Actual DIVIDE-state quotient_dbg next-cycle update",
+      "harness_hash_sha256": "fb61896a2ff9a47b324a944577771c25d05b48d920b8493c2120cd5aa01d3e3d",
+      "production_source_hash_sha256": "9d7094fddb4f88c7bfb86a9f7d73f15a9d6d336f76f88ea6309525853da6caf9",
+      "mutant_source_hash_sha256": "f61febabd60c2e3353129f2956e574eb8854fba76c6e8e7507808ac71735f5a7",
+      "production_bmc": {"config": "formal/execution_unit/r2/configs/quotient_transition_w8_bmc.sby", "mode": "bmc", "bound": 12, "status": "PASS", "log": "formal/execution_unit/r2/configs/quotient_transition_w8_bmc/logfile.txt", "witness": null},
+      "production_unbounded": {"config": "formal/execution_unit/r2/configs/quotient_transition_w8_prove.sby", "mode": "prove-k-induction", "depth": 20, "status": "PASS", "log": "formal/execution_unit/r2/configs/quotient_transition_w8_prove/logfile.txt", "witness": null},
+      "mutant_bmc": {"config": "formal/execution_unit/r2/configs/quotient_transition_w8_mutant_bmc.sby", "mode": "bmc", "bound": 12, "status": "COUNTEREXAMPLE", "log": "formal/execution_unit/r2/configs/quotient_transition_w8_mutant_bmc/logfile.txt", "witness_vcd": "formal/execution_unit/r2/configs/quotient_transition_w8_mutant_bmc/engine_0/trace.vcd", "witness_yw": "formal/execution_unit/r2/configs/quotient_transition_w8_mutant_bmc/engine_0/trace.yw", "witness_vlogtb": "formal/execution_unit/r2/configs/quotient_transition_w8_mutant_bmc/engine_0/trace_tb.v"},
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[options]
+mode prove
+depth 20
+[engines]
+smtbmc z3
+[script]
+read_verilog -formal -sv -DWIDTH=32 quotient_transition.sv
+read_verilog -formal -sv -DWIDTH=32 execution_unit_observed.sv
+prep -top quotient_transition
+[files]
+formal/execution_unit/r3/harnesses/quotient_transition.sv
+formal/execution_unit/observed/execution_unit_observed.sv

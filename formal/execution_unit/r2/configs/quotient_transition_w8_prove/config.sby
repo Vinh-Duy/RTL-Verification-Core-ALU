@@ -1,0 +1,12 @@
+[options]
+mode prove
+depth 20
+[engines]
+smtbmc z3
+[script]
+read_verilog -formal -sv quotient_transition_w8.sv
+read_verilog -formal -sv execution_unit_observed.sv
+prep -top quotient_transition_w8
+[files]
+formal/execution_unit/r2/harnesses/quotient_transition_w8.sv
+formal/execution_unit/observed/execution_unit_observed.sv

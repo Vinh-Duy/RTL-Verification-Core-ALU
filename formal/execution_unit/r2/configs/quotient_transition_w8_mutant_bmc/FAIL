@@ -1,0 +1,6 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:22 (22)
+Elapsed process time [H:MM:SS (secs)]: 0:00:13 (13)
+engine_0 (smtbmc z3) returned FAIL
+counterexample trace: engine_0/trace.vcd
+counterexample trace: engine_0/trace.yw
+  failed assertion quotient_transition_w8._witness_.check_quotient_transition_w8_sv_51_assert_36 at quotient_transition_w8.sv:51.21-51.62 step 4

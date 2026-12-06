@@ -1,0 +1,22 @@
+[
+  {
+    "id": "STAGE4B1-F001",
+    "severity": "HIGH",
+    "finding": "The old ghost harness blocked async2sync due a vector historical check; repaired synchronous harness elaborated."
+  },
+  {
+    "id": "STAGE4B1-F002",
+    "severity": "HIGH",
+    "finding": "No unbounded production protocol proof is claimed; WIDTH8 conservation induction failed."
+  },
+  {
+    "id": "STAGE4B1-F003",
+    "severity": "MEDIUM",
+    "finding": "Depth40 protocol/reset/temporal pilots and cover witnesses passed at all widths."
+  },
+  {
+    "id": "STAGE4B1-F004",
+    "severity": "MEDIUM",
+    "finding": "Arithmetic and divider proof remains deferred to Stage4B2."
+  }
+]

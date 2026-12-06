@@ -1,0 +1,82 @@
+[
+  {
+    "gate": "Production RTL preservation",
+    "status": "PASS",
+    "evidence": "RTL SHA-256 unchanged"
+  },
+  {
+    "gate": "Historical evidence integrity",
+    "status": "PASS",
+    "evidence": "Stage 4A.1 archive hash verified"
+  },
+  {
+    "gate": "Ghost elaboration all widths",
+    "status": "PASS",
+    "evidence": "BMC elaboration and execution passed 8/16/32"
+  },
+  {
+    "gate": "Ghost model correctness",
+    "status": "PARTIAL",
+    "evidence": "Ownership model valid; induction strengthening incomplete"
+  },
+  {
+    "gate": "Assumption validity",
+    "status": "PASS",
+    "evidence": "Audit documents legal unconstrained behavior"
+  },
+  {
+    "gate": "Assertion lowering",
+    "status": "PASS",
+    "evidence": "BMC and cover jobs elaborated and ran"
+  },
+  {
+    "gate": "Transaction protocol proof closure",
+    "status": "CONDITIONAL",
+    "evidence": "Depth40 passes; no unbounded proof"
+  },
+  {
+    "gate": "Reset proof closure",
+    "status": "CONDITIONAL",
+    "evidence": "Depth40 only"
+  },
+  {
+    "gate": "Temporal safety proof closure",
+    "status": "CONDITIONAL",
+    "evidence": "Depth40 only"
+  },
+  {
+    "gate": "Non-vacuity",
+    "status": "PASS",
+    "evidence": "8 cover scenarios per width"
+  },
+  {
+    "gate": "Inductive lemma validity",
+    "status": "FAIL",
+    "evidence": "Direct WIDTH8 induction failed"
+  },
+  {
+    "gate": "Proof dependency closure",
+    "status": "BLOCKED",
+    "evidence": "Strengthening lemmas unavailable"
+  },
+  {
+    "gate": "Negative controls",
+    "status": "PASS",
+    "evidence": "Representative mutants replayed"
+  },
+  {
+    "gate": "Counterexample validation",
+    "status": "PASS",
+    "evidence": "Induction-only trace not misclassified"
+  },
+  {
+    "gate": "Proof result integrity",
+    "status": "PASS",
+    "evidence": "Precise BOUNDED_PASS/UNKNOWN classification"
+  },
+  {
+    "gate": "Artifact governance",
+    "status": "PASS",
+    "evidence": "Raw evidence external; compact reports in source"
+  }
+]
