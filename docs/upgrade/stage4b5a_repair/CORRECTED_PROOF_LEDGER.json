@@ -1,0 +1,34 @@
+{
+  "stage": "4B.5A-R",
+  "historical_evidence_preserved": true,
+  "production_source_sha256": "794d2b735a26b4048b9577313578f4824ea411c1bce6599ea1a262bc7ba241a0",
+  "outer_historical_archive_sha256": "370b34c16a487a45df05e5b1f8b180e42049d4d87d03cd1dd079eae75050c355",
+  "classification_policy": "FAIL_CLOSED",
+  "historical_claims": [
+    {"claim":"eight tautological lemmas x three widths","original_status":"PROVEN","corrected_status":"WITHDRAWN","reason":"F001 self-comparison or trivial truth"},
+    {"claim":"initialization","original_status":"PROVEN","corrected_status":"WITHDRAWN","reason":"F002 no solver result"},
+    {"claim":"counter progression","original_status":"PROVEN","corrected_status":"WITHDRAWN","reason":"F003 supported-width membership was not proof"},
+    {"claim":"historical mutation reconciliation","original_status":"INVALIDATED_ALL","corrected_status":"PARTIAL","reason":"F004 separate setup-failure and observed-campaign directories"},
+    {"claim":"dut.state reachability cover","original_status":"BOUNDED_PASS","corrected_status":"WITHDRAWN","reason":"F005 implicitly undeclared and undriven hierarchical reference"}
+  ],
+  "corrected_results": {
+    "z3_production_width8": "PARTIAL_CONNECTED",
+    "z3_production_width16": "PARTIAL_CONNECTED",
+    "z3_production_width32": "PARTIAL_CONNECTED",
+    "race_free_icarus_width8": "PASS",
+    "race_free_icarus_width16": "PASS",
+    "race_free_icarus_width32": "PASS",
+    "sby_bmc_smoke": "PASS",
+    "sby_induction_pass": "PASS",
+    "sby_induction_fail_control": "EXPECTED_FAIL",
+    "z3_command_line": "PASS",
+    "yosys_elaboration_width8": "PASS"
+  },
+  "unresolved": [
+    "Initialization proof connected to production transition",
+    "Exact final-iteration output forwarding proof",
+    "Full protocol end-to-end proof closure",
+    "Independent replay of all fifteen observed mutants",
+    "SBY production-harness proof inventory"
+  ]
+}
