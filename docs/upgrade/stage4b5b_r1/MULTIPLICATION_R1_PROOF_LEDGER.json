@@ -109,7 +109,8 @@
         "truncation_mutant": "FAIL at product assertion, step 3"
       },
       "reset_cover": "PASS; all five goals reached (acceptance/max operands step 2; response/high-half/stall step 3)",
-      "witness_replay": "PASS; 0x71db682c * 0x01200005 = 0x008016d76ac908dc"
+      "witness_replay": "PASS CORRECTED; 0x71b681c2 * 0x01200005 = 0x007fed5432d088ca",
+      "historic_discrepancy": "The former replay used 0x71db682c and 0x008016d76ac908dc; that operand was not the WIDTH=32 formal witness."
     }
   ],
   "additional_semantic_mutants": [

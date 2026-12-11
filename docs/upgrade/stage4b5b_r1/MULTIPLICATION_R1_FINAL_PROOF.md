@@ -105,7 +105,7 @@ response backpressure checks:
   returned `0x0030`.
 - WIDTH=16: `0xc540 * 0x437d = 0x34001040`; production matched, truncation
   mutant returned `0x00001040`.
-- WIDTH=32: `0x71db682c * 0x01200005 = 0x008016d76ac908dc`; production
+- WIDTH=32 corrected witness replay: `0x71b681c2 * 0x01200005 = 0x007fed5432d088ca`; production passed. Historical text previously showed `0x71db682c`; it is superseded by the actual formal witness operand.
   matched, truncation mutant returned `0x000000006ac908dc`.
 
 The WIDTH=16/32 values are formal witness-derived inputs. The WIDTH=8 replay

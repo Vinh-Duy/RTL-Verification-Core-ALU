@@ -6,7 +6,7 @@ FORMAL_TIMEOUT ?= 60
 FORMAL_REPEAT ?= 1
 RUN = $(PYTHON) -m verification.run --seed $(SEED) --count $(COUNT) --timeout $(TIMEOUT)
 
-.PHONY: lint test test-random coverage regression mutation exhaustive waveform formal formal-mutation clean unit examples advanced sequential synthesis-core
+.PHONY: lint test test-random coverage regression mutation exhaustive waveform formal formal-mutation clean unit examples advanced sequential scoreboard synthesis-core synthesis-eval eval-iter-mul formal-iter-mul
 lint:
 	$(RUN) --mode lint --output results/lint-run
 unit:
@@ -36,11 +36,19 @@ sequential:
 	$(PYTHON) scripts/run_sequential.py --width 8 --count $(COUNT) --seed $(SEED)
 	$(PYTHON) scripts/run_sequential.py --width 16 --count $(COUNT) --seed $(SEED)
 	$(PYTHON) scripts/run_sequential.py --width 32 --count $(COUNT) --seed $(SEED)
+scoreboard:
+	$(PYTHON) scripts/run_scoreboard.py --seed $(SEED)
 synthesis-core:
 	@mkdir -p results/advanced
 	@for w in 8 16 32; do \
 		yosys -Q -T -p "read_verilog -sv rtl/alu_parametric.sv; chparam -set WIDTH $$$$w alu_parametric; hierarchy -top alu_parametric; proc; opt; stat" > results/advanced/synthesis_parametric_w$$w.log 2>&1 || exit $$?; \
 	done
+synthesis-eval:
+	$(PYTHON) scripts/run_synthesis_eval.py --widths 8,16,32
+eval-iter-mul:
+	$(PYTHON) scripts/eval_iter_mul.py --widths 8,16,32 --seed $(SEED)
+formal-iter-mul:
+	$(PYTHON) formal/prove_iter_mul.py --widths 8,16,32
 examples:
 	$(RUN) --mode examples --output results/examples
 clean:

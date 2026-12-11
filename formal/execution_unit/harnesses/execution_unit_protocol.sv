@@ -26,7 +26,6 @@ module execution_unit_protocol #(
     reg [WIDTH-1:0] ghost_a;
     reg [WIDTH-1:0] ghost_b;
     reg [2:0] ghost_opcode;
-    reg [6:0] exec_age;
 
     wire acceptance = rst_n && req_valid && req_ready;
     wire transfer = rst_n && resp_valid && resp_ready;
@@ -41,21 +40,15 @@ module execution_unit_protocol #(
             ghost_a <= '0;
             ghost_b <= '0;
             ghost_opcode <= '0;
-            exec_age <= '0;
         end else begin
             if (transfer) begin
                 assert(outstanding);
                 outstanding <= 1'b0;
-                exec_age <= '0;
             end else if (acceptance) begin
                 outstanding <= 1'b1;
                 ghost_a <= req_a;
                 ghost_b <= req_b;
                 ghost_opcode <= req_opcode;
-                exec_age <= '0;
-            end else if (outstanding) begin
-                if (exec_age < 127)
-                    exec_age <= exec_age + 1'b1;
             end
         end
 
@@ -63,6 +56,7 @@ module execution_unit_protocol #(
             assert(!resp_valid);
             assert(req_ready);
         end else begin
+            assert(!(acceptance && transfer));
             if (resp_valid)
                 assert(outstanding);
 
@@ -87,7 +81,11 @@ module execution_unit_protocol #(
         cover(acceptance && req_opcode == 3'd7);
         cover(resp_valid && resp_ready);
         cover(resp_valid && !resp_ready);
-        cover(dut.state == 2'd1);
+        cover(acceptance && req_opcode == 3'd1);
+        cover(acceptance && req_opcode == 3'd2);
+        cover(acceptance && req_opcode == 3'd4);
+        cover(acceptance && req_opcode == 3'd5);
+        cover(acceptance && req_opcode == 3'd6);
     end
 
     always @(*) begin

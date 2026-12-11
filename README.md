@@ -1,157 +1,218 @@
-# Parameterized RTL Execution Unit — Design and Formal Verification
+# Parameterized ALU & Verified Execution-Unit Architecture Study
 
-**RTL-Verification-Core-ALU** implements an unsigned combinational ALU and a separate clocked execution unit in SystemVerilog. Both support 8-, 16-, and 32-bit operands and return a result twice the operand width. The execution unit adds a single-outstanding ready/valid interface, a registered full-width multiplier result, and a restoring divider that computes one quotient bit per cycle. The original 8-bit ALU remains a separate, exhaustively tested baseline.
+**RTL-Verification-Core-ALU** is a SystemVerilog RTL design, formal verification, and microarchitectural trade-off study covering **8-, 16-, and 32-bit** unsigned arithmetic (`WIDTH = 8, 16, 32`) with full **`2*WIDTH`-bit** outputs across **eight operations** (`ADD`, `SUB`, `MUL`, `DIV`, `AND`, `OR`, `XOR`, `SHL`).
 
-The verification work connects arithmetic correctness to transaction behavior. Independent integer models check simulated results, production-connected formal models check arithmetic and state transitions, and injected RTL faults test whether the checkers detect incorrect behavior. Together, the accepted operation and protocol premises establish end-to-end correctness for arbitrary reset-initialized histories in the sampled model.
+The repository compares three parameterized architectures implementing identical external unsigned arithmetic semantics—plus a preserved, exhaustively simulated 8-bit legacy ALU baseline ([`rtl/alu_8bit.sv`](rtl/alu_8bit.sv)):
 
-## Key results
+1. **Combinational ALU** ([`rtl/alu_parametric.sv`](rtl/alu_parametric.sv)) — single-cycle combinational 8-operation datapath.
+2. **Verified Sequential Execution Unit** ([`rtl/execution_unit.sv`](rtl/execution_unit.sv)) — single-outstanding ready/valid FSM with a registered single-cycle multiplier and a `W`-cycle iterative restoring divider.
+3. **Iterative-Multiplier Execution Unit** ([`rtl/execution_unit_iter_mul.sv`](rtl/execution_unit_iter_mul.sv)) — port-compatible architecture replacing the combinational multiplier with a `W`-cycle unsigned shift-and-add multiplier to eliminate quadratic hardware growth.
 
-- **24 standalone arithmetic proofs** cover all eight opcodes at all three widths over the complete known-binary operand domain.
-- **24 sequential operation premises**, plus separate divide-by-zero checks at all three widths, connect accepted requests to the correct registered result and response availability.
-- **Transaction correctness is compositionally established** for mixed opcodes, including request identity, in-order transfer, stable backpressure, reset flush, and conservation.
-- **21 targeted execution-unit RTL mutants** produced formal payload mismatches. Icarus replay of every exact witness confirmed that the baseline matched the Python oracle and the mutant differed.
-- **524,288 legacy input combinations** passed exhaustive simulation. A separate exhaustive campaign reproduced and verified the repair of a shift-sizing defect in the parameterized ALU.
+## Key Quantitative Results
 
-## Architecture
+- **Widths & operations:** Full `2W`-bit unsigned semantics across `WIDTH = 8, 16, 32` for all 8 operations (`ADD`, `SUB`, `MUL`, `DIV`, `AND`, `OR`, `XOR`, `SHL`).
+- **Baseline formal arithmetic coverage:** **48/48** baseline arithmetic proof obligations established (24/24 standalone combinational ALU Yosys SAT proofs + 24/24 sequential operation premises, plus 3 separate divide-by-zero proofs and unbounded sampled-model protocol/ownership induction).
+- **Iterative architecture formal verification:** **54/54** universal local formal properties machine-proven directly on unmodified elaborated [`rtl/execution_unit_iter_mul.sv`](rtl/execution_unit_iter_mul.sv) (`18/width` in Yosys SMT2 + Z3), composed with constructive mathematical induction for full-width product correctness.
+- **Mutation qualification:** **27/27** standalone ALU miter sensitivity checks, **9/9** iterative-multiplier real RTL mutation checks, **21/21** baseline execution-unit arithmetic mutation witnesses (with witness-derived Icarus replays), **4/4** passive handshake-monitor negative controls, and **7/7** legacy 8-bit formal mutation detections.
+- **Functional simulation & coverage:** **142/142** custom functional coverage bins and **524,288/524,288** exhaustive 8-bit legacy vectors, **600/600** sequential regression vectors, **426/426** baseline and **396/396** iterative-multiplier transactions under passive pin-level handshake monitoring, and **54/54** Python unit tests.
+- **Generic synthesis trade-off at `WIDTH = 32` (`Yosys 0.71`, `synth -noabc`, `ltp -noff`):**
+  - `alu_parametric`: **15,727** generic cells, **569** generic logic levels.
+  - `execution_unit` (baseline): **8,668** generic cells (**-44.9%** vs. ALU), **200** flip-flops, **51** generic logic levels (**11.2×** shallower).
+  - `execution_unit_iter_mul`: **2,643** generic cells (**-69.5%** vs. baseline; **-83.2%** vs. ALU), **265** flip-flops, **25** generic logic levels (**-51.0%** vs. baseline; **22.8×** shallower than ALU), trading hardware efficiency for **33-cycle** multiplication availability latency (`34`-cycle minimum initiation interval, **0.0294 tx/cycle** peak `MUL` throughput, **-94.1%** vs. baseline).
 
-The [standalone ALU](rtl/alu_parametric.sv) computes all eight operations combinationally. The [execution unit](rtl/execution_unit.sv) implements its own registered response logic and iterative divider. The diagram follows the execution unit's active response datapaths. [Microarchitecture notes](docs/upgrade/MICROARCHITECTURE.md)
+> Generic cell counts and topological logic depths (`ltp -noff`) are technology-independent structural metrics, **not** physical silicon area, power, propagation delay, or maximum clock frequency ($F_{\max}$).
+
+## Hardware Architectures
+
+| Architecture | Source | Widths | Output | Multiplier | Divider | Verification Summary |
+| --- | --- | --- | --- | --- | --- | --- |
+| Combinational ALU | [`rtl/alu_parametric.sv`](rtl/alu_parametric.sv) | `8, 16, 32` | `2W` | Combinational | Combinational | 24/24 SAT equivalence + 27/27 miter mutation checks |
+| Sequential Execution Unit (baseline) | [`rtl/execution_unit.sv`](rtl/execution_unit.sv) | `8, 16, 32` | `2W` | Single-cycle combinational (registered) | Iterative restoring (`W` cycles) | 24/24 operation premises + sampled protocol induction + 21/21 arithmetic mutants + 426-tx scoreboard |
+| Iterative-Multiplier Execution Unit | [`rtl/execution_unit_iter_mul.sv`](rtl/execution_unit_iter_mul.sv) | `8, 16, 32` | `2W` | Iterative shift-and-add (`W` cycles) | Iterative restoring (`W` cycles) | 54/54 universal SMT2 local proofs + constructive induction + 9/9 RTL mutant kills + 396-tx scoreboard |
+| Legacy 8-bit Baseline ALU | [`rtl/alu_8bit.sv`](rtl/alu_8bit.sv) | `8` | `16` | Combinational | Combinational (quotient-only) | 524,288/524,288 exhaustive sim + 142/142 coverage + SAT proof + 7/7 formal mutants |
 
 ```mermaid
 flowchart LR
-    Req["Request inputs<br/>req_a, req_b, req_opcode, req_valid"]
-    ReqReady["req_ready output"]
-    Ctrl["Control FSM<br/>IDLE, DIVIDE, RESPONSE"]
-    Capture["Captured operands and opcode"]
-    Fast["Combinational ADD, SUB,<br/>AND, OR, XOR, SHL"]
-    Mul["Combinational unsigned multiplier"]
-    Div["Restoring divider<br/>dividend, remainder, quotient, iteration counter"]
-    Zero["Divide-by-zero result"]
-    Result["resp_result register"]
-    Resp["Response outputs<br/>resp_valid, resp_result"]
-    Ready["resp_ready input"]
+    Req["Request Inputs<br/>req_a, req_b, req_opcode, req_valid"]
+    ReqReady["req_ready"]
+    Ctrl["Control FSM<br/>IDLE, MULTIPLY*, DIVIDE, RESPONSE"]
+    OpReg["Captured Operand<br/>(divisor / multiplicand*)"]
+    Fast["Fast Combinational Ops<br/>ADD, SUB, AND, OR, XOR, SHL"]
+    Mul["Unsigned Multiplier (2W)<br/>(single-cycle or W-cycle shift-add*)"]
+    Div["Restoring Divider<br/>dividend, remainder, quotient, counter"]
+    Zero["Divide-by-Zero ('0)"]
+    Result["resp_result Register"]
+    Resp["Response Outputs<br/>resp_valid, resp_result"]
+    Ready["resp_ready"]
 
     Req --> Ctrl
     Ctrl -->|"High in IDLE"| ReqReady
-    Ctrl -->|"Accept request"| Capture
+    Ctrl -->|"Accept handshake"| OpReg
     Req --> Fast
     Req --> Mul
-    Req -->|"Initialize dividend on nonzero DIV"| Div
-    Capture -->|"Captured divisor"| Div
-    Ctrl -->|"Advance a DIVIDE iteration"| Div
-    Ctrl -->|"Accepted DIV with zero divisor"| Zero
-    Fast -->|"Register on acceptance"| Result
-    Mul -->|"Register on acceptance"| Result
+    Req -->|"Init dividend (nonzero DIV)"| Div
+    OpReg --> Mul
+    OpReg --> Div
+    Ctrl -->|"W iterations"| Mul
+    Ctrl -->|"W iterations"| Div
+    Ctrl -->|"DIV with req_b == 0"| Zero
+    Fast -->|"Register on accept"| Result
+    Mul -->|"Register on accept or final iter*"| Result
     Div -->|"Register on final iteration"| Result
     Zero --> Result
     Result --> Resp
-    Ctrl -->|"Valid in RESPONSE with reset released"| Resp
+    Ctrl -->|"Valid in RESPONSE & rst_n"| Resp
     Ready --> Ctrl
 ```
 
-## RTL contract
+*\*`MULTIPLY` state and `W`-cycle shift-and-add path apply to `execution_unit_iter_mul`; baseline `execution_unit` registers `req_a * req_b` in one cycle on acceptance.*
 
-For operand width `W`, the inputs are unsigned `W`-bit values `a` and `b` and a 3-bit opcode. The result is `2W` bits wide.
+Design specifications: [Microarchitecture](docs/upgrade/MICROARCHITECTURE.md) · [Execution-Unit Specification](docs/upgrade/EXECUTION_UNIT_SPEC.md) · [Legacy 8-bit Specification](docs/ALU_SPECIFICATION.md)
 
-| Opcode | Operation | Result in the parameterized ALU and execution unit |
-| --- | --- | --- |
-| `000` | ADD | Full unsigned sum, including carry out of bit `W-1` |
-| `001` | SUB | Unsigned difference modulo 2<sup>2W</sup>, preserving the full-width underflow pattern |
-| `010` | MUL | Full unsigned product |
-| `011` | DIV | For nonzero `b`, remainder in the upper `W` bits and floor quotient in the lower `W` bits. Zero across all result bits when `b = 0` |
-| `100` | AND | Bitwise AND, zero-extended |
-| `101` | OR | Bitwise OR, zero-extended |
-| `110` | XOR | Bitwise XOR, zero-extended |
-| `111` | SHL | Zero-extend `a` to the result width, then shift left by `b mod W` |
+### Supported Operations & Transaction Contract
 
-The [legacy 8-bit ALU](rtl/alu_8bit.sv) uses the same opcode map, returns a quotient-only DIV result, and takes the shift count from `b[2:0]`. [Legacy specification](docs/ALU_SPECIFICATION.md)
+For unsigned `W`-bit inputs `a` and `b` (`WIDTH = 8, 16, 32`):
 
-- **Acceptance and latency.** With reset released, a rising edge with `req_valid && req_ready` accepts a request. ADD, SUB, MUL, AND, OR, XOR, SHL, and zero-divisor DIV register the result at that edge and enter `RESPONSE`. MUL evaluates an unsigned product combinationally before registration. Nonzero DIV enters `DIVIDE` and exposes its result after exactly `W` subsequent iteration edges if uninterrupted by reset.
-- **Division.** The divider consumes the accepted dividend most-significant bit first. Each iteration shifts that bit into a `W+1`-bit trial remainder, compares the trial with the captured divisor, and conditionally subtracts it to generate the next quotient bit. The final iteration forwards both result fields.
-- **Transfer and backpressure.** A rising edge with `resp_valid && resp_ready` transfers the current result and returns the FSM to `IDLE`. While a valid response is stalled, the payload stays stable and `req_ready` stays low. Request acceptance and response transfer occur on separate edges.
-- **Reset.** Active-low asynchronous reset returns the FSM to `IDLE`, clears registered state, and flushes a running operation or pending response. Handshakes are qualified by reset release. [Execution-unit specification](docs/upgrade/EXECUTION_UNIT_SPEC.md)
+| Opcode | Operation | Full `2W`-bit Unsigned Result | Baseline Availability | Iterative-MUL Availability |
+| --- | --- | --- | --- | --- |
+| `3'd0` | `ADD` | `zero_extend(a) + zero_extend(b)` (preserves carry out of bit `W-1`) | 1 cycle | 1 cycle |
+| `3'd1` | `SUB` | `(zero_extend(a) - zero_extend(b)) mod 2^(2W)` (preserves full underflow) | 1 cycle | 1 cycle |
+| `3'd2` | `MUL` | Full `2W`-bit unsigned product `a * b` | **1 cycle** | **`W + 1` cycles** (`9 / 17 / 33`) |
+| `3'd3` | `DIV` | Nonzero `b`: `{a % b, a / b}` (`rem` in `[2W-1:W]`, `quot` in `[W-1:0]`); zero `b`: `'0` | `W + 1` cycles (1c if `b = 0`) | `W + 1` cycles (1c if `b = 0`) |
+| `3'd4` | `AND` | Bitwise `a & b`, zero-extended to `2W` bits | 1 cycle | 1 cycle |
+| `3'd5` | `OR` | Bitwise `a | b`, zero-extended to `2W` bits | 1 cycle | 1 cycle |
+| `3'd6` | `XOR` | Bitwise `a ^ b`, zero-extended to `2W` bits | 1 cycle | 1 cycle |
+| `3'd7` | `SHL` | `zero_extend(a) << (b mod W)` (retains all `2W` shifted bits) | 1 cycle | 1 cycle |
 
-## Verification methodology
+Both sequential units enforce single-outstanding ready/valid ownership (`accepted = transferred + flushed + outstanding`), strict handshake separation (`req_ready` high only in `IDLE`, `resp_valid` high only in `RESPONSE` while `rst_n` is asserted), bitwise-stable response retention under arbitrarily long `resp_ready = 0` backpressure, isolation from live request-input changes while busy/stalled, and active-low asynchronous reset flushing without stale responses.
 
-1. **Simulation.** Directed vectors exercise overflow, underflow, shift boundaries, zero divisors, and stall or reset scenarios. Seeded pseudo-random vectors broaden operand and opcode coverage. The legacy suite also checks metamorphic relations, tracks custom functional coverage, and enumerates every known-binary input and opcode. A separate class-based SystemVerilog suite implements constrained-random stimulus and native covergroups. [Coverage plan](docs/COVERAGE_PLAN.md) · [Advanced suite](docs/ADVANCED_SUITE.md)
-2. **Independent reference checking.** Python integer models compute expected legacy and execution-unit results independently of the RTL. The event-driven scoreboard checks actual acceptance, availability, transfer, stall, and flush events, including response payload and latency. [Legacy model](verification/model.py) · [Execution-unit model](verification/sequential_model.py) · [Scoreboard](formal/execution_unit/4b5d/scoreboard_runner.py)
-3. **Formal arithmetic and protocol.** Yosys SAT compares the standalone ALU with an independent SystemVerilog specification for every width and opcode. Production-connected transition queries check fast responses, multiplication, and the zero-divisor path. The nonzero divider uses machine-checked recurrence, range, and termination premises with a Euclidean arithmetic argument. Protocol and arithmetic premises compose by induction over sampled histories. [Standalone miter](formal/alu_parametric_miter_independent.sv) · [Divider proof](docs/upgrade/stage4b5a_r6/DIVIDER_R6_CONSTRUCTIVE_PROOF.md)
-4. **Mutation and replay.** Targeted mutants exercise failure modes such as lost carry or shift bits, incorrect bitwise operators, and protocol faults. The arithmetic campaign solves for operands that cause a payload mismatch, then replays the exact operands against baseline and mutant RTL with an independent Python expectation. Protocol replay and local wrong-oracle controls have separate evidence and scopes. [Mutation witness results](formal/execution_unit/4b5d/formal_mutation_results/witness_replay_results.json) · [Protocol validation](docs/upgrade/stage4b5c_r6/PROTOCOL_R6_FINAL_ACCEPTANCE.md)
+## Verification & Mutation Testing
 
-## Verification results
+Evidence is separated explicitly into **machine-proven formal properties**, **constructive mathematical deductions**, **bounded checks**, and **simulation**.
 
-The latest local acceptance is [Stage 4B.5D-R1](docs/upgrade/stage4b5d_r1/END_TO_END_R1_FINAL_PROOF.md). Its [premise ledger](docs/upgrade/stage4b5d_r1/END_TO_END_R1_PREMISE_LEDGER.json) traces each claim to its evidence.
+### Formal & Functional Summary
 
-| Target | Operand width | Method and accepted result |
-| --- | --- | --- |
-| Legacy ALU | 8 | **SIMULATION PASS** for all 524,288 known-binary operand/opcode combinations with zero mismatches. The portable flow separately reached 142/142 defined custom functional coverage bins. [Recorded results](docs/RESULTS.md) |
-| Legacy formal mutation audit | 8 | **7/7 targeted semantic mutants detected** with independently validated SAT counterexamples and Icarus replay. [Legacy mutation audit](docs/FORMAL_MUTATION_AUDIT.md) |
-| Standalone parameterized ALU | 8, 16, 32 | **PROVEN** for all 24 opcode/width pairs using exhaustive combinational SAT equivalence. The elaborated DUT and independent specification are compared across the entire result. [Proof index](formal/execution_unit/4b5d/standalone_artifacts/standalone_proof_index.json) |
-| Sequential ADD, SUB, AND, OR, XOR, SHL | 8, 16, 32 | **PROVEN** for 18 accepted-request transitions with reset released in both sampled states. Each query checks the full payload, captured operands and opcode, and next response state with unrestricted operand values. [Transition audit](formal/execution_unit/4b5d/independent_fast_proofs/README.md) |
-| Sequential MUL | 8, 16, 32 | **PROVEN** for the local accepted-MUL transition and stalled-response hold. Reset-initialized checks are a separate **BOUNDED PASS** at depth 4. [Multiplication evidence](docs/upgrade/stage4b5b_r1/MULTIPLICATION_R1_FINAL_PROOF.md) |
-| Sequential DIV, nonzero divisor | 8, 16, 32 | **COMPOSITIONALLY ESTABLISHED** for one uninterrupted accepted operation. Machine-checked premises and Euclidean induction establish exact iteration count and quotient/remainder forwarding. [Divider proof](docs/upgrade/stage4b5a_r6/DIVIDER_R6_CONSTRUCTIVE_PROOF.md) |
-| Sequential DIV, zero divisor | 8, 16, 32 | **PROVEN** for the local accepted-request transition to a valid all-zero response. These three local checks are separate from the 24 sequential operation premises. [Final proof](docs/upgrade/stage4b5d_r1/END_TO_END_R1_FINAL_PROOF.md#sequential-operation-premises) |
-| End-to-end transaction correctness | 8, 16, 32 | **COMPOSITIONALLY ESTABLISHED** by induction over reset-initialized sampled histories. The arithmetic and ownership premises establish correct ordered payloads, stable backpressure, reset flush, and conservation. [Sampled-model theorem](docs/upgrade/stage4b5d_r1/END_TO_END_R1_FINAL_PROOF.md#end-to-end-sampled-model-theorem) |
-| Mixed-opcode scoreboard and reset | 8, 16, 32 | **SIMULATION PASS** at each width with 55 accepted, 54 transferred, and one reset-flushed request. Separate directed tests pulsed reset between active clock edges before the final divider iteration and verified flush and recovery. [Scoreboard and reset evidence](docs/upgrade/stage4b5d_r1/END_TO_END_R1_FINAL_PROOF.md#independent-scoreboard-reset-and-mutation-validation) |
-| Targeted execution-unit arithmetic mutants | 8, 16, 32 | **21/21 formal mismatch witnesses and exact simulation replays** across seven fault patterns at each width. [Mutation evidence](formal/execution_unit/4b5d/formal_mutation_results/formal_mutation_results.json) |
+| Target | Widths | Evidence Class | Result |
+| --- | --- | --- | --- |
+| Standalone `alu_parametric` (8 opcodes) | `8, 16, 32` | **Machine-proven universal SAT** ([independent miter](formal/alu_parametric_miter_independent.sv)) | **24/24 PROVEN** over all `2^W × 2^W` binary inputs |
+| Baseline `execution_unit` fast ops (`ADD`, `SUB`, `AND`, `OR`, `XOR`, `SHL`) | `8, 16, 32` | **Machine-proven universal SMT2** (1-step local transitions) | **18/18 PROVEN** (SAT preconditions, UNSAT negated postconditions) |
+| Baseline `execution_unit` `MUL` & `DIV (b = 0)` | `8, 16, 32` | **Machine-proven local transitions** + **Bounded BMC** (depth 4; 20/20/36) | **6/6 PROVEN** (local) & **6/6 BOUNDED PASS** |
+| Baseline `execution_unit` nonzero `DIV` & protocol | `8, 16, 32` | **Machine-proven recurrence/BMC/k-induction** + **Constructive induction** | **3/3** divider & unbounded sampled-model protocol **ESTABLISHED** |
+| Iterative `execution_unit_iter_mul` ([`prove_iter_mul.py`](formal/prove_iter_mul.py)) | `8, 16, 32` | **Machine-proven universal SMT2** (18/width) + **Constructive induction** | **54/54 PROVEN** (all antecedents SAT, negated postconditions UNSAT) |
+| Mixed-opcode passive handshake scoreboards ([`run_scoreboard.py`](scripts/run_scoreboard.py), [`eval_iter_mul.py`](scripts/eval_iter_mul.py)) | `8, 16, 32` | **Simulation** (Icarus + passive external-pin monitor + Python oracle) | **PASS** — 426/426 baseline tx & 396/396 iter-mul tx (backpressure, live input noise, early/mid/final-iter/stalled between-edge async resets) |
+| Sequential regression & legacy suite ([`run_sequential.py`](scripts/run_sequential.py), [`verification/run.py`](verification/run.py), `tests/`) | `8, 16, 32` | **Simulation** + **Unit tests** + **Legacy SAT proof** | **600/600** sequential, **524,288/524,288** exhaustive 8-bit, **142/142** coverage bins, **54/54** unit tests |
 
-In the sampled theorem, the one outstanding owner is the oldest accepted request that has yet to transfer or be flushed. At every finite prefix, **accepted = transferred + flushed + outstanding**. The proof combines production-connected local checks with a sampled ownership model and constructive induction. The scoreboard independently exercises mixed arithmetic, live input changes while busy, long stalls, and reset recovery.
+### Iterative Multiplier Correctness Argument (`rtl/execution_unit_iter_mul.sv`)
 
-The acceptance ledger excludes the withdrawn R0 arithmetic and transition classifications and the shallow MUL runs that stopped before the response assertion. An older conservation run remained **UNKNOWN** after its induction step failed. The accepted sampled conservation result comes from the later ownership proof. [Evidence disposition](docs/upgrade/stage4b5d_r1/END_TO_END_R1_FINAL_PROOF.md#evidence-disposition) · [Protocol premise](docs/upgrade/stage4b5c_r5/PROTOCOL_R5_FINAL_ACCEPTANCE.md)
+Directly on the unmodified elaborated RTL (`Yosys write_smt2 -wires` + `Z3`), [`formal/prove_iter_mul.py`](formal/prove_iter_mul.py) machine-proves **54/54** universal local properties (`18/width`) covering `MULTIPLY` initialization (`P1`), non-final shift-and-add recurrence with `(W+2)`-bit zero-overflow check and external-input isolation (`P2`), final-iteration forwarding (`P3`), backpressure hold (`P4`), transfer return to `IDLE` (`P5`), 3-frame sampled reset interruption/recovery from active `MULTIPLY` and held `RESPONSE` (`P6`–`P7`), idle stability (`P8`), and unchanged non-`MUL` operation paths (`P9`–`P13`: all 6 fast ops, divide-by-zero, and restoring-divider init/step/final recurrence).
 
-## Engineering case study — shift-result truncation
+From machine-proven `P1`–`P3`, constructive mathematical induction over $k \in \{0,\dots,W\}$ with $B_{\text{low}}(k) = B \bmod 2^k$ and $B_{\text{high}}(k) = \lfloor B / 2^k \rfloor$ establishes the loop invariant:
 
-The original parameterized combinational SHL expression zero-extended the result of a shift inside a concatenation. SystemVerilog sizes that concatenation operand independently, so the shift used a `W`-bit left operand and discarded upper bits before extension. At `W=8`, `0x02 << 7` returned `0x0000` instead of `0x0100`. The sequential response path already widened its left operand before shifting. [Root cause](docs/upgrade/stage3a/STAGE3A_ROOT_CAUSE_ANALYSIS.md) · [Datapath comparison](docs/upgrade/stage3b/STAGE3B_SEQUENTIAL_DISCREPANCY_CLOSURE.md)
+$$\text{mul\_acc}_k = \big(A \cdot B_{\text{low}}(k)\big) \cdot 2^{W-k} + B_{\text{high}}(k), \qquad \text{op\_b}_k = A, \qquad \text{iter\_count}_k = k$$
 
-The repair extended the operand to `2W` before shifting. The independent 8-bit audit reproduced **49,216 mismatches** before the repair and **zero mismatches in 524,288 cases** afterward. Yosys SAT found a pre-repair witness and proved the repaired 8-bit non-DIV compatibility miter. The later independent standalone miter proved SHL across all operand pairs at each supported width. [Independent repair acceptance](docs/upgrade/stage3b/STAGE3B_FINAL_INDEPENDENT_REPAIR_ACCEPTANCE.md) · [Current standalone proofs](formal/execution_unit/4b5d/standalone_artifacts/standalone_proof_index.json)
+- **Base case ($k=0$):** `P1` initializes $\text{mul\_acc}_0 = B = 0 \cdot 2^W + B_{\text{high}}(0)$, $\text{op\_b}_0 = A$, $\text{iter\_count}_0 = 0$.
+- **Inductive step ($k \to k+1$):** For $0 \le k < W$, $\text{mul\_acc}_k[0] = B_{\text{high}}(k) \bmod 2 = b_k$. Since $U_k + b_k A \le 2^{W+1}-2 < 2^{W+1}$, the `(W+1)`-bit sum in `P2`/`P3` is exact without truncation. Writing $\text{mul\_acc}_k = U_k 2^W + L_k$ gives $U_k 2^{W-1} + \lfloor L_k/2 \rfloor = A B_{\text{low}}(k) 2^{W-k-1} + B_{\text{high}}(k+1)$, so $\text{mul\_next}_k = (U_k + b_k A) 2^{W-1} + \lfloor L_k/2 \rfloor = A B_{\text{low}}(k+1) 2^{W-(k+1)} + B_{\text{high}}(k+1) < 2^{2W}$.
+- **Termination ($k=W$):** `P2` enforces exact $W$ iterations and `P3` forwards $\text{resp\_result} = \text{mul\_next}_{W-1} = A \cdot B$ across all $2^{2W}$ unsigned operand pairs.
 
-## Repository layout
+### Mutation Testing Summary
+
+- **Standalone `alu_parametric` ([`check_standalone_sensitivity.py`](scripts/check_standalone_sensitivity.py)):** **27/27** single-line RTL mutants across all 8 opcodes and `WIDTH = 8, 16, 32` killed by SAT counterexamples validated against Python.
+- **Iterative `execution_unit_iter_mul` ([`prove_iter_mul.py`](formal/prove_iter_mul.py)):** **9/9** real RTL mutation checks killed across `WIDTH = 8, 16, 32` (`skip_accumulate` on `P2`/`P3`; `truncate_final_product` on `P3`).
+- **Baseline `execution_unit`:** **21/21** arithmetic RTL mutants produced formal SMT payload-mismatch witnesses corroborated by witness-derived Icarus transaction replays; `MUL` truncation, visible protocol faults, and **4/4** passive handshake-monitor negative controls were detected semantically.
+- **Legacy `alu_8bit` ([`docs/FORMAL_MUTATION_AUDIT.md`](docs/FORMAL_MUTATION_AUDIT.md)):** **7/7** semantic mutants detected via SAT counterexamples and Icarus replay.
+
+## Generic Synthesis & Architectural Trade-Offs
+
+All three parameterized architectures were synthesized with identical Yosys 0.71 passes (`chparam -set WIDTH W`, `hierarchy -check`, `synth -noabc`, `clean -purge`, `check -assert`, `stat`, `ltp -noff`). Every run passed with **0 errors**, **0 warnings**, **0 unintended latches**, and **0 combinational loops**. Both sequential units synthesize **0** combinational `$div`/`$mod` cells, `execution_unit` prunes its unused `fast_result`/`op_a`/`op_code` logic cleanly, and `execution_unit_iter_mul` synthesizes **0** combinational `$mul` cells.
+
+### Generic Synthesis Comparison (`WIDTH = 8, 16, 32`)
+
+| Architecture | `WIDTH` | Total Generic Cells | Comb. Cells | Flip-Flops | Logic Breakdown (`AND`/`OR`/`XOR`/`MUX`/`NOT`) | Comb. `$div`/`$mod` / `$mul` | Logic Depth (`ltp -noff`) | Δ vs. Baseline (`execution_unit`) |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | --- |
+| `alu_parametric` | `8` | 1,117 | 1,117 | 0 | 481 / 265 / 214 / 108 / 49 | 2 / 1 | 107 | +13.3% cells, 3.5× depth |
+| `alu_parametric` | `16` | 4,104 | 4,104 | 0 | 1,836 / 884 / 896 / 355 / 133 | 2 / 1 | 247 | +49.3% cells, 6.0× depth |
+| `alu_parametric` | `32` | **15,727** | 15,727 | 0 | 7,088 / 3,261 / 3,635 / 1,250 / 493 | 2 / 1 | **569** | +81.4% cells, 11.2× depth |
+| `execution_unit` (baseline) | `8` | 986 | 930 | 56 | 377 / 227 / 161 / 119 / 46 | 0 / 1 | 31 | Baseline |
+| `execution_unit` (baseline) | `16` | 2,749 | 2,645 | 104 | 1,172 / 557 / 599 / 254 / 63 | 0 / 1 | 41 | Baseline |
+| `execution_unit` (baseline) | `32` | **8,668** | 8,468 | 200 | 3,952 / 1,605 / 2,274 / 541 / 96 | 0 / 1 | **51** | Baseline |
+| `execution_unit_iter_mul` | `8` | 729 | 656 | 73 | 217 / 190 / 65 / 135 / 49 | 0 / 0 | 19 | **-26.1%** cells, **-38.7%** depth, +17 FFs |
+| `execution_unit_iter_mul` | `16` | 1,358 | 1,221 | 137 | 418 / 322 / 129 / 286 / 66 | 0 / 0 | 21 | **-50.6%** cells, **-48.8%** depth, +33 FFs |
+| `execution_unit_iter_mul` | `32` | **2,643** | 2,378 | 265 | 827 / 590 / 257 / 605 / 99 | 0 / 0 | **25** | **-69.5%** cells, **-51.0%** depth, +65 FFs |
+
+### Latency & Throughput Comparison (Validated in Icarus Verilog)
+
+With `S` cycles of downstream backpressure (`resp_valid && !resp_ready`):
+
+| Operation Class | Availability Latency (`accept → resp_valid`) | Transfer Latency (`accept → xfer`) | Min Request-to-Request Interval (II) | Max Sustained Throughput (`S = 0`) | Throughput Under Stall `S` |
+| --- | --- | --- | --- | --- | --- |
+| Fast ops (`ADD`, `SUB`, `AND`, `OR`, `XOR`, `SHL`) & `DIV (b = 0)` | 1 cycle | `1 + S` cycles | `2 + S` cycles (min 2) | **0.5000** tx/cycle | `1 / (2 + S)` tx/cycle |
+| `MUL` — baseline `execution_unit` | **1 cycle** | `1 + S` cycles | `2 + S` cycles (min 2) | **0.5000** tx/cycle | `1 / (2 + S)` tx/cycle |
+| `MUL` — `execution_unit_iter_mul` | **`W + 1` cycles** (`9 / 17 / 33`) | `W + 1 + S` cycles | `W + 2 + S` cycles (`10 / 18 / 34`) | **`1 / (W + 2)`** (`0.1000 / 0.0556 / 0.0294`) | `1 / (W + 2 + S)` tx/cycle |
+| Nonzero `DIV` (both sequential units) | **`W + 1` cycles** (`9 / 17 / 33`) | `W + 1 + S` cycles | `W + 2 + S` cycles (`10 / 18 / 34`) | **`1 / (W + 2)`** (`0.1000 / 0.0556 / 0.0294`) | `1 / (W + 2 + S)` tx/cycle |
+
+### Resource vs. Performance Trade-Offs
+
+1. **Combinational vs. iterative division:** Unrolled `$div`/`$mod` in `alu_parametric` produces quadratic cell growth (`15,727` cells at `W=32`) and severe logic depth (`569` levels). Moving division to a `W`-cycle restoring divider (`execution_unit`) cuts generic cells by **44.9%** (`8,668`) and logic depth by **91.0%** (`51` levels) at the cost of `6W + 8` flip-flops (`200` at `W=32`) and `W + 1` cycles of nonzero division latency.
+2. **Combinational vs. iterative multiplication:** Once combinational division is removed, the single-cycle `W×W → 2W` combinational multiplier consumes ~74% of `execution_unit`'s combinational cells and 44 of 51 logic levels at `W=32`. Folding the `W`-row partial-product array in time into a reused `W+1`-bit shift-and-add adder (`execution_unit_iter_mul`) transforms scaling from quadratic (`3.15×` from `W=16→32`) to nearly linear (`1.95×`, `2,643` cells, `25` logic levels at `W=32`)—reducing generic cells by **69.5%** and logic depth by **51.0%**. The performance cost is strictly on `MUL`: availability latency rises from **1 to `W + 1` cycles** (`9 / 17 / 33`), minimum II rises from **2 to `W + 2` cycles** (`10 / 18 / 34`), and peak `MUL` throughput drops from **0.5000 to `1 / (W + 2)` tx/cycle** (**-80.0% / -88.9% / -94.1%** at `W = 8 / 16 / 32`), alongside `2W + 1` additional flip-flops (`mul_acc` + `MULTIPLY` state). All non-`MUL` operations keep identical latency and throughput.
+3. **Shift-sizing engineering case study:** An early version of `alu_parametric` shifted inside a concatenation (`{{WIDTH{1'b0}}, a << (b % WIDTH)}`), causing SystemVerilog self-determined `WIDTH`-bit truncation (49,216 mismatches in 8-bit exhaustive simulation). Widening `a` to `2*WIDTH` before shifting eliminated all mismatches across 524,288 inputs and passed universal SAT equivalence across `WIDTH = 8, 16, 32`.
+
+## Repository Structure
 
 ```text
-rtl/                     Legacy ALU, parameterized ALU, and execution-unit RTL
-tb/                      Simulation testbenches and stimulus bridges
-verification/            Python reference models, stimulus, coverage, and runner
-tests/                   Python unit and infrastructure tests
-formal/                  Arithmetic specifications, miters, and SAT runners
-  execution_unit/        Sequential harnesses, solver jobs, and witness replay
-scripts/                 Simulation and evidence runners
-docs/                    Specifications, results, and evidence indexes
-  upgrade/               Parameterized design and verification reports
+rtl/            SystemVerilog hardware implementations (alu_parametric, execution_unit, execution_unit_iter_mul, legacy alu_8bit)
+tb/             SystemVerilog testbenches, including passive external-pin handshake-monitored scoreboard
+formal/         Independent arithmetic specifications, SAT miters, iterative-multiplier Z3 prover, and formal harnesses
+verification/   Python arbitrary-precision reference models, stimulus generators, coverage model, and runner
+tests/          Python unit tests for reference models, simulation bridges, and verification classifiers
+scripts/        Sequential regression, handshake scoreboard, standalone sensitivity, synthesis, and architecture evaluation scripts
+docs/           Architecture specifications, coverage plans, and historical verification records
 ```
 
-## Reproduce representative checks
+## Prerequisites & Reproduction
 
-Run from the repository root. The simulation flow uses Python 3.10–3.14, GNU Make, and Icarus Verilog (`iverilog` and `vvp`). The Python runners use the standard library.
+### Prerequisites
+
+- **Simulation & unit tests:** Python 3.10+, GNU Make, and Icarus Verilog (`iverilog`, `vvp`).
+  - macOS: `brew install icarus-verilog`
+  - Ubuntu/Debian: `sudo apt-get install iverilog make python3`
+- **Formal verification & generic synthesis:** Yosys (`yosys` or `yowasp-yosys`) and Z3 (`z3`).
+  - Ubuntu/Debian: `sudo apt-get install yosys z3`
+  - Portable Python alternative: `pip install yowasp-yosys z3-solver` *(on macOS, the runners in `formal/` and `scripts/` automatically configure `YOWASP_MOUNT` for YoWASP Yosys)*.
+
+### Commands
+
+Run from the repository root:
 
 ```sh
+# 1. Python unit tests and legacy directed/example checks
 make test
+
+# 2. Legacy functional regression (directed, random, metamorphic, 142/142 coverage, 4-state)
 make regression SEED=2026 COUNT=1000
+
+# 3. Parameterized sequential regression across WIDTH=8, 16, 32
 make sequential SEED=2026 COUNT=200
-python3 formal/execution_unit/4b5d/scoreboard_runner.py results/r1-scoreboard
+
+# 4. Baseline mixed-opcode scoreboard with passive external-pin handshake monitoring & async resets
+make scoreboard SEED=2026
+
+# 5. Iterative-multiplier simulation & side-by-side generic synthesis comparison (WIDTH=8, 16, 32)
+make eval-iter-mul
+
+# 6. Iterative-multiplier formal proof suite & real RTL mutation checks (WIDTH=8, 16, 32)
+make formal-iter-mul
+
+# 7. Baseline generic synthesis & latency/throughput evaluation (alu_parametric & execution_unit)
+make synthesis-eval
+
+# 8. Standalone alu_parametric SAT miter sensitivity across all 8 opcodes (WIDTH=8, 16, 32)
+python3 scripts/check_standalone_sensitivity.py --widths 8,16,32
 ```
 
-The portable regression exercises the legacy suite. The sequential target runs directed and seeded-random vectors at all three widths. The separate R1 scoreboard checks transaction events. Generated outputs for these commands go under `results/`.
+## Technical Limitations
 
-For representative formal checks, use Yosys with SAT support, and add SymbiYosys (`sby`) and Z3 for the bounded multiplication task. The R1 standalone evidence used Yosys 0.71.
-
-```sh
-make formal
-python3 formal/execution_unit/4b5d/standalone_proof_runner_r1.py \
-  --yosys yosys --widths 8 --opcodes 7 --output results/r1-shl-w8
-sby -d results/formal-mul-w8-bmc formal/execution_unit/4b5b/configs/mul_w8_bmc_r1.sby
-```
-
-These commands check legacy SAT equivalence and its negative control, standalone 8-bit SHL equivalence, and the depth-4 reset-initialized 8-bit MUL property, respectively. Use a fresh SBY output directory for each repeat.
-
-`make exhaustive` runs the full legacy input sweep. `make formal-mutation` runs the legacy formal mutation audit with Yosys and Icarus. Allow more solver time for full-width proof matrices, divider induction, and execution-unit mutation campaigns. The R1 report and premise ledger identify the archived models, solver logs, and external evidence bundle used for acceptance. [Legacy evidence index](docs/EVIDENCE_INDEX.md) · [R1 evidence ledger](docs/upgrade/stage4b5d_r1/END_TO_END_R1_PREMISE_LEDGER.json)
-
-## Verification scope and limitations
-
-- The arithmetic results cover unsigned, known-binary inputs at the supported widths. Four-state behavior has directed legacy simulation coverage and falls outside the formal arithmetic guarantees.
-- End-to-end correctness applies to reset-initialized histories under the sampled model. The unbounded result comes from composed premises and induction. Bounded solver runs cover only their configured traces.
-- Reset may flush a request before its response is available or transferred. A downstream consumer can hold `resp_ready` low indefinitely, so the theorem guarantees a correct stable available response under stall, with transfer conditional on readiness. Between-edge reset was checked in digital simulation. Physical asynchronous timing and metastability are outside that evidence. [R1 scope](docs/upgrade/stage4b5d_r1/END_TO_END_R1_RESIDUAL_OBLIGATIONS.md)
-- Mutation results measure sensitivity to selected injected faults. The advanced class-based constrained-random and native-covergroup suite has no confirmed run on a suitable simulator. [Advanced suite status](docs/ADVANCED_SUITE.md)
-- Yosys structural checks passed for both parameterized RTL blocks at the supported widths. The available evidence covers elaboration and generic synthesis checks, with physical implementation, timing closure, area, power, and silicon validation outside its scope. [Structural acceptance](docs/upgrade/stage3b/STAGE3B_SYNTHESIS_ACCEPTANCE.md)
-
-## Technical skills and tools
-
-SystemVerilog RTL and expression sizing, unsigned computer arithmetic, finite-state control, ready/valid interfaces, Python reference modeling and scoreboards, Icarus Verilog simulation, Yosys SAT equivalence, SymbiYosys and Z3 model checking, compositional proof, and mutation testing with counterexample replay.
+- **Generic synthesis is not physical PPA:** No standard-cell Liberty (`.lib`) library or static timing analyzer (`OpenSTA`/`sta`) is included in the local workflow, and YoWASP Yosys runs `synth -noabc` in WASI without an external `abc` binary. Generic cell counts and `ltp -noff` logic depths are technology-independent structural proxies only; physical silicon area, power, propagation delay, and maximum clock frequency ($F_{\max}$) are not claimed.
+- **Two-state formal domain & proof boundaries:** Formal proofs cover unsigned known-binary (`0`/`1`) inputs in the discrete sampled-reset model at `WIDTH = 8, 16, 32`. Four-state (`X`/`Z`) propagation is checked only in directed legacy simulation. Bounded model checking jobs cover only their configured step depths, and witness-derived transaction replays corroborate extracted witness operands in reset-initialized simulations rather than replaying cycle-by-cycle raw SMT traces.
+- **No physical asynchronous timing or unconditional transfer claim:** Between-edge async reset tests are digital RTL simulations and do not establish physical recovery/removal timing or metastability behavior. Under indefinite downstream backpressure (`resp_ready = 0`), transfer does not occur; the protocol guarantees stable payload retention until readiness is asserted.
+- **Scope separation across architectures:** Baseline `execution_unit.sv`'s 21-mutant arithmetic campaign and protocol mutation matrix apply strictly to `rtl/execution_unit.sv`. `rtl/execution_unit_iter_mul.sv` is verified independently by its 54/54 universal SMT2 local proofs, constructive induction, 9/9 real RTL multiplier mutant checks, and 396-transaction scoreboard simulation.
+- **Optional OOP suite:** The class-based SystemVerilog constrained-random/covergroup suite ([`docs/ADVANCED_SUITE.md`](docs/ADVANCED_SUITE.md)) has no confirmed run on a commercial SystemVerilog simulator.

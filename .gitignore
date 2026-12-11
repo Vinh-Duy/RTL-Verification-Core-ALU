@@ -3,19 +3,31 @@
 adder_sim
 *_sim
 *.out
+*.vvp
 
-# === Waveform files (GTKWave) ===
-# Bỏ qua các file lưu dữ liệu dạng sóng tín hiệu điện
+# === Waveform & Synthesis Outputs ===
+# Bỏ qua các file lưu dữ liệu dạng sóng tín hiệu điện và netlist tạm
 *.vcd
+*.fst
+*.lxt
+*.lxt2
+*.ghw
+*.blif
+*.edif
+*.rtlil
+*.tmp
 
-# === OS generated files ===
-# Bỏ qua file rác tự sinh của hệ điều hành macOS
+# === OS & Python generated files ===
+# Bỏ qua file rác tự sinh của hệ điều hành macOS và cache Python
 .DS_Store
 # Reproducible generated artifacts (original root waveforms remain untouched).
 /build/
 /results/
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.pytest_cache/
 .venv/
 /work/
 transcript

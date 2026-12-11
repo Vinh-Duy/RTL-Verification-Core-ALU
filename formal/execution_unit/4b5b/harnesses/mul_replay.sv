@@ -43,9 +43,10 @@ module mul_replay #(
             32: begin
                 req_a = 32'hd8437200;
                 req_b = 32'h004e0300;
-                witness_a = 32'h71db682c;
+                // Corrected from mul_w32_mutant_bmc_r1/engine_0/trace_tb.v.
+                witness_a = 32'h71b681c2;
                 witness_b = 32'h01200005;
-                expected_product = 64'h008016d76ac908dc;
+                expected_product = 64'h007fed5432d088ca;
             end
             default: $fatal(1, "Unsupported WIDTH=%0d", WIDTH);
         endcase

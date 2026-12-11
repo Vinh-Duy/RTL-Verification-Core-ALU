@@ -1,0 +1,246 @@
+{
+  "schema": "stage4b5d-r1-premise-ledger-v1",
+  "verdict": "PASS",
+  "scope": {
+    "widths": [8, 16, 32],
+    "history": "arbitrary finite reset-initialized sampled histories",
+    "eventual_external_transfer": false,
+    "physical_asynchronous_timing": false,
+    "production_rtl_modified": false
+  },
+  "production_sources": {
+    "rtl/alu_parametric.sv": {
+      "sha256": "48d8b149d3aadac90d1b36578c70f140014e3275af0c2b0ddffb9423303b8a26",
+      "role": "standalone combinational ALU under proof"
+    },
+    "rtl/execution_unit.sv": {
+      "sha256": "794d2b735a26b4048b9577313578f4824ea411c1bce6599ea1a262bc7ba241a0",
+      "role": "sequential execution unit under proof"
+    },
+    "formal/alu_parametric_reference.sv": {
+      "sha256": "dd88316a55a6446d47ef31e96dabfa1a55f4c5fabc5e5251afb5157db02f005c",
+      "role": "independent full-width standalone ALU specification"
+    },
+    "formal/alu_parametric_miter_independent.sv": {
+      "sha256": "f1aea08af142c5ea2b33e2a65efa5f35bb1261bad04eab83757511c29228e801",
+      "role": "production-vs-specification exhaustive combinational miter"
+    }
+  },
+  "withdrawn_evidence": {
+    "runner": "formal/execution_unit/4b5d/proof_runner.py",
+    "classifications_withdrawn": 42,
+    "reason": [
+      "18 transition expressions were manual self-comparisons with state and response fields hardcoded in records",
+      "24 arithmetic expressions were duplicate comparisons rather than production-linked proofs",
+      "multiplication was width-truncated before extension",
+      "DIV reference was assigned directly from production result"
+    ],
+    "use_for_acceptance": false,
+    "historical_files_preserved": true
+  },
+  "external_fast_archive": {
+    "archive": "~/Documents/RTL-Verification-Evidence/STAGE4B5D_INDEPENDENT_FAST_PROOFS.zip",
+    "sha256": "8b14cb30cd22f33a382e6074afd9b1831cf4ad0cf3d07561fa167e80da8cc360",
+    "manifest_payload_entries": 49,
+    "manifest_payload_hashes_verified": true,
+    "external_yosys_model_origin": "Stage 4B.5C-R3 actual Yosys-generated DUT models",
+    "external_z3_version": "4.13.3",
+    "local_z3_version": "5.4.2",
+    "reproduced_queries_byte_identical": true,
+    "source_correspondence": "Observed mirror matches production logic; differences are added debug ports and continuous debug assignments",
+    "incorrect_oracle_controls_are_rtl_mutations": false,
+    "results": "18/18 SAT accepted preconditions; 18/18 UNSAT negated correct postconditions; 18/18 SAT deliberately incorrect-oracle sensitivity controls"
+  },
+  "standalone_alu": {
+    "obligation_count": 24,
+    "status": "24/24 PROVEN",
+    "tool": "Yosys 0.71 YoWASP SAT",
+    "proof_kind": "exhaustive combinational equivalence over all W-bit operand pairs",
+    "actual_widths_confirmed": true,
+    "actual_opcodes_confirmed": true,
+    "input_widths_confirmed": true,
+    "output_widths": "2W",
+    "full_unsigned_multiply": true,
+    "complete_operand_domain": true,
+    "vacuity": "none; unconstrained complete input domain",
+    "raw_artifact_index": "STAGE4B5D_R1_ALU_FORMAL/standalone_proof_index.json",
+    "raw_artifacts_per_obligation": [
+      "explicit Yosys reproduce.ys configuration",
+      "pre-techmap elaborated RTLIL",
+      "mapped RTLIL",
+      "raw run.log with successful SAT proof result"
+    ],
+    "historical_f016_disposition": "Literal F016 references in the repository are to synthetic width-mislabelling negative controls and preliminary bookkeeping, not a standalone ALU proof ID with a complete raw record. Stage 4B.2 archive lacked a complete raw-log set; all 24 were regenerated with explicit actual WIDTH/OPCODE and checked port widths, and available historical raw logs were separately indexed. Synthetic mislabeled-width cases are not reused.",
+    "obligations": [
+      {"id":"A-ADD-W8","width":8,"opcode":0,"status":"PROVEN"},
+      {"id":"A-SUB-W8","width":8,"opcode":1,"status":"PROVEN"},
+      {"id":"A-MUL-W8","width":8,"opcode":2,"status":"PROVEN"},
+      {"id":"A-DIV-W8","width":8,"opcode":3,"status":"PROVEN"},
+      {"id":"A-AND-W8","width":8,"opcode":4,"status":"PROVEN"},
+      {"id":"A-OR-W8","width":8,"opcode":5,"status":"PROVEN"},
+      {"id":"A-XOR-W8","width":8,"opcode":6,"status":"PROVEN"},
+      {"id":"A-SHL-W8","width":8,"opcode":7,"status":"PROVEN"},
+      {"id":"A-ADD-W16","width":16,"opcode":0,"status":"PROVEN"},
+      {"id":"A-SUB-W16","width":16,"opcode":1,"status":"PROVEN"},
+      {"id":"A-MUL-W16","width":16,"opcode":2,"status":"PROVEN"},
+      {"id":"A-DIV-W16","width":16,"opcode":3,"status":"PROVEN"},
+      {"id":"A-AND-W16","width":16,"opcode":4,"status":"PROVEN"},
+      {"id":"A-OR-W16","width":16,"opcode":5,"status":"PROVEN"},
+      {"id":"A-XOR-W16","width":16,"opcode":6,"status":"PROVEN"},
+      {"id":"A-SHL-W16","width":16,"opcode":7,"status":"PROVEN"},
+      {"id":"A-ADD-W32","width":32,"opcode":0,"status":"PROVEN"},
+      {"id":"A-SUB-W32","width":32,"opcode":1,"status":"PROVEN"},
+      {"id":"A-MUL-W32","width":32,"opcode":2,"status":"PROVEN"},
+      {"id":"A-DIV-W32","width":32,"opcode":3,"status":"PROVEN"},
+      {"id":"A-AND-W32","width":32,"opcode":4,"status":"PROVEN"},
+      {"id":"A-OR-W32","width":32,"opcode":5,"status":"PROVEN"},
+      {"id":"A-XOR-W32","width":32,"opcode":6,"status":"PROVEN"},
+      {"id":"A-SHL-W32","width":32,"opcode":7,"status":"PROVEN"}
+    ]
+  },
+  "sequential_operation_premises": {
+    "obligation_count": 24,
+    "status": "24/24 ESTABLISHED",
+    "fast_transition_obligations": {
+      "count": 18,
+      "operations": ["ADD","SUB","AND","OR","XOR","SHL"],
+      "widths": [8,16,32],
+      "artifact": "independent_fast_proofs/w{8,16,32}_{ADD,SUB,AND,OR,XOR,SHL}.smt2 plus matching .txt",
+      "assumptions": [
+        "reset high in both sampled frames",
+        "current state IDLE",
+        "req_valid && req_ready is accepted",
+        "opcode fixed to the operation being proved",
+        "no operand-range restriction"
+      ],
+      "postcondition": [
+        "next state RESPONSE",
+        "resp_valid asserted",
+        "req_ready deasserted",
+        "full 2W operation result",
+        "captured a, b and opcode equal accepted request"
+      ],
+      "per_query_solver_statuses": ["SAT accepted precondition","UNSAT negated correct postcondition","SAT incorrect-oracle control"]
+    },
+    "multiplication": {
+      "count": 3,
+      "widths": [8,16,32],
+      "source": "docs/upgrade/stage4b5b_r1/MULTIPLICATION_R1_FINAL_PROOF.md and formal/execution_unit/4b5b/",
+      "assumptions": "accepted MUL request; local transition scope and documented reset/opcode guards",
+      "scope": "registered full-width unsigned product, response availability/state, and stable backpressure payload"
+    },
+    "nonzero_division": {
+      "count": 3,
+      "widths": [8,16,32],
+      "source": "docs/upgrade/stage4b5a_r6/DIVIDER_R6_CONSTRUCTIVE_PROOF.md, DIVIDER_R6_PREMISE_LEDGER.json, formal/execution_unit/r6/",
+      "assumptions": "accepted DIV with nonzero divisor; uninterrupted operation through response availability",
+      "machine_premises": [
+        "accepted operand/opcode initialization",
+        "active invariant and divisor stability",
+        "dividend shift and restoring remainder/quotient recurrence",
+        "counter progression and exact W-step termination",
+        "final quotient/remainder forwarding"
+      ],
+      "mathematical_composition": "processed dividend prefix, finite-width bounds, quotient/remainder relation, and Euclidean uniqueness"
+    },
+    "divide_by_zero": {
+      "source": [
+        "formal/execution_unit/r4/harnesses/divzero_reset_r4.sv",
+        "formal/execution_unit/r4/configs/divzero_w{8,16,32}.sby and raw solver logs",
+        "formal/execution_unit/4b5d/divzero_transition_r1.py",
+        "STAGE4B5D_R1_DIVZERO/w{8,16,32}_DIV_ZERO.smt2 and matching .txt"
+      ],
+      "status": "PROVEN separately at all widths",
+      "inherited_bmc": {
+        "assumptions": "initial reset; assertion antecedent is prior reset-released IDLE, accepted DIV, and req_b=0",
+        "depths": {"8":20,"16":20,"32":36},
+        "postcondition": "next state RESPONSE, resp_valid asserted, and full-width response result zero"
+      },
+      "supplemental_universal_local_query": {
+        "assumptions": "both frames reset-high; current state IDLE; req_valid && req_ready; opcode DIV; req_b=0; req_a unrestricted",
+        "solver_results_per_width": ["SAT accepted precondition","UNSAT negated correct postcondition"],
+        "postcondition": "next state RESPONSE, resp_valid asserted, req_ready deasserted, zero 2W payload, and captured req_a/req_b/opcode"
+      },
+      "scope": "one-step zero-divisor operation transition; separate from nonzero-divider recurrence and not a restart of the divider campaign"
+    }
+  },
+  "protocol_and_composition": {
+    "sampled_protocol_source": "docs/upgrade/stage4b5c_r5/PROTOCOL_R5_FINAL_ACCEPTANCE.md and extracted R5 independent_smt_audit queries",
+    "capture_reset_mutation_closure": "docs/upgrade/stage4b5c_r6/PROTOCOL_R6_FINAL_ACCEPTANCE.md",
+    "ownership_conservation": {
+      "status": "PROVEN by sampled-model induction",
+      "identity": "accepted = transferred + flushed + outstanding",
+      "assumptions": "reset-initialized sampled model; at most one outstanding owner"
+    },
+    "mixed_opcode_divider_bridge": {
+      "status": "PROVEN by independent active-input and stale-payload SMT premises",
+      "widths": [8,16,32],
+      "assumptions": "active nonzero DIV owner; arbitrary later external input changes do not replace captured operation"
+    },
+    "composition": {
+      "status": "ESTABLISHED by induction over reset-initialized finite sampled histories",
+      "invariant_components": [
+        "ordered accepted transaction ownership and conservation",
+        "identity-to-operation-specific expected payload",
+        "exact internal response availability",
+        "stable response under indefinite backpressure",
+        "one correct transfer per owner",
+        "reset flush and stale-response exclusion",
+        "independence of subsequent transactions"
+      ],
+      "unconditional_eventual_transfer": false
+    }
+  },
+  "independent_scoreboard": {
+    "source": "formal/execution_unit/4b5d/scoreboard_runner.py and scoreboard_tb.sv",
+    "oracle": "Python arbitrary-precision integers",
+    "event_basis": "actual external request acceptance and response transfer, with availability/stall/flush records",
+    "per_width": {
+      "8": {"seed":1264394286,"transactions":55,"accepted":55,"available":54,"transferred":54,"flushed":1,"noise_events":710,"stall_observations":613,"status":"PASS"},
+      "16": {"seed":1264394294,"transactions":55,"accepted":55,"available":54,"transferred":54,"flushed":1,"noise_events":714,"stall_observations":577,"status":"PASS"},
+      "32": {"seed":1264394246,"transactions":55,"accepted":55,"available":54,"transferred":54,"flushed":1,"noise_events":669,"stall_observations":452,"status":"PASS"}
+    },
+    "coverage": ["all eight opcodes","MUL then DIV and DIV then MUL","changing inputs during active DIVIDE","changing inputs during response stalls","long backpressure","ADD carry","SUB underflow","maximum products","nonzero quotient and remainder","divide zero","shift-count boundaries","reset flush and recovery"],
+    "preserved_traces": "STAGE4B5D_R1_SCOREBOARD/w{8,16,32}/"
+  },
+  "reset_validation": {
+    "source": "formal/execution_unit/4b5d/harnesses/race_free_async_reset_final_iteration.sv",
+    "initial_reset": "explicit race-free startup pulse; known IDLE checked before request acceptance",
+    "per_width": {
+      "8": "PASS; outstanding DIV, count W-1, invalid response, between-edge reset, flush, recovery",
+      "16": "PASS; outstanding DIV, count W-1, invalid response, between-edge reset, flush, recovery",
+      "32": "PASS; outstanding DIV, count W-1, invalid response, between-edge reset, flush, recovery"
+    },
+    "logs": "formal/execution_unit/4b5d/logs/final_iteration_async_reset_r1_w{8,16,32}.log",
+    "physical_asynchronous_timing_claim": false
+  },
+  "targeted_arithmetic_mutation_campaign": {
+    "mutant_types": [
+      "ADD carry truncation",
+      "SUB underflow truncation",
+      "wrong AND operation",
+      "wrong OR operation",
+      "wrong XOR operation",
+      "SHL result truncation",
+      "missing SHL shift-count reduction"
+    ],
+    "widths": [8,16,32],
+    "actual_production_rtl_mutant_variants": 21,
+    "successful_elaborations": 21,
+    "semantic_mismatch_witnesses": 21,
+    "exact_formal_witness_simulation_replays": 21,
+    "baseline_mismatches": 0,
+    "artifacts": "formal/execution_unit/4b5d/formal_mutation_results/",
+    "solver": "Z3 5.4.2",
+    "elaborator": "Yosys 0.71 YoWASP",
+    "witness_controls_are_mutations": true,
+    "external_fast_incorrect_oracle_controls_are_mutations": false
+  },
+  "evidence_bundle": {
+    "path": "~/Documents/RTL-Verification-Evidence/STAGE4B5D_R1_EVIDENCE_BUNDLE.zip",
+    "manifest": "PAYLOAD_MANIFEST.json inside archive",
+    "checksum": "STAGE4B5D_R1_EVIDENCE_BUNDLE.zip.sha256 stored outside archive",
+    "independent_archives_extracted": true,
+    "all_payload_hashes_verified": true
+  }
+}
